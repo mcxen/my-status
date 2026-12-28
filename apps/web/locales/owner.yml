@@ -1,0 +1,121 @@
+_version: 2
+
+owner.ledger:
+  en: "Latest entries"
+  zh: "账目"
+  ja: "最近の記録"
+
+owner.no_entries:
+  en: "No entries"
+  zh: "还没有记录"
+  ja: "記録がありません"
+
+owner.more:
+  en: "Show more, %{count} left"
+  zh: "还有 %{count} 笔"
+  ja: "もっと見る（残り%{count}件）"
+
+owner.less:
+  en: "Show fewer"
+  zh: "收起"
+  ja: "折りたたむ"
+
+owner.settings:
+  en: "Settings"
+  zh: "设置"
+  ja: "設定"
+
+owner.show.presence:
+  en: "Show presence"
+  zh: "状态"
+  ja: "在席状況を公開"
+
+owner.show.place:
+  en: "Show place"
+  zh: "位置"
+  ja: "場所を表示"
+
+owner.show.health:
+  en: "Show health"
+  zh: "健康"
+  ja: "ヘルスケアを公開"
+
+owner.show.spending:
+  en: "Show spending"
+  zh: "消费"
+  ja: "支出の件数を公開"
+
+owner.show.quotas:
+  en: "Show quotas"
+  zh: "额度"
+  ja: "利用枠を公開"
+
+owner.show.balance:
+  en: "Show DeepSeek balance"
+  zh: "DeepSeek 余额"
+  ja: "DeepSeekの残高を公開"
+
+owner.monzo.disconnected:
+  en: "Monzo is not connected"
+  zh: "Monzo 未连接"
+  ja: "Monzoは未接続です"
+
+owner.monzo.unapproved:
+  en: "Approve access in the Monzo app"
+  zh: "请在 Monzo app 里批准访问"
+  ja: "Monzoアプリでアクセスを承認してください"
+
+owner.monzo.connected:
+  en: "Monzo is connected"
+  zh: "Monzo 已连接"
+  ja: "Monzoに接続済み"
+
+owner.connect:
+  en: "Connect"
+  zh: "连接"
+  ja: "接続"
+
+owner.disconnect:
+  en: "Disconnect"
+  zh: "断开"
+  ja: "切断"
+
+owner.sign_out:
+  en: "Sign out"
+  zh: "退出"
+  ja: "ログアウト"
+
+owner.failed:
+  en: "That did not work. Try again"
+  zh: "操作失败，请重试"
+  ja: "失敗しました。もう一度お試しください"
+
+owner.largest:
+  en: "Largest purchases"
+  zh: "大额"
+  ja: "大きな買い物"
+
+owner.months:
+  en: "Spending by month"
+  zh: "月度"
+  ja: "月ごとの支出"
+
+owner.private:
+  en: "Only you can see what is below"
+  zh: "以下内容只有你能看到"
+  ja: "以下は自分だけに表示されます"
+
+owner.public:
+  en: "What everyone sees"
+  zh: "公开"
+  ja: "公開する内容"
+
+owner.accounts:
+  en: "Accounts"
+  zh: "账号"
+  ja: "アカウント"
+
+owner.signed_in:
+  en: "Signed in"
+  zh: "已登录"
+  ja: "ログイン中"

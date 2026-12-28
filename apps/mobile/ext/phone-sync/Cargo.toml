@@ -1,0 +1,37 @@
+[package]
+name = "phone-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nsh-core = "0.11.1"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+block2 = "0.6.2"
+device.workspace = true
+health = { path = "../../../../crates/health" }
+nsh-platform-ios = { version = "0.11.1", default-features = false }
+objc2 = "0.6.5"
+objc2-authentication-services = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"block2",
+	"ASWebAuthenticationSession",
+] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"NSError",
+	"NSObject",
+	"NSString",
+	"NSURL",
+] }
+objc2-ui-kit = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"UIResponder",
+	"UIView",
+	"UIViewController",
+	"UIWindow",
+] }
+place = { path = "../../../../crates/place" }
+protocol.workspace = true

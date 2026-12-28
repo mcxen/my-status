@@ -1,0 +1,106 @@
+_version: 2
+
+status.shared:
+  en: "Showing what you use"
+  zh: "正在显示你用的应用"
+  ja: "使用中のAppを表示しています"
+
+status.notListed:
+  en: "This app is not on the list"
+  zh: "这个应用不在名单里"
+  ja: "このAppはリストにありません"
+
+status.away:
+  en: "Away"
+  zh: "不在电脑前"
+  ja: "離席中"
+
+status.paused:
+  en: "Paused"
+  zh: "已暂停"
+  ja: "一時停止中"
+
+status.signedOut:
+  en: "Not signed in"
+  zh: "未登录"
+  ja: "サインインしていません"
+
+status.notOwner:
+  en: "This account does not own the page"
+  zh: "这个账号不是页面的主人"
+  ja: "このアカウントはページの所有者ではありません"
+
+status.badList:
+  en: "The list cannot be read"
+  zh: "名单格式有错"
+  ja: "リストを読み取れません"
+
+status.unreachable:
+  en: "Cannot connect"
+  zh: "无法连接服务器"
+  ja: "接続できません"
+
+status.failed:
+  en: "Something went wrong"
+  zh: "出错了"
+  ja: "エラーが発生しました"
+
+menu.sign_in:
+  en: "Sign in with my-auth"
+  zh: "用 my-auth 登录"
+  ja: "my-auth でサインイン"
+
+sign_in.signedIn:
+  en: "Signed in"
+  zh: "已登录"
+  ja: "サインインしました"
+
+sign_in.refused:
+  en: "my-auth did not accept the sign-in. Try again."
+  zh: "my-auth 没有通过这次登录，请再试一次"
+  ja: "my-auth がサインインを受け付けませんでした。もう一度お試しください"
+
+sign_in.notOwner:
+  en: "This account does not own the page"
+  zh: "这个账号不是页面的主人"
+  ja: "このアカウントはページの所有者ではありません"
+
+sign_in.unreachable:
+  en: "This Mac cannot reach status.kawa.ee"
+  zh: "这台 Mac 连不上 status.kawa.ee"
+  ja: "このMacから status.kawa.ee に接続できません"
+
+window.about:
+  en: "Your status page shows the app, site and song you use, only from your own list."
+  zh: "状态页会显示你正在用的应用、网站和歌曲，只限你名单里的。"
+  ja: "使用中のApp、サイト、曲をステータスページに表示します。自分のリストにあるものだけです。"
+
+window.open:
+  en: "Open window"
+  zh: "打开窗口"
+  ja: "ウインドウを開く"
+
+menu.share:
+  en: "Show what I use"
+  zh: "显示我在用什么"
+  ja: "使用中のAppを表示"
+
+menu.list:
+  en: "Edit list"
+  zh: "编辑名单"
+  ja: "リストを編集"
+
+menu.page:
+  en: "Open page"
+  zh: "打开状态页"
+  ja: "ページを開く"
+
+menu.login:
+  en: "Open at login"
+  zh: "登录时打开"
+  ja: "ログイン時に開く"
+
+menu.quit:
+  en: "Quit"
+  zh: "退出"
+  ja: "終了"

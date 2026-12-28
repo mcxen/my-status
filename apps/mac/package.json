@@ -1,0 +1,11 @@
+{
+	"name": "@my-status/mac",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "nsh check",
+		"test": "nsh test",
+		"coverage": "nsh test --coverage"
+	}
+}

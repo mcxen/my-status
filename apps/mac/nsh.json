@@ -1,0 +1,33 @@
+{
+	"name": "Status",
+	"id": "me.youfind.status.mac",
+	"version": "0.1.0",
+	"build": 1,
+	"icon": "../../packages/ui/icon.svg",
+	"theme": "../../packages/ui/theme.json",
+	"dependencies": {
+		"mac-presence": {
+			"path": "ext/mac-presence"
+		}
+	},
+	"locales": ["en", "ja", "zh"],
+	"schemes": ["my-status"],
+	"application": { "quitMode": "explicit" },
+	"macos": {
+		"activationPolicy": "accessory",
+		"infoPlist": {
+			"NSAppleEventsUsageDescription": "Reads which site is open in Chrome. Only sites on your own list are shown, by name."
+		},
+		"infoPlistStrings": {
+			"zh-Hans": {
+				"NSAppleEventsUsageDescription": "读取 Chrome 正在打开的网站。只显示你名单里的网站名称。"
+			},
+			"ja": {
+				"NSAppleEventsUsageDescription": "Chromeで開いているサイトを読み取ります。表示するのは自分のリストにあるサイトの名前だけです。"
+			}
+		},
+		"entitlements": {
+			"com.apple.security.automation.apple-events": true
+		}
+	}
+}

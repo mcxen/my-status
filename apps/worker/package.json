@@ -1,0 +1,20 @@
+{
+	"name": "@my-status/worker",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "worker-build --dev && cf dev",
+		"build": "worker-build --release && cf build",
+		"deploy": "cf deploy --prebuilt",
+		"check": "cargo clippy --target wasm32-unknown-unknown -- -D warnings",
+		"test": "worker-build --dev && vp test run"
+	},
+	"dependencies": {
+		"@my-status/web": "workspace:*"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.2.3",
+		"cf": "1.4.0"
+	}
+}

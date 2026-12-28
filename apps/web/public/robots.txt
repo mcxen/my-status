@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /api/openapi.json
+Disallow: /api/
+Disallow: /auth/
+Disallow: /monzo/
+Content-Signal: search=yes, ai-input=yes
+
+Sitemap: https://status.kawa.ee/sitemap.xml

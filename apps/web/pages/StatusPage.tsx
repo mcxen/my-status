@@ -1,0 +1,137 @@
+import { cleanup, computed, effect, lifecycle, resource, signal, Text, View } from "nsh";
+import { t } from "nsh/i18n";
+import {
+	type Balance,
+	DayCalendar,
+	Health,
+	type HealthHistory,
+	healthSeries,
+	Now,
+	NowFigures,
+	PoundRates,
+	Purchases,
+	type Quotas,
+	QuotasLeft,
+	type Rates,
+	ShareReceipt,
+	StatusTable,
+	type Spending,
+	type Status,
+	timeLabel,
+} from "my-status-ui";
+import { known, read } from "../api";
+import { HealthRecords } from "../owner/HealthRecords";
+import { Ledger } from "../owner/Ledger";
+import type { PanelName } from "../types";
+
+const REFRESH = 10_000;
+
+export function StatusPage(props: {
+	owner: boolean;
+	panel: PanelName | null;
+	onClose: () => void;
+	onReturn: () => void;
+}) {
+	const updated = signal<number | null>(null);
+	const status = resource(async ({ signal: abort }) => {
+		const body = await read<Status>("/api/status", abort);
+		updated.set(Date.now());
+		return body;
+	});
+	const health = resource(({ signal: abort }) => read<HealthHistory | null>("/api/health", abort));
+	const purchases = resource(({ signal: abort }) => read<Spending | null>("/api/purchases", abort));
+	const rates = resource(({ signal: abort }) => read<Rates>("/api/rates", abort));
+	const quotas = resource(({ signal: abort }) => read<Quotas | null>("/api/quotas", abort));
+	const balance = resource(({ signal: abort }) => read<Balance[] | null>("/api/balance", abort));
+	let hidden = false;
+	effect(() => {
+		if (lifecycle() === "background") {
+			hidden = true;
+			return;
+		}
+		if (hidden) {
+			for (const part of [status, health, purchases, rates, quotas, balance]) part.refetch();
+			props.onReturn();
+		}
+		hidden = false;
+		const timer = setInterval(() => status.refetch(), REFRESH);
+		cleanup(() => clearInterval(timer));
+	});
+	const presence = () => {
+		const current = status();
+		if (current === undefined || current.presence === null || current.presence.projection === null)
+			return null;
+		const { projection } = current.presence;
+		return status.error() && Date.parse(projection.expiresAt) <= Date.now() ? null : projection;
+	};
+	const place = () => {
+		const current = status();
+		return current === undefined ? null : current.place;
+	};
+	const measured = computed(() => {
+		const history = health();
+		return history ? healthSeries(history) : [];
+	});
+	const nights = () => {
+		const history = health();
+		return history ? history.nights : [];
+	};
+	const source = () => ({
+		presence: presence(),
+		measured: measured(),
+		spending: known(purchases()),
+		quotas: known(quotas()),
+	});
+	const note = () => {
+		const at = updated();
+		if (status.error()) return at === null ? t("page.unreachable") : t("page.stale", { time: timeLabel(at) });
+		return at === null ? t("page.loading") : t("page.updated", { time: timeLabel(at) });
+	};
+	return (
+		<View class="gap-4">
+			<View class="flex-row flex-wrap items-start justify-between gap-4">
+				<View class="shrink">
+					<Now presence={presence()} note={note()} />
+				</View>
+				<NowFigures place={place()} />
+			</View>
+			<StatusTable source={source()} />
+			<If when={measured().length > 0}>
+				<Health measured={measured()} nights={nights()} />
+			</If>
+			<If when={purchases()}>{(spending) => <Purchases spending={spending()} />}</If>
+			<View class="gap-4 md:flex-row">
+				<If when={quotas() || balance()}>
+					<View class="md:flex-1">
+						<QuotasLeft quotas={known(quotas())} balances={known(balance())} />
+					</View>
+				</If>
+				<If when={rates()}>
+					{(current) => (
+						<View class="md:flex-1">
+							<PoundRates rates={current()} />
+						</View>
+					)}
+				</If>
+			</View>
+			<If when={props.owner}>
+				<Text class="pt-6 text-sm text-muted-foreground">{t("owner.private")}</Text>
+				<Ledger />
+				<HealthRecords />
+			</If>
+			<DayCalendar open={props.panel === "calendar"} source={source()} onOpenChange={props.onClose} />
+			<ShareReceipt
+				open={props.panel === "receipt"}
+				source={{
+					presence: presence(),
+					place: place(),
+					history: known(health()),
+					spending: known(purchases()),
+					quotas: known(quotas()),
+					rates: known(rates()),
+				}}
+				onOpenChange={props.onClose}
+			/>
+		</View>
+	);
+}

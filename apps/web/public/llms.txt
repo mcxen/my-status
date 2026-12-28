@@ -1,0 +1,21 @@
+# Pleasure1234's status
+
+> What one person is doing now: the app and song on their Mac, roughly where they are, their sleep, steps and exercise, and how many things they bought.
+
+The page draws itself with JavaScript. The same data is open as JSON, from any site and without a credential.
+
+## Data
+
+- [Now](https://status.kawa.ee/api/status): the app in front, the song that is playing, and the place to about 10 km
+- [Purchases](https://status.kawa.ee/api/purchases): how many by day and category
+- [Health](https://status.kawa.ee/api/health): sleep, steps and exercise by day and by month
+- [Exchange rates](https://status.kawa.ee/api/rates): one pound in yuan, dollars and euros
+
+## API
+
+- [OpenAPI](https://status.kawa.ee/api/openapi.json): every route, including those only the owner can use
+- [Access](https://status.kawa.ee/auth.md): how an agent of the owner gets a token
+
+## Pages
+
+- [About](https://status.kawa.ee/about): where the data comes from, and what is never shown

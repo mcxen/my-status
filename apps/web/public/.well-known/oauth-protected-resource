@@ -1,0 +1,8 @@
+{
+	"resource": "https://status.kawa.ee",
+	"authorization_servers": ["https://auth.yiming1234.cn/api/auth"],
+	"scopes_supported": ["openid", "profile"],
+	"bearer_methods_supported": ["header"],
+	"resource_name": "my status",
+	"resource_documentation": "https://status.kawa.ee/auth.md"
+}

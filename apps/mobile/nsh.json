@@ -1,0 +1,41 @@
+{
+	"name": "Status",
+	"id": "me.youfind.status",
+	"version": "0.1.0",
+	"build": 1,
+	"icon": "../../packages/ui/icon.svg",
+	"theme": "../../packages/ui/theme.json",
+	"dependencies": {
+		"phone-sync": {
+			"path": "ext/phone-sync"
+		},
+		"my-status-ui": {
+			"path": "../../packages/ui"
+		}
+	},
+	"locales": ["en", "ja", "zh"],
+	"ios": {
+		"infoPlist": {
+			"ITSAppUsesNonExemptEncryption": false,
+			"NSHealthShareUsageDescription": "Uploads daily totals of all your health data to your own server. The status page shows only steps, exercise and sleep.",
+			"NSLocationWhenInUseUsageDescription": "Shows on your status page roughly where you are, blurred to about 10 km. The exact place never leaves the phone.",
+			"NSLocationAlwaysAndWhenInUseUsageDescription": "Shows on your status page roughly where you are, blurred to about 10 km. The exact place never leaves the phone."
+		},
+		"infoPlistStrings": {
+			"zh-Hans": {
+				"NSHealthShareUsageDescription": "将所有健康数据的每日汇总上传到你自己的服务器。状态页只显示步数、锻炼和睡眠时长。",
+				"NSLocationWhenInUseUsageDescription": "在状态页显示你的大致位置，模糊到约 10 公里。准确位置不会离开手机。",
+				"NSLocationAlwaysAndWhenInUseUsageDescription": "在状态页显示你的大致位置，模糊到约 10 公里。准确位置不会离开手机。"
+			},
+			"ja": {
+				"NSHealthShareUsageDescription": "すべてのヘルスケアデータの1日ごとの集計を自分のサーバーに送信します。ステータスページに表示するのは、歩数、エクササイズ、睡眠時間だけです。",
+				"NSLocationWhenInUseUsageDescription": "ステータスページにおおよその現在地を約10kmにぼかして表示します。正確な位置がiPhoneの外に送られることはありません。",
+				"NSLocationAlwaysAndWhenInUseUsageDescription": "ステータスページにおおよその現在地を約10kmにぼかして表示します。正確な位置がiPhoneの外に送られることはありません。"
+			}
+		},
+		"entitlements": {
+			"com.apple.developer.healthkit": true,
+			"com.apple.developer.healthkit.background-delivery": true
+		}
+	}
+}

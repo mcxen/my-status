@@ -1,0 +1,29 @@
+import type { HealthMetric, HealthRangeName } from "./health";
+import type { AppCategory, Category, QuotaPeriod, SleepStage } from "./protocol";
+import type { ReceiptPeriod } from "./receipt";
+import type { SpendingGroupName } from "./spending";
+import type { StatusLevel } from "./status";
+
+export type Language = "en" | "ja" | "zh";
+
+export type TextValue = string | number;
+
+export type TextKey =
+	| `status.app.${AppCategory}`
+	| `status.day.${"today" | "yesterday"}`
+	| `status.health.${HealthMetric | "title" | "latest" | "week" | "change" | "daily" | "range"}`
+	| `status.health.range.${HealthRangeName}`
+	| `status.presence.${"away" | "using" | "playing" | "paused"}`
+	| `status.table.${StatusLevel | "title" | "goal" | "met" | "online" | "offline" | "computer" | "phone"}`
+	| `status.calendar.${"title" | "previous" | "next"}`
+	| `status.sleep.${SleepStage | "title" | "average" | "start"}`
+	| `status.load.${"memory" | "disk"}`
+	| "status.place.near"
+	| `status.quotas.${QuotaPeriod | "title" | "missing"}`
+	| "status.rates.title"
+	| `status.spending.${"title" | "none" | "daily" | "share" | "total"}`
+	| `status.spending.category.${Category}`
+	| `status.spending.group.${SpendingGroupName}`
+	| `status.receipt.${ReceiptPeriod | "title" | "period" | "now" | "sleep" | "night" | "busiest" | "thanks" | "close" | "copy" | "failed"}`;
+
+export type PlainTexts = Record<TextKey, Record<never, never>>;

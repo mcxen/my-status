@@ -1,0 +1,12 @@
+node_modules/
+target/
+build/
+dist/
+.nsh/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
+.DS_Store
+*.mobileprovision
+*.p8

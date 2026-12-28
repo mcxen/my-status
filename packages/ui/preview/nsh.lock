@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "my-status-ui",
+      "version": "0.1.0",
+      "path": "..",
+      "exports": {
+        "my-status-ui": "src/index.tsx"
+      }
+    }
+  ]
+}

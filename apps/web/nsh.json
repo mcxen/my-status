@@ -1,0 +1,15 @@
+{
+	"name": "Pleasure1234",
+	"id": "cn.yiming1234.status.web",
+	"version": "0.1.0",
+	"build": 1,
+	"icon": "../../packages/ui/icon.svg",
+	"web": { "base": "/" },
+	"theme": "../../packages/ui/theme.json",
+	"dependencies": {
+		"my-status-ui": {
+			"path": "../../packages/ui"
+		}
+	},
+	"locales": ["en", "ja", "zh"]
+}

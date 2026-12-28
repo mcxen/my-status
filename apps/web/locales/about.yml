@@ -1,0 +1,76 @@
+_version: 2
+
+about.title:
+  en: "About this page"
+  zh: "关于这个页面"
+  ja: "このページについて"
+
+about.subtitle:
+  en: "A live page of what I am doing. My own devices send it, after taking out what is nobody's business."
+  zh: "实时显示我在做什么。数据由我自己的设备发出，不该公开的部分在发出前就去掉了。"
+  ja: "いま何をしているかをリアルタイムに表示します。公開すべきでない情報は、自分のデバイスから送る前に取り除いています。"
+
+about.live:
+  en: "See it live"
+  zh: "查看实时状态"
+  ja: "いまの状態を見る"
+
+about.mac.text:
+  en: "The app in front and the song that is playing, only for apps and sites on my list."
+  zh: "正在使用的应用和正在播放的歌，只限名单里的应用和网站。"
+  ja: "使用中のアプリと再生中の曲。リストにあるアプリとサイトだけです。"
+
+about.phone.text:
+  en: "Steps, exercise and sleep per day, with monthly averages. Where I am, to about 10 km."
+  zh: "每天的步数、锻炼和睡眠时长，另有月平均。所在位置只精确到约 10 公里。"
+  ja: "1日ごとの歩数、エクササイズ、睡眠時間と月平均を表示します。現在地は約10km単位です。"
+
+about.bank.title:
+  en: "Monzo"
+  zh: "Monzo"
+  ja: "Monzo"
+
+about.bank.text:
+  en: "How many things I bought in the last four weeks, by category."
+  zh: "最近四周各类消费的笔数。"
+  ja: "直近4週間の買い物の件数を分類ごとに表示します。"
+
+about.kept.title:
+  en: "What it never shows"
+  zh: "不会显示的内容"
+  ja: "表示しないもの"
+
+about.kept.place:
+  en: "My exact position, or where I have been"
+  zh: "准确位置和去过的地方"
+  ja: "正確な位置と行った場所"
+
+about.kept.titles:
+  en: "Window titles, messages and file names"
+  zh: "窗口标题、消息和文件名"
+  ja: "ウィンドウのタイトル、メッセージ、ファイル名"
+
+about.kept.sites:
+  en: "Addresses of the pages I read"
+  zh: "我浏览的网址"
+  ja: "閲覧しているページのアドレス"
+
+about.kept.bedtime:
+  en: "When I went to bed or woke up"
+  zh: "入睡和起床的时间"
+  ja: "寝た時刻と起きた時刻"
+
+about.kept.amounts:
+  en: "Amounts and shops"
+  zh: "消费金额和商户"
+  ja: "金額と店名"
+
+about.built:
+  en: "Built with Rust, Cloudflare Workers and NSH"
+  zh: "使用 Rust、Cloudflare Workers 和 NSH 构建"
+  ja: "Rust、Cloudflare Workers、NSHで作りました"
+
+about.sources:
+  en: "Where it comes from"
+  zh: "数据从哪里来"
+  ja: "データの出どころ"

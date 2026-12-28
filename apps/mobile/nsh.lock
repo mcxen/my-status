@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "my-status-ui",
+      "version": "0.1.0",
+      "path": "../../packages/ui",
+      "exports": {
+        "my-status-ui": "src/index.tsx"
+      }
+    },
+    {
+      "name": "phone-sync",
+      "version": "0.1.0",
+      "path": "ext/phone-sync",
+      "module": "phone-sync"
+    }
+  ]
+}

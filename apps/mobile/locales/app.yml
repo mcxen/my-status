@@ -1,0 +1,76 @@
+_version: 2
+
+sign_in.about:
+  en: "Keeps the history of all your Health data on your own server. The status page shows only sleep, steps and exercise, and where you are to about 10 km."
+  zh: "把全部健康数据的历史存到你自己的服务器。状态页只显示睡眠、步数和锻炼，以及约 10 公里范围的位置。"
+  ja: "すべてのヘルスケアデータの履歴を自分のサーバーに保存します。ステータスページには、睡眠、歩数、エクササイズと、約10km単位の現在地だけを表示します。"
+
+sign_in.start:
+  en: "Sign in with my-auth"
+  zh: "用 my-auth 登录"
+  ja: "my-auth でサインイン"
+
+sign_in.access:
+  en: "When iOS asks, turn on every topic, then choose All Recorded Data. For the place, choose Always."
+  zh: "系统询问时，先选择全部项目，再选“所有已记录的数据”。位置请选“始终”。"
+  ja: "確認画面では、すべての項目をオンにしてから、記録済みのすべてのデータを選んでください。位置情報は「常に」を選んでください。"
+
+sync.start:
+  en: "Sync"
+  zh: "同步"
+  ja: "同期"
+
+sync.syncing:
+  en: "Syncing"
+  zh: "正在同步"
+  ja: "同期中"
+
+sync.synced:
+  en: "Synced"
+  zh: "已同步"
+  ja: "同期しました"
+
+sync.signedOut:
+  en: "Not signed in"
+  zh: "未登录"
+  ja: "サインインしていません"
+
+sync.notOwner:
+  en: "This account does not own this page"
+  zh: "这个账号不是页面的主人"
+  ja: "このアカウントはこのページの所有者ではありません"
+
+sync.locked:
+  en: "Unlock the phone to read Health"
+  zh: "解锁手机后才能读取健康数据"
+  ja: "ヘルスケアを読み取るにはロックを解除してください"
+
+sync.noData:
+  en: "No data. Allow reading in the Health app"
+  zh: "没有数据，请在“健康”App 里允许读取"
+  ja: "データがありません。ヘルスケアAppで読み取りを許可してください"
+
+sync.unreachable:
+  en: "Cannot connect"
+  zh: "无法连接服务器"
+  ja: "接続できません"
+
+sync.failed:
+  en: "Sync failed"
+  zh: "同步失败"
+  ja: "同期に失敗しました"
+
+sync.unavailable:
+  en: "Health is not available on this device"
+  zh: "此设备没有健康数据"
+  ja: "このデバイスではヘルスケアを利用できません"
+
+trends.none:
+  en: "The status page has no health data to show"
+  zh: "状态页上没有可显示的健康数据"
+  ja: "ステータスページに表示できるデータがありません"
+
+trends.unreachable:
+  en: "The status page did not answer"
+  zh: "状态页没有响应"
+  ja: "ステータスページが応答しません"

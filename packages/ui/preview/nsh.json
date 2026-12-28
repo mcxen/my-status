@@ -1,0 +1,12 @@
+{
+	"name": "Preview",
+	"id": "cn.yiming1234.status.ui",
+	"version": "0.1.0",
+	"theme": "../theme.json",
+	"locales": ["en", "ja", "zh"],
+	"dependencies": {
+		"my-status-ui": {
+			"path": ".."
+		}
+	}
+}

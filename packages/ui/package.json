@@ -1,0 +1,15 @@
+{
+	"name": "@my-status/ui",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "nsh run preview --target web",
+		"check": "nsh check preview",
+		"test": "nsh test preview",
+		"coverage": "nsh test preview --coverage"
+	},
+	"dependencies": {
+		"lucide": "1.96.0"
+	}
+}

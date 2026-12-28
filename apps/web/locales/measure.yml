@@ -1,0 +1,251 @@
+_version: 2
+
+measure.title:
+  en: "All health data"
+  zh: "全部健康数据"
+  ja: "すべてのヘルスケアデータ"
+
+measure.note:
+  en: "Daily averages"
+  zh: "每日平均"
+  ja: "1日平均"
+
+measure.group.activity:
+  en: "Activity"
+  zh: "活动"
+  ja: "アクティビティ"
+
+measure.group.heart:
+  en: "Heart"
+  zh: "心脏"
+  ja: "心臓"
+
+measure.group.sleep:
+  en: "Sleep and breathing"
+  zh: "睡眠和呼吸"
+  ja: "睡眠と呼吸"
+
+measure.group.walking:
+  en: "Walking"
+  zh: "步行"
+  ja: "歩行"
+
+measure.group.workouts:
+  en: "Workouts"
+  zh: "体能训练"
+  ja: "ワークアウト"
+
+measure.group.sound:
+  en: "Sound"
+  zh: "声音"
+  ja: "音"
+
+measure.group.body:
+  en: "Body"
+  zh: "身体"
+  ja: "身体"
+
+measure.steps:
+  en: "Steps"
+  zh: "步数"
+  ja: "歩数"
+
+measure.walkingDistance:
+  en: "Walking and running"
+  zh: "步行和跑步"
+  ja: "ウォーキングとランニング"
+
+measure.cyclingDistance:
+  en: "Cycling"
+  zh: "骑行"
+  ja: "サイクリング"
+
+measure.flights:
+  en: "Flights climbed"
+  zh: "爬楼层数"
+  ja: "上った階数"
+
+measure.activeEnergy:
+  en: "Active energy"
+  zh: "活动能量"
+  ja: "アクティブエネルギー"
+
+measure.restingEnergy:
+  en: "Resting energy"
+  zh: "静息能量"
+  ja: "安静時エネルギー"
+
+measure.exercise:
+  en: "Exercise"
+  zh: "锻炼"
+  ja: "エクササイズ"
+
+measure.standMinutes:
+  en: "Standing"
+  zh: "站立时间"
+  ja: "スタンド時間"
+
+measure.standHours:
+  en: "Stand hours"
+  zh: "站立小时数"
+  ja: "スタンドの時間数"
+
+measure.daylight:
+  en: "Time in daylight"
+  zh: "日照时间"
+  ja: "日光の下の時間"
+
+measure.effort:
+  en: "Physical effort"
+  zh: "体力消耗"
+  ja: "運動強度"
+
+measure.heartRate:
+  en: "Heart rate"
+  zh: "心率"
+  ja: "心拍数"
+
+measure.restingHeartRate:
+  en: "Resting heart rate"
+  zh: "静息心率"
+  ja: "安静時心拍数"
+
+measure.walkingHeartRate:
+  en: "Walking heart rate"
+  zh: "步行心率"
+  ja: "歩行時心拍数"
+
+measure.heartRateVariability:
+  en: "Heart rate variability"
+  zh: "心率变异性"
+  ja: "心拍変動"
+
+measure.vo2Max:
+  en: "VO₂ max"
+  zh: "最大摄氧量"
+  ja: "最大酸素摂取量"
+
+measure.oxygen:
+  en: "Blood oxygen"
+  zh: "血氧"
+  ja: "血中酸素"
+
+measure.asleep:
+  en: "Asleep"
+  zh: "睡着"
+  ja: "睡眠"
+
+measure.core:
+  en: "Core sleep"
+  zh: "核心睡眠"
+  ja: "コア睡眠"
+
+measure.deep:
+  en: "Deep sleep"
+  zh: "深度睡眠"
+  ja: "深い睡眠"
+
+measure.rem:
+  en: "REM sleep"
+  zh: "快速眼动睡眠"
+  ja: "レム睡眠"
+
+measure.awake:
+  en: "Awake"
+  zh: "清醒"
+  ja: "覚醒"
+
+measure.respiratoryRate:
+  en: "Breaths a minute"
+  zh: "每分钟呼吸"
+  ja: "1分間の呼吸数"
+
+measure.breathingDisturbances:
+  en: "Breathing disturbances"
+  zh: "呼吸紊乱"
+  ja: "呼吸の乱れ"
+
+measure.wristTemperature:
+  en: "Wrist temperature"
+  zh: "手腕温度"
+  ja: "手首の温度"
+
+measure.walkingSpeed:
+  en: "Walking speed"
+  zh: "步行速度"
+  ja: "歩行速度"
+
+measure.stepLength:
+  en: "Step length"
+  zh: "步长"
+  ja: "歩幅"
+
+measure.doubleSupport:
+  en: "Double support"
+  zh: "双脚支撑"
+  ja: "両脚支持"
+
+measure.asymmetry:
+  en: "Asymmetry"
+  zh: "步行不对称"
+  ja: "非対称性"
+
+measure.steadiness:
+  en: "Steadiness"
+  zh: "步行稳定性"
+  ja: "安定性"
+
+measure.stairsUp:
+  en: "Stairs up"
+  zh: "上楼速度"
+  ja: "階段を上る速度"
+
+measure.stairsDown:
+  en: "Stairs down"
+  zh: "下楼速度"
+  ja: "階段を下りる速度"
+
+measure.sixMinuteWalk:
+  en: "Six-minute walk"
+  zh: "六分钟步行"
+  ja: "6分間歩行"
+
+measure.walkingWorkout:
+  en: "Walk"
+  zh: "步行"
+  ja: "ウォーキング"
+
+measure.cyclingWorkout:
+  en: "Ride"
+  zh: "骑行"
+  ja: "サイクリング"
+
+measure.runningWorkout:
+  en: "Run"
+  zh: "跑步"
+  ja: "ランニング"
+
+measure.workoutEffort:
+  en: "Effort"
+  zh: "训练强度"
+  ja: "負荷"
+
+measure.environmentSound:
+  en: "Surroundings"
+  zh: "环境音量"
+  ja: "環境音"
+
+measure.headphoneSound:
+  en: "Headphones"
+  zh: "耳机音量"
+  ja: "ヘッドフォン"
+
+measure.soundReduction:
+  en: "Noise reduction"
+  zh: "降噪"
+  ja: "騒音低減"
+
+measure.weight:
+  en: "Weight"
+  zh: "体重"
+  ja: "体重"

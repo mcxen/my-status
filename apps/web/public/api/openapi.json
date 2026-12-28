@@ -1,0 +1,1974 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "my status API",
+    "description": "What one person is doing now, their health and their spending. The public data is open to anyone; the full data needs an access token of the owner.",
+    "license": {
+      "name": "MIT"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://status.kawa.ee"
+    }
+  ],
+  "paths": {
+    "/api/status": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What the owner is doing now, and roughly where",
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "description": "A part is null while the owner hides it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "Sleep, steps and exercise",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "The past 53 weeks by day and everything by month. Null while hidden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/HealthHistory"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/purchases": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "How many purchases the owner made, by day and category",
+        "operationId": "purchases",
+        "responses": {
+          "200": {
+            "description": "The 31 days that end on the last complete day. Null while hidden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Spending"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/rates": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What one pound was worth on the past working days, from the European Central Bank",
+        "operationId": "rates",
+        "responses": {
+          "200": {
+            "description": "Reference rates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rates"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The bank did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/quotas": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "What is left of the owner's AI coding plans",
+        "operationId": "quotas",
+        "responses": {
+          "200": {
+            "description": "Null while hidden. A plan that did not answer is null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Quotas"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/balance": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "What is left of the owner's prepaid API credit",
+        "operationId": "balance",
+        "responses": {
+          "200": {
+            "description": "Null for other people while hidden.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "$ref": "#/components/schemas/Balance"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The service did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/health/types": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "The Health types that are stored",
+        "operationId": "health_types",
+        "responses": {
+          "200": {
+            "description": "By identifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HealthType"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/health/records": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Daily totals of the Health types",
+        "operationId": "health_records",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "The first day. 29 days before `to` if left out. A period has at most 366 days.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CalendarDate"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "The last day. Today if left out.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CalendarDate"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "A HealthKit identifier. Every type if left out.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "HKQuantityTypeIdentifierHeartRate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The days with data, oldest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthRecords"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Replace the stored Health data from the first day sent to the last",
+        "operationId": "put_health_records",
+        "requestBody": {
+          "description": "1 to 50 days, oldest first",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HealthRecords"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Stored."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The body is over 2 MB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "An unknown type, or days out of order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/ledger": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "The ledger",
+        "operationId": "ledger",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "The first day. 29 days before `to` if left out. A period has at most 366 days.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CalendarDate"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "The last day. Today if left out.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CalendarDate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entries, latest first. Money spent is negative, in minor units.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Entry"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/spending": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "What each month cost by category",
+        "operationId": "spending",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "The first day. 29 days before `to` if left out. A period has at most 366 days.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CalendarDate"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "The last day. Today if left out.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CalendarDate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Oldest first. Counts purchases only, not transfers or refunds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MonthSpending"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/presence": {
+      "put": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Publish what the owner is doing",
+        "operationId": "put_presence",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Shown until the lease ends."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A later sequence was already accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A text is too long or an icon is not one of the site's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/presence/clear": {
+      "post": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Take it down before the lease ends",
+        "operationId": "clear_presence",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresenceClearRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Nothing is shown."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A later sequence was already accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/place": {
+      "put": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Publish roughly where the owner is",
+        "operationId": "put_place",
+        "requestBody": {
+          "description": "Null takes the place down",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Place"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Shown until another place replaces it. None before it is kept."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "More precise than a tenth of a degree, or not on earth.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/admin": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "The owner's settings",
+        "operationId": "admin",
+        "responses": {
+          "200": {
+            "description": "Null for other people.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Admin"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/hidden": {
+      "put": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Choose the sections nobody else sees",
+        "operationId": "put_hidden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Section"
+                },
+                "uniqueItems": true
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Stored."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Activity": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppCategory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "customLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Admin": {
+        "type": "object",
+        "required": [
+          "hidden",
+          "monzo"
+        ],
+        "properties": {
+          "hidden": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            },
+            "uniqueItems": true
+          },
+          "monzo": {
+            "$ref": "#/components/schemas/Monzo"
+          }
+        }
+      },
+      "AppCategory": {
+        "type": "string",
+        "enum": [
+          "public.app-category.action-games",
+          "public.app-category.adventure-games",
+          "public.app-category.arcade-games",
+          "public.app-category.board-games",
+          "public.app-category.business",
+          "public.app-category.card-games",
+          "public.app-category.casino-games",
+          "public.app-category.developer-tools",
+          "public.app-category.dice-games",
+          "public.app-category.education",
+          "public.app-category.educational-games",
+          "public.app-category.entertainment",
+          "public.app-category.family-games",
+          "public.app-category.finance",
+          "public.app-category.games",
+          "public.app-category.graphics-design",
+          "public.app-category.healthcare-fitness",
+          "public.app-category.kids-games",
+          "public.app-category.lifestyle",
+          "public.app-category.medical",
+          "public.app-category.music",
+          "public.app-category.music-games",
+          "public.app-category.news",
+          "public.app-category.photography",
+          "public.app-category.productivity",
+          "public.app-category.puzzle-games",
+          "public.app-category.racing-games",
+          "public.app-category.reference",
+          "public.app-category.role-playing-games",
+          "public.app-category.simulation-games",
+          "public.app-category.social-networking",
+          "public.app-category.sports",
+          "public.app-category.sports-games",
+          "public.app-category.strategy-games",
+          "public.app-category.travel",
+          "public.app-category.trivia-games",
+          "public.app-category.utilities",
+          "public.app-category.video",
+          "public.app-category.weather",
+          "public.app-category.word-games"
+        ]
+      },
+      "Application": {
+        "type": "object",
+        "required": [
+          "displayName"
+        ],
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "activity": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Activity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "icon": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Icon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Availability": {
+        "type": "string",
+        "enum": [
+          "idle",
+          "active"
+        ]
+      },
+      "Balance": {
+        "type": "object",
+        "required": [
+          "currency",
+          "amount"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "CalendarDate": {
+        "type": "string",
+        "format": "date"
+      },
+      "Category": {
+        "type": "string",
+        "description": "The categories of the owner's own ledger. Purchases from a bank are sorted into the same ones.",
+        "enum": [
+          "groceries",
+          "eating_out",
+          "meal_deal",
+          "coffee",
+          "travel",
+          "subscriptions",
+          "transport",
+          "shopping",
+          "other"
+        ]
+      },
+      "CategoryCount": {
+        "type": "object",
+        "required": [
+          "category",
+          "count"
+        ],
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "CategorySpending": {
+        "type": "object",
+        "required": [
+          "category",
+          "amount",
+          "count"
+        ],
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/Category"
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Pence."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "CategoryTotal": {
+        "type": "object",
+        "description": "For a workout the value is its `HKWorkoutActivityType`.",
+        "required": [
+          "value",
+          "count",
+          "minutes"
+        ],
+        "properties": {
+          "value": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "minutes": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ClearReason": {
+        "type": "string",
+        "enum": [
+          "paused",
+          "sleep",
+          "shutdown",
+          "privacyChanged",
+          "connectionRemoved"
+        ]
+      },
+      "Entry": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Source"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "date",
+              "amount",
+              "currency",
+              "description",
+              "category"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "date": {
+                "$ref": "#/components/schemas/CalendarDate"
+              },
+              "amount": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/components/schemas/Category"
+              }
+            }
+          }
+        ]
+      },
+      "HealthDay": {
+        "type": "object",
+        "required": [
+          "date"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "stepCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "asleepMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "appleExerciseMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "HealthHistory": {
+        "type": "object",
+        "required": [
+          "days",
+          "months",
+          "nights"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthDay"
+            }
+          },
+          "months": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthMonth"
+            }
+          },
+          "nights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SleepNight"
+            }
+          }
+        }
+      },
+      "HealthMonth": {
+        "type": "object",
+        "required": [
+          "start"
+        ],
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "averageStepCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "averageAsleepMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "averageAppleExerciseMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "HealthRecord": {
+        "type": "object",
+        "description": "Keys are the type identifiers of HealthKit.",
+        "required": [
+          "date",
+          "quantities",
+          "categories",
+          "night"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "quantities": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Statistics"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "categories": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CategoryTotal"
+              }
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "night": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SleepSpan"
+            },
+            "description": "Empty when nothing was slept."
+          }
+        },
+        "additionalProperties": false
+      },
+      "HealthRecords": {
+        "type": "object",
+        "description": "Sent to the server, they replace everything stored from the first day to the last.",
+        "required": [
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthRecord"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HealthType": {
+        "type": "object",
+        "description": "A type of which something is stored, from its first day to its last.",
+        "required": [
+          "identifier",
+          "first",
+          "last",
+          "days"
+        ],
+        "properties": {
+          "identifier": {
+            "type": "string"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "first": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "last": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "Icon": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Lease": {
+        "type": "object",
+        "required": [
+          "ttlSeconds"
+        ],
+        "properties": {
+          "ttlSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "Load": {
+        "type": "object",
+        "required": [
+          "cpuPercent",
+          "memory",
+          "disk"
+        ],
+        "properties": {
+          "cpuPercent": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "memory": {
+            "$ref": "#/components/schemas/Usage"
+          },
+          "disk": {
+            "$ref": "#/components/schemas/Usage"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Media": {
+        "type": "object",
+        "required": [
+          "playback"
+        ],
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "artist": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "playback": {
+            "$ref": "#/components/schemas/Playback"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MonthSpending": {
+        "type": "object",
+        "description": "What a calendar month cost, for the owner only.",
+        "required": [
+          "start",
+          "categories"
+        ],
+        "properties": {
+          "start": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategorySpending"
+            }
+          }
+        }
+      },
+      "Monzo": {
+        "type": "string",
+        "enum": [
+          "disconnected",
+          "unapproved",
+          "connected"
+        ]
+      },
+      "Place": {
+        "type": "object",
+        "description": "The middle of the cell the owner is in: 0.1 degrees each way, which is 11 km from north to south\nand 7 km from west to east in England.",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Playback": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/PlaybackState"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PlaybackState": {
+        "type": "string",
+        "enum": [
+          "playing",
+          "paused"
+        ]
+      },
+      "PoundRate": {
+        "type": "object",
+        "required": [
+          "date",
+          "cny",
+          "usd",
+          "eur"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "cny": {
+            "type": "number",
+            "format": "double"
+          },
+          "usd": {
+            "type": "number",
+            "format": "double"
+          },
+          "eur": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "PresenceClearData": {
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/ClearReason"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PresenceClearRequest": {
+        "type": "object",
+        "required": [
+          "meta",
+          "data"
+        ],
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/PresenceMeta"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PresenceClearData"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PresenceData": {
+        "type": "object",
+        "required": [
+          "availability",
+          "lease"
+        ],
+        "properties": {
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "lease": {
+            "$ref": "#/components/schemas/Lease"
+          },
+          "application": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Application"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "media": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Media"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "load": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Load"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "PresenceMeta": {
+        "type": "object",
+        "required": [
+          "sequence"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "PresenceProjection": {
+        "type": "object",
+        "required": [
+          "availability",
+          "updatedAt",
+          "expiresAt"
+        ],
+        "properties": {
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "application": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Application"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "media": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Media"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "load": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Load"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "PresenceRequest": {
+        "type": "object",
+        "required": [
+          "meta",
+          "data"
+        ],
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/PresenceMeta"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PresenceData"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PresenceState": {
+        "type": "object",
+        "properties": {
+          "projection": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PresenceProjection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Quota": {
+        "type": "object",
+        "required": [
+          "period",
+          "percentLeft"
+        ],
+        "properties": {
+          "period": {
+            "$ref": "#/components/schemas/QuotaPeriod"
+          },
+          "percentLeft": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "resetsAt": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix milliseconds.\n`None` for a window that starts with the next use."
+          }
+        }
+      },
+      "QuotaPeriod": {
+        "type": "string",
+        "enum": [
+          "fiveHours",
+          "week",
+          "month"
+        ]
+      },
+      "Quotas": {
+        "type": "object",
+        "properties": {
+          "opencodeGo": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Quota"
+            }
+          },
+          "commandCode": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Quota"
+            }
+          }
+        }
+      },
+      "Rates": {
+        "type": "object",
+        "required": [
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoundRate"
+            }
+          }
+        }
+      },
+      "Section": {
+        "type": "string",
+        "enum": [
+          "presence",
+          "place",
+          "health",
+          "spending",
+          "quotas",
+          "balance"
+        ]
+      },
+      "SleepNight": {
+        "type": "object",
+        "description": "The longest sleep that ended on a day, from the first minute asleep to the last. It has no time of day.",
+        "required": [
+          "date",
+          "spans"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "spans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SleepSpan"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "SleepSpan": {
+        "type": "object",
+        "required": [
+          "stage",
+          "minutes"
+        ],
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/SleepStage"
+          },
+          "minutes": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SleepStage": {
+        "type": "string",
+        "description": "The names of `HKCategoryValueSleepAnalysis`.",
+        "enum": [
+          "awake",
+          "asleepUnspecified",
+          "asleepCore",
+          "asleepDeep",
+          "asleepREM"
+        ]
+      },
+      "Source": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "created",
+              "source"
+            ],
+            "properties": {
+              "created": {
+                "type": "string"
+              },
+              "settled": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "merchant": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "monzo"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "vesper"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "Spending": {
+        "type": "object",
+        "required": [
+          "date",
+          "days"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpendingDay"
+            }
+          }
+        }
+      },
+      "SpendingDay": {
+        "type": "object",
+        "required": [
+          "date",
+          "categories"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/CalendarDate"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryCount"
+            }
+          }
+        }
+      },
+      "Statistics": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "sum"
+            ],
+            "properties": {
+              "sum": {
+                "type": "number",
+                "format": "double"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "average",
+              "minimum",
+              "maximum"
+            ],
+            "properties": {
+              "average": {
+                "type": "number",
+                "format": "double"
+              },
+              "minimum": {
+                "type": "number",
+                "format": "double"
+              },
+              "maximum": {
+                "type": "number",
+                "format": "double"
+              }
+            }
+          }
+        ],
+        "description": "What HealthKit computes for a cumulative and for a discrete quantity."
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "presence": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PresenceState"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "place": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Place"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "description": "In bytes.",
+        "required": [
+          "used",
+          "total"
+        ],
+        "properties": {
+          "used": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token for https://status.kawa.ee issued by https://auth.yiming1234.cn. See /auth.md."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "public",
+      "description": "Open to anyone, from any site"
+    },
+    {
+      "name": "owner",
+      "description": "Needs the owner's access token"
+    }
+  ]
+}

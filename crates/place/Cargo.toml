@@ -1,0 +1,23 @@
+[package]
+name = "place"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+objc2 = "0.6.5"
+objc2-core-location = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"CLError",
+	"CLLocation",
+	"CLLocationManager",
+	"CLLocationManagerDelegate",
+] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"NSArray",
+	"NSError",
+	"NSObject",
+] }
+protocol.workspace = true

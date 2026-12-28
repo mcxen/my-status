@@ -1,0 +1,11 @@
+{
+	"name": "@my-status/web",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "nsh package --target web --out dist && node build.ts",
+		"check": "nsh check && nsh build",
+		"test": "nsh test --target web"
+	}
+}

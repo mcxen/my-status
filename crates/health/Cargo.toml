@@ -1,0 +1,49 @@
+[package]
+name = "health"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+block2 = "0.6.2"
+device.workspace = true
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"NSArray",
+	"NSCalendar",
+	"NSDate",
+	"NSDateFormatter",
+	"NSEnumerator",
+	"NSError",
+	"NSFormatter",
+	"NSLocale",
+	"NSPredicate",
+	"NSProcessInfo",
+	"NSSet",
+	"NSString",
+	"NSUserDefaults",
+] }
+objc2-health-kit = { version = "0.3.2", default-features = false, features = [
+	"std",
+	"block2",
+	"HKCategorySample",
+	"HKDefines",
+	"HKHealthStore",
+	"HKObject",
+	"HKObjectType",
+	"HKObserverQuery",
+	"HKQuantity",
+	"HKQuantityAggregationStyle",
+	"HKQuery",
+	"HKQueryDescriptor",
+	"HKSample",
+	"HKSampleQuery",
+	"HKStatistics",
+	"HKStatisticsCollectionQuery",
+	"HKTypeIdentifiers",
+	"HKUnit",
+	"HKWorkout",
+] }
+protocol.workspace = true

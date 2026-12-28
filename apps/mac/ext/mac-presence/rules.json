@@ -1,0 +1,11 @@
+{
+	"apps": {
+		"com.apple.dt.Xcode": { "displayName": "Xcode", "icon": { "url": "/icons/xcode.png" } },
+		"com.google.Chrome": { "displayName": "Google Chrome", "icon": { "url": "/icons/google-chrome.png" } },
+		"com.mitchellh.ghostty": { "displayName": "Ghostty", "icon": { "url": "/icons/ghostty.png" } },
+		"com.tencent.QQMusicMac": { "displayName": "QQ 音乐", "icon": { "url": "/icons/qq-music.png" } }
+	},
+	"sites": {
+		"github.com": "GitHub"
+	}
+}

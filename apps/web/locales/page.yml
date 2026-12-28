@@ -1,0 +1,76 @@
+_version: 2
+
+page.title:
+  en: "Pleasure1234"
+  zh: "Pleasure1234"
+  ja: "Pleasure1234"
+
+page.document_title:
+  en: "Pleasure1234's status"
+  zh: "Pleasure1234 的近况"
+  ja: "Pleasure1234の近況"
+
+page.about_title:
+  en: "About Pleasure1234's status"
+  zh: "关于 Pleasure1234 的近况"
+  ja: "Pleasure1234の近況について"
+
+page.loading:
+  en: "Loading"
+  zh: "正在读取"
+  ja: "読み込み中"
+
+page.updated:
+  en: "Updated at %{time}"
+  zh: "更新于 %{time}"
+  ja: "%{time}に更新"
+
+page.unreachable:
+  en: "Cannot connect. Trying again shortly"
+  zh: "暂时连不上，稍后会自动重试"
+  ja: "接続できません。まもなく再試行します"
+
+page.stale:
+  en: "Connection lost. Last updated at %{time}"
+  zh: "连接断开，停在 %{time}"
+  ja: "接続が切れました。最終更新 %{time}"
+
+page.about:
+  en: "About"
+  zh: "关于"
+  ja: "このページについて"
+
+page.sign_in:
+  en: "Sign in"
+  zh: "登录"
+  ja: "ログイン"
+
+page.share:
+  en: "Share a receipt"
+  zh: "小票"
+  ja: "レシートを共有"
+
+page.settings_title:
+  en: "Settings – Pleasure1234's status"
+  zh: "设置 – Pleasure1234 的近况"
+  ja: "設定 – Pleasure1234の近況"
+
+page.switch:
+  en: "Switch to %{to}"
+  zh: "切换到%{to}"
+  ja: "%{to}に切り替え"
+
+page.theme.light:
+  en: "light"
+  zh: "浅色"
+  ja: "ライト"
+
+page.theme.dark:
+  en: "dark"
+  zh: "深色"
+  ja: "ダーク"
+
+page.calendar:
+  en: "Calendar"
+  zh: "日历"
+  ja: "カレンダー"
