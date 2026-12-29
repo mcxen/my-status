@@ -49,7 +49,7 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
         .get_async("/auth/device", |req, ctx| answer(account::device_sign_in(req, ctx)))
         .post_async("/auth/device", |req, ctx| answer(account::open_device_session(req, ctx)))
         .post_async("/auth/sign-out", |req, ctx| answer(account::sign_out(req, ctx)))
-        .or_else_any_method("/*path", |_, _| Refusal::new(404, "Not found").response())
+        .or_else_any_method_async("/*path", missing)
         .run(req, env)
         .await?;
     if response.status_code() == 405 {
@@ -58,6 +58,19 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
         response.headers_mut().set("allow", &allowed)?;
     }
     Ok(response)
+}
+
+// While a deploy spreads, a new page can ask an old version for its files. `_headers` would let
+// caches keep that refusal for a year, so it is answered here and not with the files.
+async fn missing(req: Request, ctx: Context) -> Result<Response> {
+    let path = req.path();
+    if req.method() != Method::Get || ["/api/", "/auth/", "/monzo/"].iter().any(|api| path.starts_with(api)) {
+        return Refusal::new(404, "Not found").response();
+    }
+    let page = ctx.env.assets("ASSETS")?.fetch(req.url()?.join("/404")?, None).await?;
+    let headers = page.headers().clone();
+    headers.set("cache-control", "no-store")?;
+    Ok(page.with_status(404).with_headers(headers))
 }
 
 async fn owner<F: Future<Output = Reply>>(

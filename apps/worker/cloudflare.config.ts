@@ -35,12 +35,12 @@ export default defineConfig((ctx) => {
 			workersDev: false,
 			previewUrls: false,
 			assets: {
-				notFoundHandling: "404-page",
 				runWorkerFirst: ["/api/*", "!/api/openapi.json", "/monzo/*", "/auth/*"],
 			},
 			triggers: [triggers.scheduled({ schedule: "*/10 * * * *" })],
 			observability: { logs: { enabled: true, invocationLogs: false } },
 			env: {
+				ASSETS: bindings.assets(),
 				DB: bindings.d1({ name: "my-status" }),
 				LIVE: bindings.durableObject({ exportName: "Live", worker: "my-status" }),
 				TIMEZONE: bindings.text("Europe/London"),

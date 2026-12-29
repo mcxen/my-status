@@ -193,6 +193,13 @@ test("errors", async () => {
 	expect(refused.headers.get("allow")).toBe("GET");
 });
 
+test("missing files", async () => {
+	const missing = await get("/app.0000000000.js", NOBODY);
+	expect(missing.status).toBe(404);
+	expect(missing.headers.get("cache-control")).toBe("no-store");
+	expect(await missing.text()).toContain("Page not found");
+});
+
 test("access tokens", async () => {
 	const ledgerWith = async (token: string) => (await get("/api/ledger", bearer(token))).status;
 	expect(await ledgerWith(accessToken(claims()))).toBe(200);
