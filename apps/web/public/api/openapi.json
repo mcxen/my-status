@@ -43,11 +43,11 @@
         "tags": [
           "public"
         ],
-        "summary": "Sleep, steps and exercise",
+        "summary": "Sleep, steps, exercise and heart rate",
         "operationId": "health",
         "responses": {
           "200": {
-            "description": "The past 53 weeks by day and everything by month. Null while hidden.",
+            "description": "The past 53 weeks by day, everything by month, and the heart rate of the latest day by half hour. Null while hidden.",
             "content": {
               "application/json": {
                 "schema": {
@@ -453,50 +453,6 @@
       }
     },
     "/api/health/heart-rate": {
-      "get": {
-        "tags": [
-          "owner"
-        ],
-        "summary": "The heart rate of the latest day, by half hour",
-        "operationId": "heart_rate",
-        "responses": {
-          "200": {
-            "description": "Earliest first. Empty before the first upload.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HeartRate"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The query or the body has another shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "The token is missing, expired or not the owner's.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ]
-      },
       "put": {
         "tags": [
           "owner"
@@ -1402,7 +1358,8 @@
         "required": [
           "days",
           "months",
-          "nights"
+          "nights",
+          "heartRate"
         ],
         "properties": {
           "days": {
@@ -1421,6 +1378,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SleepNight"
+            }
+          },
+          "heartRate": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeartRateSpan"
             }
           }
         }
@@ -1555,7 +1518,7 @@
       },
       "HeartRate": {
         "type": "object",
-        "description": "The heart rate of one day so far. It tells when the owner sleeps and trains, so only the owner reads it.",
+        "description": "The heart rate of one day so far.",
         "required": [
           "spans"
         ],

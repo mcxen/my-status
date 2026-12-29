@@ -1,6 +1,6 @@
 # Pleasure1234's status
 
-> What one person is doing now: the app and song on their Mac, roughly where they are, their sleep, steps and exercise, and how many things they bought.
+> What one person is doing now: the app and song on their Mac, roughly where they are, their sleep, steps, exercise and heart rate, and how many things they bought.
 
 The page draws itself with JavaScript. The same data is open as JSON, from any site and without a credential.
 
@@ -8,7 +8,7 @@ The page draws itself with JavaScript. The same data is open as JSON, from any s
 
 - [Now](https://status.kawa.ee/api/status): the app in front, the song that is playing, and the place to about 10 km
 - [Purchases](https://status.kawa.ee/api/purchases): how many by day and category
-- [Health](https://status.kawa.ee/api/health): sleep, steps and exercise by day and by month
+- [Health](https://status.kawa.ee/api/health): sleep, steps and exercise by day and by month, and the heart rate of today by half hour
 - [Exchange rates](https://status.kawa.ee/api/rates): one pound in yuan, dollars and euros
 
 ## API

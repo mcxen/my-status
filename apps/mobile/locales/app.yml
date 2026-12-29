@@ -1,9 +1,9 @@
 _version: 2
 
 sign_in.about:
-  en: "Choose what your status page shows and say what you are doing. It also keeps the history of all your Health data on your own server; the page shows only sleep, steps and exercise, and where you are to about 10 km."
-  zh: "决定状态页显示什么，写一句你在做什么。全部健康数据的历史也会存到你自己的服务器，页面只显示睡眠、步数和锻炼，以及约 10 公里范围的位置。"
-  ja: "ステータスページに表示するものを選び、いましていることを書けます。すべてのヘルスケアデータの履歴も自分のサーバーに保存し、ページには睡眠、歩数、エクササイズと、約10km単位の現在地だけを表示します。"
+  en: "Choose what your status page shows and say what you are doing. It also keeps the history of all your Health data on your own server; the page shows only sleep, steps, exercise and the heart rate of today, and where you are to about 10 km."
+  zh: "决定状态页显示什么，写一句你在做什么。全部健康数据的历史也会存到你自己的服务器，页面只显示睡眠、步数、锻炼和当天的心率，以及约 10 公里范围的位置。"
+  ja: "ステータスページに表示するものを選び、いましていることを書けます。すべてのヘルスケアデータの履歴も自分のサーバーに保存し、ページには睡眠、歩数、エクササイズ、今日の心拍数と、約10km単位の現在地だけを表示します。"
 
 sign_in.start:
   en: "Sign in with my-auth"

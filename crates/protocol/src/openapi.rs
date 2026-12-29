@@ -20,7 +20,7 @@ const DOCUMENT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/web/publ
     ),
     servers((url = "https://status.kawa.ee")),
     paths(
-        status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records, heart_rate,
+        status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records,
         put_heart_rate, ledger, spending,
         put_presence, clear_presence, put_place, put_notice, admin, put_hidden
     ),
@@ -70,9 +70,9 @@ enum Refusals {
 ))]
 fn status() {}
 
-/// Sleep, steps and exercise
+/// Sleep, steps, exercise and heart rate
 #[utoipa::path(get, path = "/api/health", tag = "public", security(()), responses(
-    (status = 200, description = "The past 53 weeks by day and everything by month. Null while hidden.",
+    (status = 200, description = "The past 53 weeks by day, everything by month, and the heart rate of the latest day by half hour. Null while hidden.",
         body = Option<HealthHistory>)
 ))]
 fn health() {}
@@ -140,12 +140,6 @@ fn health_records() {}
     )
 )]
 fn put_health_records() {}
-
-/// The heart rate of the latest day, by half hour
-#[utoipa::path(get, path = "/api/health/heart-rate", tag = "owner", security(("bearer" = [])), responses(
-    (status = 200, description = "Earliest first. Empty before the first upload.", body = HeartRate), Refusals
-))]
-fn heart_rate() {}
 
 /// Replace the heart rate with that of today
 #[utoipa::path(put, path = "/api/health/heart-rate", tag = "owner", security(("bearer" = [])),

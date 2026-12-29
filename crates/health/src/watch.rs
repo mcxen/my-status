@@ -60,7 +60,11 @@ fn observe(
             store.enableBackgroundDeliveryForType_frequency_withCompletion(
                 &kind,
                 frequency,
-                &RcBlock::new(|_: Bool, _: *mut NSError| {}),
+                &RcBlock::new(|_: Bool, error: *mut NSError| {
+                    if let Some(error) = error.as_ref() {
+                        eprintln!("background delivery: {error}");
+                    }
+                }),
             );
             HKQueryDescriptor::initWithSampleType_predicate(HKQueryDescriptor::alloc(), &kind, None)
         })

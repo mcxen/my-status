@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::Refused;
 
-/// The heart rate of one day so far. It tells when the owner sleeps and trains, so only the owner reads it.
+/// The heart rate of one day so far.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(test, derive(ts_rs::TS, utoipa::ToSchema), ts(export, export_to = "protocol.ts"))]
 #[serde(deny_unknown_fields)]

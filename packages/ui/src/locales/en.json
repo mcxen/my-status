@@ -23,6 +23,7 @@
 	"status.health.asleepMinutes": "Sleep",
 	"status.health.stepCount": "Steps",
 	"status.health.appleExerciseMinutes": "Exercise",
+	"status.health.heartRate": "Heart rate",
 	"status.health.average": "Average %{value}",
 	"status.health.week": "7 days",
 	"status.health.range": "Time range",

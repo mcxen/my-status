@@ -23,6 +23,7 @@
 	"status.health.asleepMinutes": "睡眠",
 	"status.health.stepCount": "步数",
 	"status.health.appleExerciseMinutes": "锻炼",
+	"status.health.heartRate": "心率",
 	"status.health.average": "平均 %{value}",
 	"status.health.week": "7 天",
 	"status.health.range": "时间范围",

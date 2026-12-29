@@ -4,7 +4,7 @@ import { Card, Device, type DeviceKind } from "my-status-ui";
 import { PageLink } from "../shell/navigation";
 import type { NeverShown } from "../types";
 
-const kept: NeverShown[] = ["place", "titles", "sites", "bedtime", "amounts"];
+const kept: NeverShown[] = ["place", "titles", "sites", "health", "amounts"];
 
 export function AboutPage() {
 	return (

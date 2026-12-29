@@ -41,10 +41,6 @@ pub async fn put_records(mut req: Request, ctx: Context) -> Reply {
     done()
 }
 
-pub async fn heart_rate(_req: Request, ctx: Context) -> Reply {
-    private(&Store::new(&ctx.env)?.heart_rate().await?)
-}
-
 pub async fn put_heart_rate(mut req: Request, ctx: Context) -> Reply {
     let day: HeartRate = body(&mut req, BODY_LIMIT).await?;
     day.check().map_err(unprocessable)?;

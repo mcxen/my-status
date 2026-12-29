@@ -6,6 +6,7 @@ import {
 	clockLabel,
 	dayLabel,
 	durationLabel,
+	homeDate,
 	knownValues,
 	localDate,
 	meanOf,
@@ -49,7 +50,7 @@ export function receiptOf(period: ReceiptPeriod, source: ReceiptSource): Receipt
 		sections.push({
 			title: t("status.health.title"),
 			rows: [
-				...(period === "day" ? latestRows(history) : healthRows(history, first)),
+				...(period === "day" ? [...heartRows(history), ...latestRows(history)] : healthRows(history, first)),
 				...stageRows(nightsOf(history, period, first)),
 			],
 			total: null,
@@ -88,6 +89,12 @@ const latestRows = (history: HealthHistory): ReceiptRow[] =>
 		const { value, date } = latestReading(kind, days);
 		return { name: `${t(`status.health.${kind.metric}`)} ${date}`, value };
 	});
+
+const heartRows = ({ heartRate }: HealthHistory): ReceiptRow[] =>
+	heartRate.slice(0, 1).map(({ start }) => ({
+		name: `${t("status.health.heartRate")} ${dayLabel(homeDate(start))}`,
+		value: `${Math.round(Math.min(...heartRate.map(({ minimum }) => minimum)))}–${Math.round(Math.max(...heartRate.map(({ maximum }) => maximum)))}`,
+	}));
 
 function healthRows({ days }: HealthHistory, first: string): ReceiptRow[] {
 	const shown = days.filter(({ date }) => date >= first);

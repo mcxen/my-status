@@ -7,6 +7,7 @@ const day = (ago: number) => localDate(Date.now() - ago * 86_400_000);
 
 const historyOf = (days: [number, number][]): HealthHistory => ({
 	nights: [],
+	heartRate: [],
 	days: days.map(([ago, stepCount]) => ({
 		date: day(ago),
 		stepCount,

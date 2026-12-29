@@ -33,10 +33,12 @@ pub struct HealthMonth {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(test, derive(ts_rs::TS, utoipa::ToSchema), ts(export, export_to = "protocol.ts"))]
+#[serde(rename_all = "camelCase")]
 pub struct HealthHistory {
     pub days: Vec<HealthDay>,
     pub months: Vec<HealthMonth>,
     pub nights: Vec<SleepNight>,
+    pub heart_rate: Vec<HeartRateSpan>,
 }
 
 /// The longest sleep that ended on a day, from the first minute asleep to the last. It has no time of day.

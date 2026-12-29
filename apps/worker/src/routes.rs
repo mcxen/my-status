@@ -36,7 +36,6 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
         .get_async("/api/health/types", |req, ctx| owner(req, ctx, health::types))
         .get_async("/api/health/records", |req, ctx| owner(req, ctx, health::records))
         .put_async("/api/health/records", |req, ctx| owner(req, ctx, health::put_records))
-        .get_async("/api/health/heart-rate", |req, ctx| owner(req, ctx, health::heart_rate))
         .put_async("/api/health/heart-rate", |req, ctx| owner(req, ctx, health::put_heart_rate))
         .get_async("/api/ledger", |req, ctx| owner(req, ctx, ledger::entries))
         .get_async("/api/spending", |req, ctx| owner(req, ctx, ledger::spending))

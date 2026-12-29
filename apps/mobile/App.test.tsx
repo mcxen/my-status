@@ -35,6 +35,7 @@ const map: PlaceMap = {
 
 const health: HealthHistory = {
 	nights: [],
+	heartRate: [],
 	days: [{ date: today, stepCount: 4000, asleepMinutes: 448, appleExerciseMinutes: null }],
 	months: [
 		{

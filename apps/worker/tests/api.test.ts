@@ -511,19 +511,22 @@ test("health records", async () => {
 });
 
 test("heart rate", async () => {
-	const read = async (): Promise<HeartRate> => (await get("/api/health/heart-rate", owner)).json();
-	expect(await read()).toEqual({ spans: [] });
+	const read = async (): Promise<HealthHistory | null> => (await get("/api/health", NOBODY)).json();
 	const span = { average: 61.5, minimum: 52, maximum: 80 };
 	const upload = (hours: number[]) => ({
 		spans: hours.map((hour) => ({ start: Date.parse(`${day(0)}T00:00:00Z`) + hour * 3_600_000, ...span })),
 	});
+	await send("PUT", "/api/health/records", device, { days: [record(day(0), { [STEPS]: { sum: 1200 } })] });
+	expect(await read()).toMatchObject({ heartRate: [] });
 	for (const hours of [
 		[1, 1.5, 4],
 		[0, 0.5],
 	]) {
 		expect((await send("PUT", "/api/health/heart-rate", device, upload(hours))).status).toBe(204);
-		expect(await read()).toEqual(upload(hours));
+		expect(await read()).toMatchObject({ heartRate: upload(hours).spans });
 	}
+	await send("PUT", "/api/hidden", owner, ["health"]);
+	expect(await read()).toBeNull();
 });
 
 test("health upload", async () => {

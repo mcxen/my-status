@@ -21,9 +21,9 @@ about.mac.text:
   ja: "使用中のアプリと再生中の曲。リストにあるアプリとサイトだけです。"
 
 about.phone.text:
-  en: "Steps, exercise and sleep per day, with monthly averages. Where I am, to about 10 km."
-  zh: "每天的步数、锻炼和睡眠时长，另有月平均。所在位置只精确到约 10 公里。"
-  ja: "1日ごとの歩数、エクササイズ、睡眠時間と月平均を表示します。現在地は約10km単位です。"
+  en: "Steps, exercise and sleep per day, with monthly averages. Heart rate of today by half hour. Where I am, to about 10 km."
+  zh: "每天的步数、锻炼和睡眠时长，另有月平均。当天的心率每半小时一个点。所在位置只精确到约 10 公里。"
+  ja: "1日ごとの歩数、エクササイズ、睡眠時間と月平均、今日の心拍数を30分ごとに表示します。現在地は約10km単位です。"
 
 about.bank.title:
   en: "Monzo"
@@ -55,10 +55,10 @@ about.kept.sites:
   zh: "浏览的网址"
   ja: "閲覧したページのURL"
 
-about.kept.bedtime:
-  en: "Bedtime and wake-up time"
-  zh: "入睡和起床时间"
-  ja: "就寝と起床の時刻"
+about.kept.health:
+  en: "Other Health data"
+  zh: "其他健康数据"
+  ja: "その他のヘルスケアデータ"
 
 about.kept.amounts:
   en: "Amounts and shops"

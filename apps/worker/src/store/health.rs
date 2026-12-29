@@ -81,9 +81,10 @@ impl Store {
                     "SELECT * FROM (SELECT * FROM health_night ORDER BY date DESC LIMIT {PUBLIC_NIGHTS})
                      ORDER BY date"
                 )),
+                self.0.prepare("SELECT * FROM heart_rate ORDER BY start"),
             ])
             .await?;
-        let [hidden, days, months, nights] = &results[..] else {
+        let [hidden, days, months, nights, heart_rate] = &results[..] else {
             return Err(Error::RustError("D1 answered with another number of results".into()));
         };
         let days: Vec<_> = days
@@ -100,7 +101,7 @@ impl Store {
             .map(|r| HealthMonth::rounded(r.start, r.step_count, r.asleep_minutes, r.apple_exercise_minutes))
             .collect();
         let nights = nights.results()?.into_iter().map(sleep_night).collect::<Result<_>>()?;
-        Ok(Some(HealthHistory { days, months, nights }))
+        Ok(Some(HealthHistory { days, months, nights, heart_rate: heart_rate.results()? }))
     }
 
     pub async fn health_types(&self) -> Result<Vec<HealthType>> {

@@ -8,6 +8,7 @@ const dates = Array.from({ length: 200 }, (_, index) => localDate(Date.now() - (
 
 const historyOf = (months: string[]): HealthHistory => ({
 	nights: [],
+	heartRate: [],
 	days: dates.map((date) => ({
 		date,
 		stepCount: 2182,

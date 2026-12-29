@@ -1,7 +1,6 @@
 import {
 	type Admin,
 	type HealthRecords,
-	type HeartRate,
 	type MonthSpending,
 	type PlaceMap,
 	type Spending,
@@ -34,7 +33,13 @@ const status: Status = {
 	notice: "In the library",
 };
 
+const midnight = new Date().setHours(0, 0, 0, 0);
+
 const history: HealthHistory = {
+	heartRate: [
+		{ start: midnight, average: 54.4, minimum: 49, maximum: 66 },
+		{ start: midnight + 30 * 60_000, average: 71.6, minimum: 58, maximum: 104 },
+	],
 	nights: [
 		{
 			date: localDate(Date.now()),
@@ -141,17 +146,11 @@ test("visitor", async () => {
 		"4 h 30 min",
 		"1 h 10 min",
 		"CN¥42.50",
+		"72",
+		"58–104",
 	])
 		await app.waitFor(text);
 });
-
-const midnight = new Date().setHours(0, 0, 0, 0);
-const heartRate: HeartRate = {
-	spans: [
-		{ start: midnight, average: 54.4, minimum: 49, maximum: 66 },
-		{ start: midnight + 30 * 60_000, average: 71.6, minimum: 58, maximum: 104 },
-	],
-};
 
 const signedIn = {
 	...visitor,
@@ -159,23 +158,12 @@ const signedIn = {
 	"GET */api/ledger*": json(entries),
 	"GET */api/spending*": json(months),
 	"GET */api/health/records*": json(records),
-	"GET */api/health/heart-rate": json(heartRate),
 	"PUT */api/hidden": { status: 500 },
 };
 
 test("owner", async () => {
 	const app = await open("./App.tsx", { network: signedIn });
-	for (const text of [
-		"Largest purchases",
-		"-£3.40",
-		"£3.40",
-		"Blood oxygen",
-		"96.5%",
-		"5.2 km",
-		"1 h 1 min",
-		"72",
-		"58–104",
-	])
+	for (const text of ["Largest purchases", "-£3.40", "£3.40", "Blood oxygen", "96.5%", "5.2 km", "1 h 1 min"])
 		await app.waitFor(text);
 	await expect(app.press("label:Sign in")).rejects.toThrow();
 });

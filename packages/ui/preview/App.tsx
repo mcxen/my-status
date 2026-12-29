@@ -47,6 +47,7 @@ const nights: SleepNight[] = Array.from({ length: 14 }, (_, index) => ({
 const histories: HealthHistory[] = [
 	{
 		nights,
+		heartRate: [],
 		days,
 		months: Array.from({ length: 26 }, (_, index) => ({
 			start: localDate(new Date(today.getFullYear(), today.getMonth() - 25 + index, 1).getTime()),
@@ -57,6 +58,7 @@ const histories: HealthHistory[] = [
 	},
 	{
 		nights: [],
+		heartRate: [],
 		days: [
 			{ date: localDate(Date.now() - DAY), stepCount: null, asleepMinutes: 420, appleExerciseMinutes: 130 },
 		],

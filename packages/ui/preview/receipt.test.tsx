@@ -17,6 +17,10 @@ test("receipt without readings of the day", () => {
 				],
 			},
 		],
+		heartRate: [
+			{ start: Date.now() - 1_800_000, average: 61, minimum: 48.6, maximum: 80 },
+			{ start: Date.now(), average: 72, minimum: 58, maximum: 104.2 },
+		],
 		months: [
 			{
 				start: `${day(1).slice(0, 7)}-01`,
@@ -41,6 +45,7 @@ test("receipt without readings of the day", () => {
 		{ name: "Mac mini M4", value: "Away from the computer" },
 	]);
 	expect(health.rows).toEqual([
+		{ name: "Heart rate Today", value: "49–104" },
 		{ name: "Sleep Yesterday", value: "7 h" },
 		{ name: "Steps Yesterday", value: "2,200" },
 		{ name: "Exercise Yesterday", value: "0 min" },

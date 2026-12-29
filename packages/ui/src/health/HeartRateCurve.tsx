@@ -1,53 +1,38 @@
-import { computed, resource, signal, Text, View } from "nsh";
+import { signal, Text, View } from "nsh";
 import { Area, Grid, Line, Plot, PlotAxis } from "nsh/base/plot";
 import { t } from "nsh/i18n";
-import {
-	Card,
-	clockLabel,
-	crossLineClass,
-	dayLabel,
-	HALF_HOUR,
-	type HeartRate,
-	type HeartRateSpan,
-	localDate,
-	motion,
-	Note,
-	refreshEvery,
-} from "my-status-ui";
-import { read } from "../api";
+import { Card, Note } from "../shared/Card";
+import { clockLabel, dayLabel, homeDate } from "../shared/format";
+import { crossLineClass, motion } from "../shared/motion";
+import { HALF_HOUR } from "../shared/refresh";
+import type { HeartRateSpan } from "../types";
 
-const HOUR = 3_600_000;
 const HOURS = [0, 6, 12, 18, 24];
 const RATES = [50, 100, 150, 200];
 const LOWEST = 40;
 const RESTING_TOP = 110;
 
-export function HeartRateToday() {
-	const day = resource(({ signal: abort }) => read<HeartRate>("/api/health/heart-rate", abort));
-	refreshEvery(HALF_HOUR / 2, () => day.refetch());
-	return (
-		<If when={day()}>
-			{(current) => <If when={current().spans.length > 0}>{() => <Curve spans={current().spans} />}</If>}
-		</If>
-	);
+// Hours of the owner's day, wherever the reader is.
+function middleHour({ start }: HeartRateSpan): number {
+	const [hour, minute] = clockLabel(start).split(":").map(Number);
+	return hour + minute / 60 + 0.25;
 }
 
-function Curve(props: { spans: HeartRateSpan[] }) {
+export function HeartRateCurve(props: { spans: HeartRateSpan[] }) {
 	const hovered = signal<number | null>(null);
 	const latest = () => props.spans.length - 1;
 	const shown = () => {
 		const index = hovered();
 		return props.spans[index === null ? latest() : Math.min(index, latest())];
 	};
-	const midnight = computed(() => new Date(props.spans[0].start).setHours(0, 0, 0, 0));
 	const caption = () => {
 		const { start } = shown();
-		return `${dayLabel(localDate(start))} ${clockLabel(start)}–${clockLabel(start + HALF_HOUR)}`;
+		return `${dayLabel(homeDate(start))} ${clockLabel(start)}–${clockLabel(start + HALF_HOUR)}`;
 	};
 	const highest = () => Math.max(RESTING_TOP, ...props.spans.map(({ maximum }) => maximum));
 	const ticks = () => RATES.filter((rate) => rate <= highest());
 	return (
-		<Card icon="lock" title={t("measure.heartRate")} aside={<Note text={caption()} />}>
+		<Card icon="health" title={t("status.health.heartRate")} aside={<Note text={caption()} />}>
 			<View class="gap-4 md:flex-row md:gap-6">
 				<View class="flex-row items-baseline gap-2 md:w-24 md:flex-col">
 					<Text class="text-[28px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
@@ -58,11 +43,11 @@ function Curve(props: { spans: HeartRateSpan[] }) {
 				<View class="md:flex-1">
 					<Plot
 						data={props.spans}
-						x={({ start }: HeartRateSpan) => (start + HALF_HOUR / 2 - midnight()) / HOUR}
+						x={middleHour}
 						y="average"
 						xScale={{ type: "linear", domain: [0, 24] }}
 						yScale={{ type: "linear", domain: [LOWEST, highest()] }}
-						accessibilityLabel={t("measure.heartRate")}
+						accessibilityLabel={t("status.health.heartRate")}
 						motion={motion}
 						appearGeneration={1}
 						crossLineClass={crossLineClass}

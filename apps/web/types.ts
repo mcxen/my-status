@@ -8,7 +8,7 @@ export type PanelName = "calendar" | "receipt";
 
 export type Theme = "light" | "dark";
 
-export type NeverShown = "place" | "titles" | "sites" | "bedtime" | "amounts";
+export type NeverShown = "place" | "titles" | "sites" | "health" | "amounts";
 
 export type Page = { file: string; path: string; title: string; description: string; indexed: boolean };
 

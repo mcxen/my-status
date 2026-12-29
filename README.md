@@ -5,7 +5,7 @@ What I am doing now, without the details: [status.kawa.ee](https://status.kawa.e
 - **Now**: the app, site and song on my Mac, only from a list I choose, and how busy it is
 - **Notice**: a line I write on my phone, for an hour, for today or for good
 - **Place**: where I am on a map, to about 10 km
-- **Health**: steps, sleep and exercise, and every other Apple Health type for me alone
+- **Health**: steps, sleep, exercise and the heart rate of today, and every other Apple Health type for me alone
 - **Purchases**: how many per category from Monzo, sorted by [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/), never amounts or shops
 - **Quotas and rates**: what is left on OpenCode Go and Command Code, and what a pound buys
 - **Receipt**: a day, a week or a month as a picture to share

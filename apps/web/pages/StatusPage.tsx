@@ -6,6 +6,7 @@ import {
 	Health,
 	type HealthHistory,
 	healthSeries,
+	HeartRateCurve,
 	known,
 	HALF_HOUR,
 	Now,
@@ -25,7 +26,6 @@ import {
 } from "my-status-ui";
 import { read } from "../api";
 import { HealthRecords } from "../owner/HealthRecords";
-import { HeartRateToday } from "../owner/HeartRateToday";
 import { Ledger } from "../owner/Ledger";
 import type { PanelName } from "../types";
 import { Section } from "./Section";
@@ -79,6 +79,10 @@ export function StatusPage(props: {
 		const history = health();
 		return history ? history.nights : [];
 	};
+	const heartRate = () => {
+		const history = health();
+		return history ? history.heartRate : [];
+	};
 	const source = () => ({
 		presence: presence(),
 		measured: measured(),
@@ -99,8 +103,8 @@ export function StatusPage(props: {
 			<StatusTable source={source()} />
 			<If when={props.owner || measured().length > 0}>
 				<Section title={t("status.health.title")} owner={props.owner}>
-					<If when={props.owner}>
-						<HeartRateToday />
+					<If when={heartRate().length > 0}>
+						<HeartRateCurve spans={heartRate()} />
 					</If>
 					<If when={measured().length > 0}>
 						<Health measured={measured()} nights={nights()} />

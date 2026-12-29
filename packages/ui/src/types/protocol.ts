@@ -40,7 +40,7 @@ export type Entry = { id: string, date: CalendarDate, amount: number, currency: 
 
 export type HealthDay = { date: CalendarDate, stepCount: number | null, asleepMinutes: number | null, appleExerciseMinutes: number | null, };
 
-export type HealthHistory = { days: Array<HealthDay>, months: Array<HealthMonth>, nights: Array<SleepNight>, };
+export type HealthHistory = { days: Array<HealthDay>, months: Array<HealthMonth>, nights: Array<SleepNight>, heartRate: Array<HeartRateSpan>, };
 
 export type HealthMonth = { start: CalendarDate, averageStepCount: number | null, averageAsleepMinutes: number | null, averageAppleExerciseMinutes: number | null, };
 
@@ -64,7 +64,7 @@ export type HealthRecords = { days: Array<HealthRecord>, };
 export type HealthType = { identifier: string, unit: string | null, first: CalendarDate, last: CalendarDate, days: number, };
 
 /**
- * The heart rate of one day so far. It tells when the owner sleeps and trains, so only the owner reads it.
+ * The heart rate of one day so far.
  */
 export type HeartRate = { spans: Array<HeartRateSpan>, };
 

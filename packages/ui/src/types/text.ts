@@ -12,7 +12,7 @@ export type TextValue = string | number;
 export type TextKey =
 	| `status.app.${AppCategory}`
 	| `status.day.${"today" | "yesterday"}`
-	| `status.health.${HealthMetric | "title" | "trends" | "latest" | "week" | "change" | "daily" | "range"}`
+	| `status.health.${HealthMetric | "heartRate" | "title" | "trends" | "latest" | "week" | "change" | "daily" | "range"}`
 	| `status.health.range.${HealthRangeName}`
 	| `status.presence.${"away" | "using" | "playing" | "paused"}`
 	| `status.table.${StatusLevel | "title" | "goal" | "met" | "online" | "offline" | "computer" | "phone"}`
