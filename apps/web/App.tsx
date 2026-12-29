@@ -1,8 +1,8 @@
 import { locale, mount, resource, Scroll, signal, View } from "nsh";
 import { t } from "nsh/i18n";
 import { Head } from "nsh/web";
-import type { Admin } from "my-status-ui";
-import { known, read } from "./api";
+import { type Admin, known } from "my-status-ui";
+import { read } from "./api";
 import { AboutPage } from "./pages/AboutPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { StatusPage } from "./pages/StatusPage";
@@ -40,6 +40,7 @@ function App() {
 					<StatusPage
 						owner={access() === "owner"}
 						panel={panel()}
+						onOpen={(name) => panel.set(name)}
 						onClose={() => panel.set(null)}
 						onReturn={() => admin.refetch()}
 					/>

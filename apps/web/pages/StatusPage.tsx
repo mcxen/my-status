@@ -6,8 +6,8 @@ import {
 	Health,
 	type HealthHistory,
 	healthSeries,
+	known,
 	Now,
-	NowFigures,
 	type PlaceMap,
 	PoundRates,
 	Purchases,
@@ -19,8 +19,9 @@ import {
 	type Spending,
 	type Status,
 	timeLabel,
+	Whereabouts,
 } from "my-status-ui";
-import { known, read } from "../api";
+import { read } from "../api";
 import { HealthRecords } from "../owner/HealthRecords";
 import { Ledger } from "../owner/Ledger";
 import type { PanelName } from "../types";
@@ -30,6 +31,7 @@ const REFRESH = 10_000;
 export function StatusPage(props: {
 	owner: boolean;
 	panel: PanelName | null;
+	onOpen: (panel: PanelName) => void;
 	onClose: () => void;
 	onReturn: () => void;
 }) {
@@ -97,12 +99,10 @@ export function StatusPage(props: {
 	};
 	return (
 		<View class="gap-4">
-			<View class="flex-row flex-wrap items-start justify-between gap-4">
-				<View class="shrink">
-					<Now presence={presence()} notice={notice()} note={note()} />
-				</View>
-				<NowFigures map={known(map())} />
+			<View class="pb-2">
+				<Now presence={presence()} notice={notice()} note={note()} />
 			</View>
+			<Whereabouts map={known(map())} onCalendar={() => props.onOpen("calendar")} />
 			<StatusTable source={source()} />
 			<If when={measured().length > 0}>
 				<Health measured={measured()} nights={nights()} />

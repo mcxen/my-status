@@ -73,8 +73,13 @@ struct Merchant {
 }
 
 impl Transaction {
+    // The ledger holds what was spent, so money that comes in stays out, a refund as well.
+    fn is_payment(&self) -> bool {
+        self.amount < 0 && self.decline_reason.is_none()
+    }
+
     fn purchase(&self) -> Option<Purchase<'_>> {
-        let merchant = self.merchant.as_ref().filter(|_| self.amount < 0)?;
+        let merchant = self.merchant.as_ref()?;
         Some(Purchase {
             merchant: &merchant.name,
             description: &self.description,
@@ -244,7 +249,7 @@ async fn import(env: &Env, store: &Store, access: &str, synced_at: Option<i64>) 
             };
             let (count, last) = (page.len(), page.last().map(|t| t.id.clone()));
             let mut dated = Vec::with_capacity(count);
-            for transaction in page.into_iter().filter(|t| t.decline_reason.is_none()) {
+            for transaction in page.into_iter().filter(Transaction::is_payment) {
                 let created = js_sys::Date::parse(&transaction.created);
                 let date = clock::local_date(env, created as i64)?;
                 if covered.as_ref().is_none_or(|last| date > *last) {
@@ -389,6 +394,11 @@ mod tests {
                 "bank_category": "eating_out",
             })
         );
-        assert!(transaction(&DOCUMENTED.replace("-510", "510")).purchase().is_none());
+    }
+
+    #[test]
+    fn payments() {
+        assert!(transaction(DOCUMENTED).is_payment());
+        assert!(!transaction(&DOCUMENTED.replace("-510", "510")).is_payment());
     }
 }

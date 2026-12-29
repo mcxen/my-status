@@ -3,7 +3,7 @@ import { t } from "nsh/i18n";
 import { Haptics } from "nsh/mobile";
 import { PhoneSync, type SyncResult } from "phone-sync";
 import { dayLabel, IconButton, localDate, Note, timeLabel } from "my-status-ui";
-import { Board } from "./Board";
+import { Board } from "./board/Board";
 import { SignIn } from "./SignIn";
 import type { SyncState } from "./types";
 

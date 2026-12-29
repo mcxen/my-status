@@ -632,6 +632,8 @@ test("Monzo import", async () => {
 		{ ...transaction, id: "tx_3", merchant: null },
 		{ ...transaction, id: "tx_4", decline_reason: "INSUFFICIENT_FUNDS" },
 		{ ...transaction, id: "tx_5", created: `${day(0)}T00:30:00.000Z` },
+		{ ...transaction, id: "tx_6", amount: 40_000, merchant: null },
+		{ ...transaction, id: "tx_7", amount: 510 },
 	];
 	await callback(await signInState());
 	await importTransactions();

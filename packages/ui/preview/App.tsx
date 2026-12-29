@@ -7,7 +7,6 @@ import {
 	localDate,
 	PoundRates,
 	Now,
-	NowFigures,
 	healthSeries,
 	type PlaceMap,
 	type PresenceProjection,
@@ -18,6 +17,7 @@ import {
 	ShareReceipt,
 	type Spending,
 	StatusTable,
+	Whereabouts,
 } from "my-status-ui";
 
 const DAY = 86_400_000;
@@ -144,7 +144,7 @@ mount(() => (
 			<Each of={presences}>{(presence) => <Now presence={presence()} notice={null} note="12:00" />}</Each>
 			<Now presence={presences[1]} notice="In the library" note="12:00" />
 			<Now presence={null} notice="Out for lunch" note="12:00" />
-			<NowFigures map={map} />
+			<Whereabouts map={map} onCalendar={() => {}} />
 			<StatusTable
 				source={{
 					presence: presences[0],

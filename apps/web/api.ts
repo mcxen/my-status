@@ -19,7 +19,3 @@ export async function request(
 export async function read<Answer>(path: string, signal: AbortSignal): Promise<Answer> {
 	return (await request("GET", path, null, signal)).json();
 }
-
-/** A resource is undefined until its first answer. */
-export const known = <Answer>(answer: Answer | undefined): Answer | null =>
-	answer === undefined ? null : answer;

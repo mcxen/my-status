@@ -25,13 +25,15 @@ export function Purchases(props: { spending: Spending }) {
 		const known = new Map(props.spending.days.map(({ date, categories }) => [date, categories]));
 		return dates().map((date) => {
 			const categories = known.get(date);
-			return new Map(categories === undefined ? [] : categories.map((item) => [item.category, item.count]));
+			return categories === undefined ? [] : categories;
 		});
 	});
 	const bought = (category: Category, first: number, days: number) =>
 		counts()
 			.slice(first, first + days)
-			.reduce((sum, day) => sum + Number(day.get(category) === undefined ? 0 : day.get(category)), 0);
+			.flat()
+			.filter((item) => item.category === category)
+			.reduce((sum, { count }) => sum + count, 0);
 	const weeks = Array.from({ length: WEEKS }, (_, week) => week * WEEK);
 	const weekName = (first: number) => t("status.day.from", { date: shortDate(dates()[first]) });
 	const weekTotals = () =>

@@ -3,7 +3,7 @@ import { Switch } from "nsh/base";
 import { t } from "nsh/i18n";
 import { Card, Note, type Section, sections } from "my-status-ui";
 import { partLabel } from "./parts";
-import type { PageParts } from "./types";
+import type { PageParts } from "../types";
 
 export function PartsCard(props: {
 	parts: PageParts;

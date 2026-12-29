@@ -2,7 +2,7 @@ import { signal, Text, View } from "nsh";
 import { Button, Input } from "nsh/base";
 import { t } from "nsh/i18n";
 import { Card, Choices, IconButton, type Notice, Note, timeLabel } from "my-status-ui";
-import type { NoticeSpan, Preset } from "./types";
+import type { NoticeSpan, Preset } from "../types";
 
 const HOUR = 3_600_000;
 const LONGEST = 60;

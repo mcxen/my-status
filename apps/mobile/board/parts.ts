@@ -12,7 +12,7 @@ import {
 	type Status,
 } from "my-status-ui";
 import { t } from "nsh/i18n";
-import type { PageParts } from "./types";
+import type { PageParts } from "../types";
 
 /** What a visitor reads in a section now, on one line. */
 export function partLabel(section: Section, parts: PageParts): string {

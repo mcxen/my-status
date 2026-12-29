@@ -11,7 +11,7 @@ export function PlaceView(props: { map: PlaceMap }) {
 		return city === null ? t("status.place.near") : `${t("status.place.near")}, ${city.name}`;
 	};
 	return (
-		<View class="h-[152px] w-[228px] overflow-hidden rounded-[14px] border border-border">
+		<View class="aspect-[3/2] w-full overflow-hidden rounded-[14px] border border-border">
 			<Canvas
 				accessibilityLabel={label()}
 				class="size-full"

@@ -1,18 +1,19 @@
 import { cleanup, effect, lifecycle, linkedSignal, resource, signal, Text, View } from "nsh";
 import { t } from "nsh/i18n";
 import { Haptics } from "nsh/mobile";
-import type {
-	Admin,
-	Balance,
-	HealthHistory,
-	Notice,
-	PlaceMap,
-	Quotas,
-	Section,
-	Spending,
-	Status,
+import {
+	type Admin,
+	type Balance,
+	type HealthHistory,
+	known,
+	type Notice,
+	type PlaceMap,
+	type Quotas,
+	type Section,
+	type Spending,
+	type Status,
 } from "my-status-ui";
-import { known, read, write } from "./api";
+import { read, write } from "../api";
 import { NoticeCard } from "./NoticeCard";
 import { PartsCard } from "./PartsCard";
 
