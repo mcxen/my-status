@@ -7,14 +7,14 @@ const lengthOf = ({ parts }: BarRow) => parts.reduce((sum, { value }) => sum + v
 export function BarRows(props: { rows: BarRow[] }) {
 	const longest = () => Math.max(1, ...props.rows.map(lengthOf));
 	return (
-		<View accessibilityElementsHidden class="gap-2.5">
+		<View accessibilityElementsHidden class="gap-1.5">
 			<Each of={props.rows} key={({ name }) => name}>
 				{(row) => (
 					<View class="flex-row items-center gap-3">
 						<Text class="w-24 shrink-0 truncate text-sm tabular-nums text-muted-foreground">
 							{row().name}
 						</Text>
-						<View class="h-6 flex-1 flex-row">
+						<View class="h-5 flex-1 flex-row">
 							<View
 								class="flex-row gap-0.5 overflow-hidden rounded"
 								style={{ width: `${(lengthOf(row()) / longest()) * 100}%` }}

@@ -60,8 +60,7 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
     Ok(response)
 }
 
-// While a deploy spreads, a new page can ask an old version for its files. `_headers` would let
-// caches keep that refusal for a year, so it is answered here and not with the files.
+// `_headers` would let caches keep a 404 for a year, and a deploy gives one while it spreads.
 async fn missing(req: Request, ctx: Context) -> Result<Response> {
     let path = req.path();
     if req.method() != Method::Get || ["/api/", "/auth/", "/monzo/"].iter().any(|api| path.starts_with(api)) {

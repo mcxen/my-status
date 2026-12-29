@@ -4,9 +4,9 @@ import { Icon, Note } from "my-status-ui";
 
 export function Section(props: { title: string; owner: boolean; children: JSX.Element }) {
 	return (
-		<View class="gap-4 pt-6">
+		<View class="gap-3 pt-3">
 			<View class="flex-row items-center justify-between gap-4">
-				<Text role="header" class="text-xl font-semibold tracking-tight text-foreground">
+				<Text role="header" class="text-lg font-semibold tracking-tight text-foreground">
 					{props.title}
 				</Text>
 				<If when={props.owner}>

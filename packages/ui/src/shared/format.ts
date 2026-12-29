@@ -56,7 +56,6 @@ export function timeLabel(time: number): string {
 export const clockLabel = (time: number) =>
 	new Date(time).toLocaleTimeString("en-GB", { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit" });
 
-/** The day it is where the owner lives. */
 export const homeDate = (time: number) => new Date(time).toLocaleDateString("en-CA", { timeZone: TIME_ZONE });
 
 export const weekdayLabel = (time: number) =>

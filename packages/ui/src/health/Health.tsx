@@ -25,7 +25,7 @@ export function Health(props: { measured: HealthSeries[]; nights: SleepNight[] }
 				</>
 			}
 		>
-			<View class="gap-8 md:flex-row">
+			<View class="gap-6 md:flex-row">
 				<Each of={props.measured} key={({ kind }) => kind.metric}>
 					{(series) => <Measure series={series()} range={range()} />}
 				</Each>
@@ -47,37 +47,35 @@ function Measure(props: { series: HealthSeries; range: HealthRange }) {
 	const hovered = signal<number | null>(null);
 	const hoveredDay = signal<number | null>(null);
 	const trend = computed(() => healthTrend(props.series, props.range));
-	const reading = () => healthReading(trend(), hovered());
 	const name = () => t(`status.health.${props.series.kind.metric}`);
 	const days = () => props.series.days.slice(props.series.known);
-	const caption = () => {
+	const reading = () => {
 		const index = hoveredDay();
-		return index === null ? t("status.health.daily") : healthDay(props.series, days()[index]);
+		return index === null ? healthReading(trend(), hovered()) : healthDay(props.series, days()[index]);
 	};
 	return (
 		<View class="gap-3 md:flex-1">
 			<View class="flex-row items-center gap-2">
 				<Swatch tone={props.series.kind.tone} />
-				<Text class="grow text-sm text-foreground">{name()}</Text>
-				<Note text={reading().date} />
+				<Text class="text-sm text-foreground">{name()}</Text>
+				<View class="grow">
+					<Note text={reading().date} />
+				</View>
+				<Text class="text-xl font-semibold leading-none tracking-tight tabular-nums text-foreground">
+					{reading().value}
+				</Text>
 			</View>
-			<Text class="text-[28px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
-				{reading().value}
-			</Text>
 			<TrendPlot
 				trend={trend()}
 				label={`${name()}, ${t(`status.health.range.${props.range.name}`)}`}
 				onHover={(index) => hovered.set(index)}
 			/>
-			<View class="gap-1.5">
-				<YearPlot
-					tone={props.series.kind.tone}
-					days={days()}
-					label={`${name()}, ${t("status.health.daily")}`}
-					onHover={(index) => hoveredDay.set(index)}
-				/>
-				<Note text={caption()} />
-			</View>
+			<YearPlot
+				tone={props.series.kind.tone}
+				days={days()}
+				label={`${name()}, ${t("status.health.daily")}`}
+				onHover={(index) => hoveredDay.set(index)}
+			/>
 		</View>
 	);
 }

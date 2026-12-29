@@ -161,7 +161,7 @@ measure.respiratoryRate:
   ja: "1分間の呼吸数"
 
 measure.breathingDisturbances:
-  en: "Breathing disturbances"
+  en: "Disturbances"
   zh: "呼吸紊乱"
   ja: "呼吸の乱れ"
 

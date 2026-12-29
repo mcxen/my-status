@@ -1,4 +1,4 @@
-import { cleanup, effect, lifecycle, linkedSignal, resource, signal, Text, View } from "nsh";
+import { linkedSignal, resource, signal, Text, View } from "nsh";
 import { t } from "nsh/i18n";
 import { Haptics } from "nsh/mobile";
 import {
@@ -9,17 +9,18 @@ import {
 	type Notice,
 	type PlaceMap,
 	type Quotas,
+	refreshEvery,
 	type Section,
 	type Spending,
 	type Status,
 } from "my-status-ui";
 import { read, write } from "../api";
+import type { Refetchable } from "../types";
 import { NoticeCard } from "./NoticeCard";
 import { PartsCard } from "./PartsCard";
 
-const REFRESH = 10_000;
+const REFRESH = 30_000;
 
-/** Loads everything again for each `round`. */
 export function Board(props: { round: number }) {
 	const round = () => props.round;
 	const admin = resource(round, () => read<Admin | null>("/api/admin"));
@@ -29,12 +30,16 @@ export function Board(props: { round: number }) {
 	const purchases = resource(round, () => read<Spending | null>("/api/purchases"));
 	const quotas = resource(round, () => read<Quotas | null>("/api/quotas"));
 	const balance = resource(round, () => read<Balance[] | null>("/api/balance"));
-	const all = [admin, status, map, health, purchases, quotas, balance];
 	const failed = signal(false);
 
 	// A switch moves at once and falls back to what the server holds.
 	const settings = linkedSignal(() => known(admin()));
-	const change = async (next: Admin, path: string, body: Section[] | Notice | null) => {
+	const change = async (
+		next: Admin,
+		path: string,
+		body: Section[] | Notice | null,
+		affected: Refetchable[],
+	) => {
 		const before = settings();
 		settings.set(next);
 		failed.set(false);
@@ -47,17 +52,10 @@ export function Board(props: { round: number }) {
 			return;
 		}
 		Haptics.notification("success");
-		for (const part of all) part.refetch();
+		for (const part of [admin, status, ...affected]) part.refetch();
 	};
 
-	effect(() => {
-		if (lifecycle() === "background") return;
-		const timer = setInterval(() => {
-			admin.refetch();
-			status.refetch();
-		}, REFRESH);
-		cleanup(() => clearInterval(timer));
-	});
+	refreshEvery(REFRESH, () => status.refetch());
 
 	return (
 		<View class="gap-4">
@@ -71,7 +69,7 @@ export function Board(props: { round: number }) {
 					<>
 						<NoticeCard
 							notice={current().notice}
-							onChange={(notice) => void change({ ...current(), notice }, "/api/notice", notice)}
+							onChange={(notice) => void change({ ...current(), notice }, "/api/notice", notice, [])}
 						/>
 						<PartsCard
 							hidden={current().hidden}
@@ -86,7 +84,13 @@ export function Board(props: { round: number }) {
 							onShow={(section, shown) => {
 								const others = current().hidden.filter((hidden) => hidden !== section);
 								const hidden = shown ? others : [...others, section];
-								void change({ ...current(), hidden }, "/api/hidden", hidden);
+								void change({ ...current(), hidden }, "/api/hidden", hidden, [
+									map,
+									health,
+									purchases,
+									quotas,
+									balance,
+								]);
 							}}
 						/>
 					</>

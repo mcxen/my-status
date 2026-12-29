@@ -2,8 +2,9 @@ import { Scroll, Text, View } from "nsh";
 import type { FigureGroup, FigureRow } from "../types";
 import { Swatch } from "./Swatch";
 
-const nameCell = "sticky left-0 z-10 w-32 shrink-0 flex-row items-center gap-2 bg-card py-1.5 pr-3 md:w-40";
-const valueCell = "min-w-[92px] flex-1 whitespace-nowrap py-1.5 text-right text-sm tabular-nums";
+const nameCell = "sticky left-0 z-10 w-28 shrink-0 flex-row items-center gap-2 bg-card py-1 pr-3 md:w-36";
+const valueCell =
+	"min-w-[88px] md:min-w-[76px] flex-1 whitespace-nowrap py-1 text-right text-sm tabular-nums";
 
 export function FigureTable(props: {
 	label: string;
@@ -29,7 +30,7 @@ export function FigureTable(props: {
 						<>
 							<If when={group().title}>
 								{(title) => (
-									<Text class="sticky left-0 border-t border-border pb-1 pt-4 text-[13px] font-medium text-muted-foreground">
+									<Text class="sticky left-0 border-t border-border pb-1 pt-2.5 text-[13px] font-medium text-muted-foreground">
 										{title()}
 									</Text>
 								)}

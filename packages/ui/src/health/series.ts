@@ -173,5 +173,7 @@ export function healthTable(measured: HealthSeries[]): { columns: string[]; rows
 	};
 }
 
-export const healthDay = ({ kind }: HealthSeries, { date, value }: HealthReading) =>
-	`${dayLabel(date)}  ${healthValue(kind, value)}`;
+export const healthDay = ({ kind }: HealthSeries, { date, value }: HealthReading) => ({
+	value: healthValue(kind, value),
+	date: dayLabel(date),
+});

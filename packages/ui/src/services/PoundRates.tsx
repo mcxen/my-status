@@ -49,7 +49,7 @@ function RateRow(props: { code: string; readings: RateReading[] }) {
 		return low === high ? [low - 1, high + 1] : [low, high];
 	};
 	return (
-		<View class="flex-row items-center gap-3 border-t border-border py-2">
+		<View class="flex-row items-center gap-3 border-t border-border py-1.5">
 			<Text class="w-10 text-sm text-foreground">{props.code}</Text>
 			<Plot
 				data={props.readings}
@@ -68,7 +68,7 @@ function RateRow(props: { code: string; readings: RateReading[] }) {
 						<Text class="text-xs tabular-nums text-primary-foreground">{hint()}</Text>
 					</View>
 				}
-				class="h-8 flex-1"
+				class="h-7 flex-1"
 			>
 				<Area
 					y1="value"

@@ -7,7 +7,6 @@ import { weekdayName } from "./names";
 const WEEK = 7;
 const weekdays = Array.from({ length: WEEK }, (_, day) => day + 1);
 
-/** The month of `date`, with that day marked. */
 export function Month(props: { date: string; onOpen: () => void }) {
 	const weeks = computed(() => {
 		const [year, month] = props.date.split("-").map(Number);

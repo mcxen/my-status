@@ -19,7 +19,7 @@ import { accessToken, Account, claims, OWNER, signed } from "./account";
 import { Bank } from "./bank";
 import { Feeds } from "./feeds";
 import type { BankTransaction, Claims, Document, Headers, Json, Worker } from "./types";
-import { bearer, get, importTransactions, NOBODY, ORIGIN, send, startWorker } from "./worker";
+import { bearer, get, NOBODY, ORIGIN, send, runTimer, startWorker } from "./worker";
 
 let account: Account;
 let bank: Bank;
@@ -161,6 +161,11 @@ const transaction: BankTransaction = {
 	category: "eating_out",
 	decline_reason: null,
 };
+
+async function importTransactions() {
+	await worker.sql("UPDATE monzo SET synced_at = synced_at - 10800000");
+	await runTimer();
+}
 
 async function signInState() {
 	const url: string = await (await send("POST", "/api/monzo", owner, null)).json();
@@ -696,6 +701,19 @@ test("Monzo import", async () => {
 		expect(page).not.toContain(secret);
 });
 
+test("recent import", async () => {
+	bank.transactions = [transaction];
+	await callback(await signInState());
+	await runTimer();
+	await runTimer();
+	expect(bank.pages).toBe(1);
+	await importTransactions();
+	expect(bank.pages).toBe(2);
+	await callback(await signInState());
+	await runTimer();
+	expect(bank.pages).toBe(3);
+});
+
 test("sorting purchases", async () => {
 	bank.transactions = [transaction, { ...transaction, id: "tx_2", merchant: null }];
 	feeds.working = false;
@@ -786,7 +804,9 @@ test("exchange rates", async () => {
 	expect((await get("/api/rates", NOBODY)).status).toBe(502);
 	feeds.working = true;
 	const rates = { days: [{ date: "2026-12-28", cny: 8.5416, usd: 1.2781, eur: 1.1971 }] };
-	expect(await (await get("/api/rates", NOBODY)).json()).toEqual(rates);
+	const answer = await get("/api/rates", NOBODY);
+	expect(answer.headers.get("cache-control")).toBe("public, max-age=3600");
+	expect(await answer.json()).toEqual(rates);
 	feeds.working = false;
 	expect(await (await get("/api/rates?again", NOBODY)).json()).toEqual(rates);
 	feeds.working = true;

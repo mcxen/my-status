@@ -18,8 +18,9 @@ const FIRST_IMPORT: i64 = 89 * clock::DAY;
 // Imports overlap, for amounts that settle late. A hotel or a petrol station can take weeks.
 const OVERLAP: i64 = 30 * clock::DAY;
 const PAGE: usize = 100;
-// The timer runs every 10 minutes and is the only one to renew: Monzo accepts a refresh token once.
+// The timer looks every 10 minutes and is the only one to renew: Monzo accepts a refresh token once.
 const RENEWAL: i64 = 15 * MINUTE;
+const IMPORT_INTERVAL: i64 = 3 * 60 * MINUTE;
 
 #[derive(Deserialize)]
 struct Grant {
@@ -190,10 +191,15 @@ pub async fn sync(env: &Env) -> Result<()> {
         return Ok(());
     };
     let (synced_at, webhook_id) = (tokens.synced_at, tokens.webhook_id.clone());
+    let recent = synced_at.is_some_and(|at| clock::now() - at < IMPORT_INTERVAL);
+    let current = recent && tokens.approved == 1 && webhook_id.is_some();
     let access = match access_token(env, &store, tokens).await? {
         Answer::Ok(token) => token,
         Answer::Unapproved | Answer::SignedOut => return store.forget_monzo().await,
     };
+    if current {
+        return Ok(());
+    }
     let accounts = import(env, &store, &access, synced_at).await?;
     match (accounts.first(), webhook_id) {
         (Some(account), None) => register_webhook(env, &store, &access, account).await,

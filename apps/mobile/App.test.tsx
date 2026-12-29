@@ -65,7 +65,6 @@ const answers = (admin: Admin): Record<string, string> => ({
 	"/api/balance": JSON.stringify([{ currency: "CNY", amount: 42.5 }]),
 });
 
-/** A server that keeps what is written to it. */
 function server(admin: Admin) {
 	const written: string[] = [];
 	return {

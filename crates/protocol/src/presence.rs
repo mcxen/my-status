@@ -4,8 +4,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::Refused;
 
-pub const HEARTBEAT_SECONDS: u32 = 30;
-pub const LEASE_SECONDS: u32 = 90;
+pub const HEARTBEAT_SECONDS: u32 = 60;
+pub const LEASE_SECONDS: u32 = 120;
 const LEASE_RANGE: RangeInclusive<u32> = 30..=120;
 
 const DISPLAY_NAME: usize = 120;
@@ -325,7 +325,7 @@ mod tests {
 
     const SNAPSHOT: &str = r#"{
         "availability": "active",
-        "lease": {"ttlSeconds": 90},
+        "lease": {"ttlSeconds": 120},
         "application": {
             "displayName": "Google Chrome",
             "activity": {"key": "public.app-category.productivity", "customLabel": "GitHub"},

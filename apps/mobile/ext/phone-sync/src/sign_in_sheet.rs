@@ -36,7 +36,6 @@ thread_local! {
     static SHOWN: RefCell<Option<Sheet>> = const { RefCell::new(None) };
 }
 
-/// The address the page came back with, or none when the owner closed the sheet.
 pub async fn show(address: String) -> Result<Option<String>, String> {
     let (answer, answered) = channel();
     run_on_main_thread(move || start(&address, answer)).await.map_err(|error| error.to_string())??;

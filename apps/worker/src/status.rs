@@ -12,7 +12,6 @@ use crate::{
     store::{Settings, Store},
 };
 
-// Every open page asks for it every 10 seconds.
 pub async fn status(_req: Request, ctx: Context) -> Reply {
     let store = Store::new(&ctx.env)?;
     let (Settings { hidden, place, notice }, presence) =

@@ -1,4 +1,4 @@
-import { cleanup, computed, effect, lifecycle, resource, signal, Text, View } from "nsh";
+import { computed, resource, signal, Text, View } from "nsh";
 import { Area, Grid, Line, Plot, PlotAxis } from "nsh/base/plot";
 import { t } from "nsh/i18n";
 import {
@@ -6,17 +6,17 @@ import {
 	clockLabel,
 	crossLineClass,
 	dayLabel,
+	HALF_HOUR,
 	type HeartRate,
 	type HeartRateSpan,
 	localDate,
 	motion,
 	Note,
+	refreshEvery,
 } from "my-status-ui";
 import { read } from "../api";
 
-const REFRESH = 5 * 60_000;
 const HOUR = 3_600_000;
-const SPAN = HOUR / 2;
 const HOURS = [0, 6, 12, 18, 24];
 const RATES = [50, 100, 150, 200];
 const LOWEST = 40;
@@ -24,11 +24,7 @@ const RESTING_TOP = 110;
 
 export function HeartRateToday() {
 	const day = resource(({ signal: abort }) => read<HeartRate>("/api/health/heart-rate", abort));
-	effect(() => {
-		if (lifecycle() === "background") return;
-		const timer = setInterval(() => day.refetch(), REFRESH);
-		cleanup(() => clearInterval(timer));
-	});
+	refreshEvery(HALF_HOUR / 2, () => day.refetch());
 	return (
 		<If when={day()}>
 			{(current) => <If when={current().spans.length > 0}>{() => <Curve spans={current().spans} />}</If>}
@@ -46,7 +42,7 @@ function Curve(props: { spans: HeartRateSpan[] }) {
 	const midnight = computed(() => new Date(props.spans[0].start).setHours(0, 0, 0, 0));
 	const caption = () => {
 		const { start } = shown();
-		return `${dayLabel(localDate(start))} ${clockLabel(start)}–${clockLabel(start + SPAN)}`;
+		return `${dayLabel(localDate(start))} ${clockLabel(start)}–${clockLabel(start + HALF_HOUR)}`;
 	};
 	const highest = () => Math.max(RESTING_TOP, ...props.spans.map(({ maximum }) => maximum));
 	const ticks = () => RATES.filter((rate) => rate <= highest());
@@ -62,7 +58,7 @@ function Curve(props: { spans: HeartRateSpan[] }) {
 				<View class="md:flex-1">
 					<Plot
 						data={props.spans}
-						x={({ start }: HeartRateSpan) => (start + SPAN / 2 - midnight()) / HOUR}
+						x={({ start }: HeartRateSpan) => (start + HALF_HOUR / 2 - midnight()) / HOUR}
 						y="average"
 						xScale={{ type: "linear", domain: [0, 24] }}
 						yScale={{ type: "linear", domain: [LOWEST, highest()] }}

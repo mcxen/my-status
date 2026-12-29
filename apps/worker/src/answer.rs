@@ -55,6 +55,12 @@ pub fn private(body: &impl Serialize) -> Reply {
     Ok(ResponseBuilder::new().with_header("cache-control", "no-store")?.from_json(body)?)
 }
 
+pub fn kept(body: &impl Serialize, seconds: u32) -> Reply {
+    let mut response = public(body)?;
+    response.headers_mut().set("cache-control", &format!("public, max-age={seconds}"))?;
+    Ok(response)
+}
+
 /// The same for everyone, so any site may read it.
 pub fn public(body: &impl Serialize) -> Reply {
     let mut response = private(body)?;

@@ -23,7 +23,7 @@ export function QuotasLeft(props: { quotas: Quotas | null; balances: Balance[] |
 					{(balances) => (
 						<Each of={balances()} key={({ currency }) => currency}>
 							{(balance) => (
-								<View class="flex-row items-baseline gap-3 border-t border-border py-3">
+								<View class="flex-row items-baseline gap-3 border-t border-border py-2">
 									<Text class="w-28 text-sm text-foreground">DeepSeek</Text>
 									<Text class="text-sm font-semibold tabular-nums text-foreground">
 										{moneyLabel(balance().amount, balance().currency)}
@@ -40,7 +40,7 @@ export function QuotasLeft(props: { quotas: Quotas | null; balances: Balance[] |
 
 function Service(props: { name: string; quotas: Quota[] | null }) {
 	return (
-		<View class="gap-2 border-t border-border py-3 md:flex-row md:gap-3">
+		<View class="gap-2 border-t border-border py-2 md:flex-row md:gap-3">
 			<Text class="w-28 text-sm text-foreground">{props.name}</Text>
 			<If when={props.quotas} else={<Note text={t("status.quotas.missing")} />}>
 				{(quotas) => (

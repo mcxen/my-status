@@ -36,7 +36,7 @@ export function TrendPlot(props: HealthPlotProps & { trend: HealthTrend }) {
 			appearGeneration={1}
 			crossLineClass={crossLineClass}
 			onHoverChange={({ index }) => props.onHover(index)}
-			class="mb-5 h-28"
+			class="mb-5 h-20"
 		>
 			<Marks />
 			<Grid

@@ -32,7 +32,7 @@ A device gets its code at `my-status://signed-in` or a free port of `127.0.0.1` 
 
 ## Presence
 
-The Mac follows `~/Library/Application Support/my-status/rules.json`, which `my-status edit` opens. It sends a change within 5 seconds and repeats itself every 30. A Durable Object keeps the last snapshot in memory only, for 90 seconds. `sequence` only grows, so a late snapshot cannot undo a clear. A locked screen, 10 minutes without input, or `my-status stop` clears it.
+The Mac follows `~/Library/Application Support/my-status/rules.json`, which `my-status edit` opens. It sends a change within 5 seconds and repeats itself every 60. A Durable Object keeps the last snapshot in memory only, for 120 seconds. `sequence` only grows, so a late snapshot cannot undo a clear. A locked screen, 10 minutes without input, or `my-status stop` clears it.
 
 The format is Companion Presence v2 by Innei ([schema](https://github.com/mx-space/core/blob/master/apps/core/src/modules/companion/companion.schema.ts)), without pairing, window titles and the media timeline.
 
@@ -59,7 +59,7 @@ Every type is kept for its whole history, as one summary per day under its Healt
 
 ## Monzo
 
-Monzo does not [sign its webhook](https://docs.monzo.com/#webhooks), so the address ends in a random key and a call only starts an import. The import runs every 10 minutes as well, reads the last 30 days and writes what changed. Only payments are kept: money that comes in, refunds included, is not. Only this timer renews the access, because a refresh token works once. Disconnecting [logs out](https://docs.monzo.com/#log-out).
+Monzo does not [sign its webhook](https://docs.monzo.com/#webhooks), so the address ends in a random key and a call only starts an import. The import also runs when the last one is 3 hours old, reads the last 30 days and writes what changed. Only payments are kept: money that comes in, refunds included, is not. Only the timer renews the access, because a refresh token works once. Disconnecting [logs out](https://docs.monzo.com/#log-out).
 
 [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/) sorts each new purchase once. It gets the merchant, the description, the amount and Monzo's category through the AI Gateway, which keeps no log of it.
 

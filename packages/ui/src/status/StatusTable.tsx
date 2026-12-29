@@ -20,7 +20,7 @@ const levelColors = () => [
 	`color-mix(in srgb, ${token("ash")} 22%, ${token("card")})`,
 ];
 
-const rowClass = "flex-row flex-wrap items-center gap-x-3 gap-y-1.5 py-1.5 md:flex-nowrap";
+const rowClass = "flex-row flex-wrap items-center gap-x-3 gap-y-1.5 py-1 md:flex-nowrap";
 const nameCell = "w-24 flex-row items-center gap-2 md:w-28";
 const latestCell = "min-w-28 flex-1 whitespace-nowrap text-right md:flex-none md:w-40";
 const goalCell = "w-16 text-right text-[13px] tabular-nums text-muted-foreground md:w-20";

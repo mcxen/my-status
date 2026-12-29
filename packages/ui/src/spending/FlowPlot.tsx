@@ -14,7 +14,7 @@ export function FlowPlot(props: { flows: SpendingFlows; label: string }) {
 			accessibilityLabel={props.label}
 			appearGeneration={1}
 			motion={motion}
-			class="ml-28 mr-20 h-72"
+			class="ml-28 mr-24 h-56"
 		>
 			<Sankey
 				links={props.flows.links}

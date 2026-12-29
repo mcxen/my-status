@@ -9,11 +9,13 @@ use worker::Request;
 
 use crate::{
     account,
-    answer::{Refusal, Reply, private, public},
+    answer::{Refusal, Reply, kept, private, public},
     clock, http,
     routes::Context,
     store::{Settings, Store},
 };
+
+const RATES_SECONDS: u32 = 3_600;
 
 pub async fn map(req: Request, ctx: Context) -> Reply {
     let Settings { hidden, place, .. } = Store::new(&ctx.env)?.settings(clock::now()).await?;
@@ -30,8 +32,8 @@ pub async fn map(req: Request, ctx: Context) -> Reply {
 
 pub async fn rates(_req: Request, ctx: Context) -> Reply {
     let address = ctx.env.var("RATES")?.to_string();
-    match http::cached(&address, 3_600, rates::read(&ctx.env)).await {
-        Ok(rates) => public(&rates),
+    match http::cached(&address, RATES_SECONDS, rates::read(&ctx.env)).await {
+        Ok(rates) => kept(&rates, RATES_SECONDS),
         Err(error) => Err(Refusal::bad_gateway("rates", &error)),
     }
 }

@@ -16,3 +16,7 @@ export type PageParts = {
 	quotas: Quotas | null;
 	balance: Balance[] | null;
 };
+
+export interface Refetchable {
+	refetch: () => void;
+}

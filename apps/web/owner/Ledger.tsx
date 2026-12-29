@@ -41,7 +41,7 @@ export function Ledger() {
 			</If>
 			<If when={entries()}>
 				{(known) => (
-					<View class="gap-4 md:flex-row md:items-start">
+					<View class="gap-3 md:flex-row md:items-start">
 						<View class="md:flex-1">
 							<Entries title={t("owner.largest")} entries={largest(known())} />
 						</View>
@@ -125,7 +125,7 @@ function Entries(props: { title: string; entries: Entry[] }) {
 				<View>
 					<Each of={props.entries.slice(0, count())} key={(entry) => `${entry.source}:${entry.id}`}>
 						{(entry) => (
-							<View class="flex-row items-center gap-3 border-t border-border py-1.5">
+							<View class="flex-row items-center gap-3 border-t border-border py-1">
 								<Text class="w-20 text-[13px] tabular-nums text-muted-foreground">
 									{dayLabel(entry().date)}
 								</Text>

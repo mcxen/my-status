@@ -1,4 +1,4 @@
-import { computed, resource } from "nsh";
+import { computed, resource, View } from "nsh";
 import { t } from "nsh/i18n";
 import {
 	Card,
@@ -8,7 +8,6 @@ import {
 	type HealthRecords as Records,
 	meanOf,
 	missing,
-	monthLabel,
 	Note,
 	recentDays,
 } from "my-status-ui";
@@ -16,8 +15,7 @@ import { read } from "../api";
 import type { Measure } from "../types";
 import { measureGroups } from "./measures";
 
-const DAYS = 184;
-const MONTHS = 6;
+const DAYS = 90;
 
 export function HealthRecords() {
 	const [from] = recentDays(DAYS);
@@ -33,33 +31,47 @@ export function HealthRecords() {
 }
 
 function RecordTable(props: { days: HealthRecord[] }) {
-	const months = computed(() => [...new Set(props.days.map(({ date }) => date.slice(0, 7)))].slice(-MONTHS));
 	const groups = computed((): FigureGroup[] =>
 		measureGroups
 			.map(({ name, measures }) => ({
 				title: t(`measure.group.${name}`),
-				rows: measures.flatMap((measure) => measureRow(measure, props.days, months())),
+				rows: measures.flatMap((measure) => measureRow(measure, props.days)),
 			}))
 			.filter(({ rows }) => rows.length > 0),
 	);
 	return (
 		<Card icon="lock" title={t("measure.title")} aside={<Note text={t("measure.note")} />}>
-			<FigureTable
-				label={t("measure.title")}
-				columns={[
-					t("status.health.latest"),
-					t("status.health.week"),
-					t("status.health.range.month"),
-					...months().map((month) => monthLabel(`${month}-01`)),
-				]}
-				groups={groups()}
-				totals={[]}
-			/>
+			<View class="gap-4 md:flex-row md:gap-8">
+				<Each of={halves(groups())}>
+					{(half) => (
+						<View class="min-w-0 md:flex-1">
+							<FigureTable
+								label={t("measure.title")}
+								columns={[
+									t("status.health.latest"),
+									t("status.health.week"),
+									t("status.health.range.month"),
+									t("status.health.range.quarter"),
+								]}
+								groups={half()}
+								totals={[]}
+							/>
+						</View>
+					)}
+				</Each>
+			</View>
 		</Card>
 	);
 }
 
-function measureRow({ name, read, label }: Measure, days: HealthRecord[], months: string[]) {
+function halves(groups: FigureGroup[]): FigureGroup[][] {
+	const height = (some: FigureGroup[]) => some.reduce((sum, { rows }) => sum + rows.length + 1, 0);
+	const uneven = (cut: number) => Math.abs(height(groups.slice(0, cut)) - height(groups.slice(cut)));
+	const cuts = groups.map((_, index) => index + 1).sort((a, b) => uneven(a) - uneven(b));
+	return [groups.slice(0, cuts[0]), groups.slice(cuts[0])].filter((half) => half.length > 0);
+}
+
+function measureRow({ name, read, label }: Measure, days: HealthRecord[]) {
 	const known = days.flatMap((day) => {
 		const value = read(day);
 		return value === null ? [] : [{ date: day.date, value }];
@@ -81,7 +93,7 @@ function measureRow({ name, read, label }: Measure, days: HealthRecord[], months
 				label(latest.value),
 				periodMean((date) => date >= week),
 				periodMean((date) => date >= month),
-				...months.map((start) => periodMean((date) => date.startsWith(start))),
+				periodMean(() => true),
 			],
 		},
 	];

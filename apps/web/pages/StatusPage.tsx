@@ -1,4 +1,4 @@
-import { cleanup, computed, effect, lifecycle, resource, signal, View } from "nsh";
+import { computed, resource, signal, View } from "nsh";
 import { t } from "nsh/i18n";
 import {
 	type Balance,
@@ -7,6 +7,7 @@ import {
 	type HealthHistory,
 	healthSeries,
 	known,
+	HALF_HOUR,
 	Now,
 	type PlaceMap,
 	PoundRates,
@@ -14,6 +15,7 @@ import {
 	type Quotas,
 	QuotasLeft,
 	type Rates,
+	refreshEvery,
 	ShareReceipt,
 	StatusTable,
 	type Spending,
@@ -28,14 +30,13 @@ import { Ledger } from "../owner/Ledger";
 import type { PanelName } from "../types";
 import { Section } from "./Section";
 
-const REFRESH = 10_000;
+const REFRESH = 30_000;
 
 export function StatusPage(props: {
 	owner: boolean;
 	panel: PanelName | null;
 	onOpen: (panel: PanelName) => void;
 	onClose: () => void;
-	onReturn: () => void;
 }) {
 	const updated = signal<number | null>(null);
 	const status = resource(async ({ signal: abort }) => {
@@ -55,19 +56,9 @@ export function StatusPage(props: {
 	const rates = resource(({ signal: abort }) => read<Rates>("/api/rates", abort));
 	const quotas = resource(({ signal: abort }) => read<Quotas | null>("/api/quotas", abort));
 	const balance = resource(({ signal: abort }) => read<Balance[] | null>("/api/balance", abort));
-	let hidden = false;
-	effect(() => {
-		if (lifecycle() === "background") {
-			hidden = true;
-			return;
-		}
-		if (hidden) {
-			for (const part of [status, health, purchases, rates, quotas, balance]) part.refetch();
-			props.onReturn();
-		}
-		hidden = false;
-		const timer = setInterval(() => status.refetch(), REFRESH);
-		cleanup(() => clearInterval(timer));
+	refreshEvery(REFRESH, () => status.refetch());
+	refreshEvery(HALF_HOUR, () => {
+		for (const part of [health, purchases, rates, quotas, balance]) part.refetch();
 	});
 	const presence = () => {
 		const current = status();
@@ -100,8 +91,8 @@ export function StatusPage(props: {
 		return at === null ? t("page.loading") : t("page.updated", { time: timeLabel(at) });
 	};
 	return (
-		<View class="gap-4">
-			<View class="pb-2">
+		<View class="gap-3">
+			<View class="pb-1">
 				<Now presence={presence()} notice={notice()} note={note()} />
 			</View>
 			<Whereabouts map={known(map())} onCalendar={() => props.onOpen("calendar")} />
@@ -128,7 +119,7 @@ export function StatusPage(props: {
 				</Section>
 			</If>
 			<Section title={t("page.services")} owner={false}>
-				<View class="gap-4 md:flex-row">
+				<View class="gap-3 md:flex-row">
 					<If when={quotas() || balance()}>
 						<View class="md:flex-1">
 							<QuotasLeft quotas={known(quotas())} balances={known(balance())} />

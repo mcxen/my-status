@@ -35,7 +35,7 @@ export function Sleep(props: { nights: SleepNight[] }) {
 		return index === null ? t("status.sleep.average") : dayLabel(props.nights[index].date);
 	};
 	return (
-		<View class="gap-4 border-t border-border pt-5">
+		<View class="gap-3 border-t border-border pt-4">
 			<View class="flex-row items-baseline justify-between gap-3">
 				<Text class="text-sm font-medium text-foreground">{t("status.sleep.title")}</Text>
 				<Note text={caption()} />
@@ -77,7 +77,7 @@ function NightPlot(props: { nights: SleepNight[]; onHover: (index: number | null
 			appearGeneration={1}
 			crossLineClass="h-full w-full rounded-sm bg-foreground/8"
 			onHoverChange={({ index }) => props.onHover(index)}
-			class="mb-6 ml-14 h-56"
+			class="mb-6 ml-14 h-40"
 		>
 			<Grid y={ticks()} class="stroke-border" />
 			<Each of={places()}>
@@ -117,7 +117,7 @@ function StageRing(props: { shares: StageShare[] }) {
 				accessibilityLabel={t("status.sleep.title")}
 				motion={motion}
 				appearGeneration={1}
-				class="size-32"
+				class="size-28"
 			>
 				<Pie value="minutes" color="stage" innerRadius="74%" padAngle={0.03} cornerRadius={2} />
 				<View class="absolute inset-0 items-center justify-center">
@@ -126,7 +126,7 @@ function StageRing(props: { shares: StageShare[] }) {
 					</Text>
 				</View>
 			</Plot>
-			<View class="gap-1.5">
+			<View class="gap-1">
 				<Each of={props.shares} key={({ stage }) => stage}>
 					{(share) => (
 						<View class="flex-row items-center gap-2">

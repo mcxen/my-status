@@ -1,7 +1,7 @@
 import { locale, mount, resource, Scroll, signal, View } from "nsh";
 import { t } from "nsh/i18n";
 import { Head } from "nsh/web";
-import { type Admin, known } from "my-status-ui";
+import { type Admin, HALF_HOUR, known, refreshEvery } from "my-status-ui";
 import { read } from "./api";
 import { AboutPage } from "./pages/AboutPage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -20,6 +20,7 @@ function App() {
 	const panel = signal<PanelName | null>(null);
 	const onStatus = () => path() !== "/about" && path() !== "/settings";
 	const admin = resource(({ signal: abort }) => read<Admin | null>("/api/admin", abort));
+	refreshEvery(HALF_HOUR, () => admin.refetch());
 	const access = (): Access | null => {
 		const current = admin();
 		if (current === undefined) return null;
@@ -28,7 +29,7 @@ function App() {
 	return (
 		<Scroll class="flex-1 bg-background">
 			<Head lang={locale()} title={title()} />
-			<View class="mx-auto w-full max-w-[1088px] gap-8 px-4 pb-16 pt-4 md:px-6">
+			<View class="mx-auto w-full max-w-[1088px] gap-6 px-4 pb-16 pt-4 md:px-6">
 				<TopBar access={access()} onOpen={onStatus() ? (name) => panel.set(name) : null} />
 				<If when={path() === "/about"}>
 					<AboutPage />
@@ -42,7 +43,6 @@ function App() {
 						panel={panel()}
 						onOpen={(name) => panel.set(name)}
 						onClose={() => panel.set(null)}
-						onReturn={() => admin.refetch()}
 					/>
 				</If>
 			</View>

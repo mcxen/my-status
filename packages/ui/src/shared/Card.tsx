@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 
 export function Card(props: { icon: IconName; title: string; aside: JSX.Element; children: JSX.Element }) {
 	return (
-		<View class="grow gap-5 rounded-[14px] border border-border bg-card p-5 md:p-6">
+		<View class="grow gap-3.5 rounded-[14px] border border-border bg-card p-4 md:p-5">
 			<View class="flex-row flex-wrap items-center gap-x-4 gap-y-2">
 				<View class="grow flex-row items-center gap-2">
 					<Icon name={props.icon} color="muted-foreground" />

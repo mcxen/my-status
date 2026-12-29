@@ -10,7 +10,6 @@ const texts: Record<string, string[]> = {
 		"Developer Tools",
 		"Paused",
 		"Eating out",
-		"Every day",
 		"75%",
 		"12",
 		"CN¥42.50",

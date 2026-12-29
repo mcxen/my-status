@@ -8,6 +8,7 @@ pub struct Tokens {
     pub access_token: String,
     pub refresh_token: String,
     pub token_expires: i64,
+    pub approved: u8,
     pub synced_at: Option<i64>,
     pub webhook_id: Option<String>,
 }
@@ -37,10 +38,7 @@ impl Store {
     }
 
     pub async fn tokens(&self) -> Result<Option<Tokens>> {
-        self.0
-            .prepare("SELECT access_token, refresh_token, token_expires, synced_at, webhook_id FROM monzo")
-            .first(None)
-            .await
+        self.0.prepare("SELECT * FROM monzo").first(None).await
     }
 
     pub async fn save_tokens(&self, access: &str, refresh: &str, expires: i64) -> Result<()> {

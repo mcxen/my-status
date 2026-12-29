@@ -136,12 +136,12 @@ mod tests {
         let server = Server::default();
         let mut publisher = Publisher::new(&server);
         let rules = Rules::default();
-        for second in [100, 105, 129] {
+        for second in [100, 105, 159] {
             publisher.publish(&rules, playing(None), at(second)).unwrap();
         }
         assert_eq!(names(&server), ["idle"]);
-        publisher.publish(&rules, playing(None), at(130)).unwrap();
-        publisher.publish(&rules, playing(Some(PlaybackState::Playing)), at(131)).unwrap();
+        publisher.publish(&rules, playing(None), at(160)).unwrap();
+        publisher.publish(&rules, playing(Some(PlaybackState::Playing)), at(161)).unwrap();
         assert_eq!(names(&server), ["idle", "idle", "media"]);
     }
 
@@ -150,7 +150,7 @@ mod tests {
         let server = Server::default();
         let mut publisher = Publisher::new(&server);
         let rules = Rules::default();
-        for (second, cpu_percent) in [(100, 10), (105, 90), (130, 20)] {
+        for (second, cpu_percent) in [(100, 10), (105, 90), (160, 20)] {
             let usage = Usage { used: 1, total: 2 };
             let load = Load { cpu_percent, memory: usage.clone(), disk: usage };
             let observation = Observation { load: Some(load), ..playing(None) };

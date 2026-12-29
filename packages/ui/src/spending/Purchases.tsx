@@ -64,7 +64,7 @@ export function Purchases(props: { spending: Spending }) {
 	return (
 		<Card icon="purchases" title={t("status.spending.groups")} aside={<GroupLegend />}>
 			<If when={all() > 0} else={<Note text={t("status.spending.none")} />}>
-				<View class="gap-8 md:flex-row md:items-center">
+				<View class="gap-6 md:flex-row md:items-center">
 					<View class="md:flex-1">
 						<FlowPlot flows={flows()} label={t("status.spending.title")} />
 					</View>
@@ -120,7 +120,7 @@ function Daily(props: { dates: string[]; days: BarPart[][] }) {
 				appearGeneration={1}
 				crossLineClass={crossLineClass}
 				onHoverChange={({ index }) => hovered.set(index)}
-				class="mb-5 h-60"
+				class="mb-5 h-44"
 			>
 				<Each of={spendingGroups} key={({ name }) => name}>
 					{(group) => (

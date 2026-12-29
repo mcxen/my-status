@@ -32,6 +32,7 @@ export { crossLineClass, motion } from "./shared/motion";
 export { Icon } from "./shared/Icon";
 export { Choices } from "./shared/Choices";
 export { Hint, IconButton, iconButtonClass } from "./shared/IconButton";
+export { HALF_HOUR, refreshEvery } from "./shared/refresh";
 export { Swatch } from "./shared/Swatch";
 export { GroupLegend } from "./spending/GroupLegend";
 export { groupParts, spendingCategories, toneOf } from "./spending/groups";

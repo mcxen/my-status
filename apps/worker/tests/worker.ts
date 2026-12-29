@@ -74,4 +74,4 @@ export const send = (method: string, path: string, headers: Headers, body: Json)
 
 export const get = (path: string, headers: Headers) => send("GET", path, headers, null);
 
-export const importTransactions = () => fetch(`${ORIGIN}/cdn-cgi/local/scheduled`);
+export const runTimer = () => fetch(`${ORIGIN}/cdn-cgi/local/scheduled`);

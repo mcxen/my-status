@@ -51,7 +51,6 @@ pub async fn decide<T: DeserializeOwned>(
     Ok(serde_json::from_str(&String::from(JSON::stringify(&answer)?))?)
 }
 
-/// Asks a provider with the key that the gateway keeps for it.
 pub async fn provider<T: DeserializeOwned>(env: &Env, provider: &str, path: &str) -> Result<T> {
     let url = binding(env)?.gateway(GATEWAY).url(provider).await?;
     let url = url.as_string().ok_or_else(|| Error::RustError("the gateway has no address".into()))?;

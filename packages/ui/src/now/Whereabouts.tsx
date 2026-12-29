@@ -13,7 +13,7 @@ export function Whereabouts(props: { map: PlaceMap | null; onCalendar: () => voi
 		cleanup(() => clearInterval(timer));
 	});
 	return (
-		<View class="flex-row flex-wrap gap-4 md:flex-nowrap">
+		<View class="flex-row flex-wrap gap-3 md:flex-nowrap">
 			<View class="min-w-[190px] flex-[3] md:flex-1">
 				<Month date={date()} onOpen={props.onCalendar} />
 			</View>

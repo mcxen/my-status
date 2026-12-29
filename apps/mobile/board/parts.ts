@@ -14,7 +14,6 @@ import {
 import { t } from "nsh/i18n";
 import type { PageParts } from "../types";
 
-/** What a visitor reads in a section now, on one line. */
 export function partLabel(section: Section, parts: PageParts): string {
 	const { status, map, health, purchases, quotas, balance } = parts;
 	switch (section) {
