@@ -5,7 +5,7 @@ use device::{Publisher, SendError, Server, session};
 use objc2_core_foundation::{CFRunLoop, CFRunLoopRunResult, kCFRunLoopDefaultMode};
 use protocol::ClearReason;
 
-use crate::reading::{self, Mac};
+use crate::reading::Mac;
 use crate::{Result, SERVER, files};
 
 const INTERVAL: Duration = Duration::from_secs(5);
@@ -16,7 +16,6 @@ const AWAY: &str = "Away";
 const SIGNED_OUT: &str = "Not signed in. Sign in with: my-status sign-in";
 
 pub fn watch() -> Result<()> {
-    reading::request_access();
     let mut watcher = Watcher { mac: Mac::new()?, publisher: None };
     let mut reported = String::new();
     loop {

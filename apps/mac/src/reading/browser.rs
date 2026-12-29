@@ -1,6 +1,6 @@
-use std::process::Command;
-
 use url::Url;
+
+use super::run_script;
 
 const CHROME: &str = "com.google.Chrome";
 const ACTIVE_TAB: &str = r#"
@@ -16,8 +16,7 @@ pub fn host(bundle_id: &str) -> Option<String> {
     if bundle_id != CHROME {
         return None;
     }
-    let output = Command::new("/usr/bin/osascript").args(["-e", ACTIVE_TAB]).output().ok()?;
-    parse_host(&String::from_utf8(output.stdout).ok()?)
+    parse_host(&run_script(ACTIVE_TAB)?)
 }
 
 fn parse_host(address: &str) -> Option<String> {

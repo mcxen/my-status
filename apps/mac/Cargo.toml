@@ -7,23 +7,14 @@ publish.workspace = true
 
 [dependencies]
 device.workspace = true
-objc2 = "0.6.5"
 objc2-app-kit = { version = "0.3.2", default-features = false, features = [
 	"std",
 	"NSRunningApplication",
 	"NSWorkspace",
 	"libc",
 ] }
-objc2-application-services = { version = "0.3.2", default-features = false, features = [
-	"std",
-	"AXError",
-	"AXUIElement",
-	"HIServices",
-	"libc",
-] }
 objc2-core-foundation = { version = "0.3.2", default-features = false, features = [
 	"std",
-	"CFArray",
 	"CFCGTypes",
 	"CFDate",
 	"CFDictionary",

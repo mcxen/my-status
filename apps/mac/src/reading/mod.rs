@@ -4,10 +4,10 @@ mod front_app;
 mod load;
 mod qq_music;
 
+use std::process::Command;
+
 use device::Observation;
 use sysinfo::{Disks, Error, System};
-
-pub use qq_music::request_access;
 
 /// The use of the CPU is counted between two readings, so it has to be kept.
 pub struct Mac {
@@ -25,4 +25,9 @@ impl Mac {
         let app = front_app::read()?;
         (!away::is_away()).then(|| Observation { app: Some(app), track: qq_music::track(), load })
     }
+}
+
+fn run_script(script: &str) -> Option<String> {
+    let output = Command::new("/usr/bin/osascript").args(["-e", script]).output().ok()?;
+    String::from_utf8(output.stdout).ok()
 }

@@ -41,7 +41,7 @@ my-status start
 
 `my-status start` runs it after every login and restarts it when it fails. Run it again after an update. Always sign with the same identity, or macOS forgets its permissions and the session.
 
-macOS asks for Chrome. The song needs more: add `my-status` under Privacy & Security, System & App Protection Override. That lets it control the whole Mac, and everything else works without it.
+macOS asks for Chrome. The song needs no permission, but its interface is private, so a new macOS can stop it.
 
 ## Sign-in
 
