@@ -37,7 +37,7 @@ impl Dates {
         self.calendar.startOfDayForDate(&NSDate::dateWithTimeIntervalSince1970(at)).timeIntervalSince1970()
     }
 
-    pub fn reread_from(&self, synced: f64) -> f64 {
+    pub fn overlap_start(&self, synced: f64) -> f64 {
         self.start_of_day(synced - OVERLAP)
     }
 }
@@ -63,7 +63,7 @@ mod tests {
     fn overlap() {
         let dates = Dates::new();
         let now = 1_767_400_000.0;
-        let from = dates.reread_from(now);
+        let from = dates.overlap_start(now);
         assert_eq!(from, dates.start_of_day(from));
         assert_eq!(from, dates.start_of(&dates.date(from)));
         assert!((OVERLAP..OVERLAP + DAY).contains(&(now - from)));

@@ -109,11 +109,20 @@ fn send_place(place: Option<Place>) -> Result<(), String> {
 fn watch() {
     static WATCHING: Once = Once::new();
     WATCHING.call_once(|| {
-        health::watch(|| match upload() {
-            Ok(result) => eprintln!("health sync: {result:?}"),
-            Err(error) => eprintln!("health sync: {error}"),
+        health::watch(|| report("health", upload(health::sync)));
+        health::watch_heart_rate(|| {
+            if health::heart_rate_due() {
+                report("heart rate", upload(health::sync_heart_rate));
+            }
         });
     });
+}
+
+fn report(name: &str, result: Result<SyncResult, String>) {
+    match result {
+        Ok(result) => eprintln!("{name}: {result:?}"),
+        Err(error) => eprintln!("{name}: {error}"),
+    }
 }
 
 // The session outlives the app in the Keychain and the permission does not, so every sync asks.
@@ -125,17 +134,16 @@ fn sync_now() -> Result<SyncResult, String> {
     if let Err(error) = health::request_access() {
         return Ok(failed(error));
     }
-    let result = upload()?;
+    let result = upload(|server| health::sync(server).and_then(|()| health::sync_heart_rate(server)))?;
     if result == SyncResult::Synced {
         watch();
     }
     Ok(result)
 }
 
-fn upload() -> Result<SyncResult, String> {
+fn upload(send: impl FnOnce(&Server) -> Result<(), SyncError>) -> Result<SyncResult, String> {
     let Some(session) = session::load()? else { return Ok(SyncResult::SignedOut) };
-    let sent =
-        Server::new(SERVER, &session).map_err(SyncError::Send).and_then(|server| health::sync(&server));
+    let sent = Server::new(SERVER, &session).map_err(SyncError::Send).and_then(|server| send(&server));
     let result = sent.map_or_else(failed, |()| SyncResult::Synced);
     if result == SyncResult::SignedOut {
         session::delete()?;

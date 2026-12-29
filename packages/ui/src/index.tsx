@@ -15,6 +15,7 @@ export { Card, Note } from "./shared/Card";
 export { Device } from "./shared/Device";
 export { FigureTable } from "./shared/FigureTable";
 export {
+	clockLabel,
 	dayLabel,
 	durationLabel,
 	localDate,
@@ -27,6 +28,7 @@ export {
 	stepsLabel,
 	timeLabel,
 } from "./shared/format";
+export { crossLineClass, motion } from "./shared/motion";
 export { Icon } from "./shared/Icon";
 export { Choices } from "./shared/Choices";
 export { Hint, IconButton, iconButtonClass } from "./shared/IconButton";

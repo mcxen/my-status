@@ -13,16 +13,15 @@ use protocol::Statistics;
 use crate::query::{Answer, failure, since};
 
 // HealthKit merges the watch and the phone when it sums, so no step counts twice.
-pub fn daily_statistics(
+pub fn statistics(
     store: &HKHealthStore,
     kind: &HKQuantityType,
     unit: Retained<HKUnit>,
+    interval: &NSDateComponents,
     anchor: f64,
     from: Option<f64>,
 ) -> Answer<Vec<(f64, Statistics)>> {
     let (sender, answer) = channel();
-    let interval = NSDateComponents::new();
-    interval.setDay(1);
     let options = if unsafe { kind.aggregationStyle() } == HKQuantityAggregationStyle::Cumulative {
         HKStatisticsOptions::CumulativeSum
     } else {
@@ -37,22 +36,23 @@ pub fn daily_statistics(
             since(from).as_deref(),
             options,
             &NSDate::dateWithTimeIntervalSince1970(anchor),
-            &interval,
+            interval,
         )
     };
     let handler = RcBlock::new(
         move |_: NonNull<HKStatisticsCollectionQuery>,
-              days: *mut HKStatisticsCollection,
+              spans: *mut HKStatisticsCollection,
               error: *mut NSError| {
-            let days = unsafe { days.as_ref() }.ok_or_else(|| failure(error)).map(|days| unsafe {
-                days.statistics()
+            let spans = unsafe { spans.as_ref() }.ok_or_else(|| failure(error)).map(|spans| unsafe {
+                spans
+                    .statistics()
                     .iter()
-                    .filter_map(|day| {
-                        Some((day.startDate().timeIntervalSince1970(), day_statistics(&day, &unit)?))
+                    .filter_map(|span| {
+                        Some((span.startDate().timeIntervalSince1970(), span_statistics(&span, &unit)?))
                     })
                     .collect()
             });
-            let _ = sender.send(days);
+            let _ = sender.send(spans);
         },
     );
     unsafe {
@@ -62,15 +62,15 @@ pub fn daily_statistics(
     answer
 }
 
-fn day_statistics(day: &HKStatistics, unit: &HKUnit) -> Option<Statistics> {
+fn span_statistics(span: &HKStatistics, unit: &HKUnit) -> Option<Statistics> {
     unsafe {
-        if let Some(sum) = day.sumQuantity() {
+        if let Some(sum) = span.sumQuantity() {
             return Some(Statistics::Cumulative { sum: sum.doubleValueForUnit(unit) });
         }
         Some(Statistics::Discrete {
-            average: day.averageQuantity()?.doubleValueForUnit(unit),
-            minimum: day.minimumQuantity()?.doubleValueForUnit(unit),
-            maximum: day.maximumQuantity()?.doubleValueForUnit(unit),
+            average: span.averageQuantity()?.doubleValueForUnit(unit),
+            minimum: span.minimumQuantity()?.doubleValueForUnit(unit),
+            maximum: span.maximumQuantity()?.doubleValueForUnit(unit),
         })
     }
 }

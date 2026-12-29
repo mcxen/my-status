@@ -8,23 +8,35 @@ use objc2::{AnyThread, rc::Retained};
 use objc2_foundation::{NSArray, NSError, NSSet};
 use objc2_health_kit::{
     HKCategoryTypeIdentifierSleepAnalysis, HKHealthStore, HKObjectType, HKObserverQuery,
-    HKObserverQueryCompletionHandler, HKQuantityTypeIdentifierStepCount, HKQueryDescriptor, HKSampleType,
-    HKUpdateFrequency,
+    HKObserverQueryCompletionHandler, HKQuantityTypeIdentifierHeartRate, HKQuantityTypeIdentifierStepCount,
+    HKQueryDescriptor, HKSampleType, HKUpdateFrequency,
 };
 
 // Every sync sends all types, so the ones that change through the day and the night are enough.
-fn watched() -> impl Iterator<Item = Retained<HKSampleType>> {
+pub fn watch(changed: impl Fn() + Send + Sync + 'static) {
     let steps = unsafe { HKObjectType::quantityTypeForIdentifier(HKQuantityTypeIdentifierStepCount) };
     let sleep = unsafe { HKObjectType::categoryTypeForIdentifier(HKCategoryTypeIdentifierSleepAnalysis) };
     let workouts = unsafe { HKObjectType::workoutType() };
-    [steps.map(Retained::into_super), sleep.map(Retained::into_super), Some(Retained::into_super(workouts))]
-        .into_iter()
-        .flatten()
+    let kinds = [
+        steps.map(Retained::into_super),
+        sleep.map(Retained::into_super),
+        Some(Retained::into_super(workouts)),
+    ];
+    observe(kinds.into_iter().flatten(), HKUpdateFrequency::Hourly, changed);
+}
+
+pub fn watch_heart_rate(changed: impl Fn() + Send + Sync + 'static) {
+    let kind = unsafe { HKObjectType::quantityTypeForIdentifier(HKQuantityTypeIdentifierHeartRate) };
+    observe(kind.map(Retained::into_super).into_iter(), HKUpdateFrequency::Immediate, changed);
 }
 
 // Call at every launch: iOS starts the app in the background for new samples, and stops
 // doing so when an update is not answered through its completion handler.
-pub fn watch(changed: impl Fn() + Send + Sync + 'static) {
+fn observe(
+    kinds: impl Iterator<Item = Retained<HKSampleType>>,
+    frequency: HKUpdateFrequency,
+    changed: impl Fn() + Send + Sync + 'static,
+) {
     let changed = Arc::new(changed);
     let handler = RcBlock::new(
         move |_: NonNull<HKObserverQuery>,
@@ -43,11 +55,11 @@ pub fn watch(changed: impl Fn() + Send + Sync + 'static) {
         },
     );
     let store = unsafe { HKHealthStore::new() };
-    let descriptors: Vec<_> = watched()
+    let descriptors: Vec<_> = kinds
         .map(|kind| unsafe {
             store.enableBackgroundDeliveryForType_frequency_withCompletion(
                 &kind,
-                HKUpdateFrequency::Hourly,
+                frequency,
                 &RcBlock::new(|_: Bool, _: *mut NSError| {}),
             );
             HKQueryDescriptor::initWithSampleType_predicate(HKQueryDescriptor::alloc(), &kind, None)

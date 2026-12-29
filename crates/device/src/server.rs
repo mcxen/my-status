@@ -1,7 +1,7 @@
 use std::fmt;
 use std::time::Duration;
 
-use protocol::{DeviceSignIn, HealthRecords, Place, PresenceClearRequest, PresenceRequest};
+use protocol::{DeviceSignIn, HealthRecords, HeartRate, Place, PresenceClearRequest, PresenceRequest};
 use serde::Serialize;
 use ureq::{
     Agent, Body,
@@ -52,6 +52,10 @@ impl Server {
 
     pub fn put_health_records(&self, records: &HealthRecords) -> Result<(), SendError> {
         self.send("PUT", "/api/health/records", records)
+    }
+
+    pub fn put_heart_rate(&self, day: &HeartRate) -> Result<(), SendError> {
+        self.send("PUT", "/api/health/heart-rate", day)
     }
 
     pub fn put_place(&self, place: Option<Place>) -> Result<(), SendError> {

@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use objc2_foundation::NSDate;
+use objc2_foundation::{NSDate, NSDateComponents};
 use objc2_health_kit::HKHealthStore;
 use protocol::{CalendarDate, HealthRecord, SLEEP_TYPE};
 
@@ -9,15 +9,17 @@ use crate::days::{Dates, EVENING};
 use crate::night::night;
 use crate::query::wait;
 use crate::samples::category_samples;
-use crate::statistics::daily_statistics;
+use crate::statistics::statistics;
 use crate::totals::{CategorySample, category_totals};
 use crate::types::{quantity_types, sample_types};
 
 pub fn read(dates: &Dates, from: Option<f64>) -> Result<Vec<HealthRecord>, SyncError> {
     let store = unsafe { HKHealthStore::new() };
     let anchor = dates.start_of_day(NSDate::now().timeIntervalSince1970());
-    let statistics: Vec<_> = quantity_types()
-        .map(|(name, kind, unit)| (name, daily_statistics(&store, &kind, unit, anchor, from)))
+    let day = NSDateComponents::new();
+    day.setDay(1);
+    let quantities: Vec<_> = quantity_types()
+        .map(|(name, kind, unit)| (name, statistics(&store, &kind, unit, &day, anchor, from)))
         .collect();
     let samples: Vec<_> = sample_types()
         .map(|(name, kind)| {
@@ -27,7 +29,7 @@ pub fn read(dates: &Dates, from: Option<f64>) -> Result<Vec<HealthRecord>, SyncE
         .collect();
 
     let mut records = BTreeMap::new();
-    for (name, answer) in statistics {
+    for (name, answer) in quantities {
         for (start, statistics) in wait(answer)? {
             record(&mut records, dates.date(start)).quantities.insert(name.to_owned(), statistics);
         }

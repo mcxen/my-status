@@ -63,6 +63,20 @@ export type HealthRecords = { days: Array<HealthRecord>, };
  */
 export type HealthType = { identifier: string, unit: string | null, first: CalendarDate, last: CalendarDate, days: number, };
 
+/**
+ * The heart rate of one day so far. It tells when the owner sleeps and trains, so only the owner reads it.
+ */
+export type HeartRate = { spans: Array<HeartRateSpan>, };
+
+/**
+ * Half an hour, in beats per minute. One without a reading is left out.
+ */
+export type HeartRateSpan = { 
+/**
+ * Unix milliseconds.
+ */
+start: number, average: number, minimum: number, maximum: number, };
+
 export type Icon = { url: string, };
 
 export type Lease = { ttlSeconds: number, };

@@ -23,6 +23,7 @@ import {
 } from "my-status-ui";
 import { read } from "../api";
 import { HealthRecords } from "../owner/HealthRecords";
+import { HeartRateToday } from "../owner/HeartRateToday";
 import { Ledger } from "../owner/Ledger";
 import type { PanelName } from "../types";
 
@@ -125,6 +126,7 @@ export function StatusPage(props: {
 			<If when={props.owner}>
 				<Text class="pt-6 text-sm text-muted-foreground">{t("owner.private")}</Text>
 				<Ledger />
+				<HeartRateToday />
 				<HealthRecords />
 			</If>
 			<DayCalendar open={props.panel === "calendar"} source={source()} onOpenChange={props.onClose} />

@@ -4,7 +4,7 @@ import { receiptOf } from "../src/receipt/contents";
 
 const day = (ago: number) => localDate(Date.now() - ago * 86_400_000);
 
-test("receipt before the first reading of the day", () => {
+test("receipt without readings of the day", () => {
 	const history: HealthHistory = {
 		days: [{ date: day(1), stepCount: 2200, asleepMinutes: 420, appleExerciseMinutes: 0 }],
 		nights: [

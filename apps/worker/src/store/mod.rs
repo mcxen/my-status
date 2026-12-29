@@ -1,6 +1,7 @@
 //! D1. Each file holds the queries of one part of the site.
 
 mod health;
+mod heart_rate;
 mod ledger;
 mod monzo;
 mod session;

@@ -10,11 +10,11 @@ const ANY_INPUT: CGEventType = CGEventType(u32::MAX);
 pub fn is_away() -> bool {
     let idle =
         CGEventSource::seconds_since_last_event_type(CGEventSourceStateID::CombinedSessionState, ANY_INPUT);
-    idle > AWAY_SECONDS && !is_display_kept_on()
+    idle > AWAY_SECONDS && !display_awake()
 }
 
 // A video or a call keeps the display on while the keyboard and mouse rest.
-fn is_display_kept_on() -> bool {
+fn display_awake() -> bool {
     let mut status: *const CFDictionary = ptr::null();
     unsafe { IOPMCopyAssertionsStatus(&mut status) };
     let Some(status) = ptr::NonNull::new(status.cast_mut()) else { return false };

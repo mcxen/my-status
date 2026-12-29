@@ -18,7 +18,7 @@ pub fn sync(server: &Server) -> Result<(), SyncError> {
     let defaults = NSUserDefaults::standardUserDefaults();
     let dates = Dates::new();
     let now = NSDate::now().timeIntervalSince1970();
-    let from = synced_at().map(|synced| dates.reread_from(synced));
+    let from = synced_at().map(|synced| dates.overlap_start(synced));
     let days = read(&dates, from)?;
     if days.is_empty() {
         return Err(SyncError::NoData);

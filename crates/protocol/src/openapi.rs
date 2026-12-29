@@ -20,7 +20,8 @@ const DOCUMENT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/web/publ
     ),
     servers((url = "https://status.kawa.ee")),
     paths(
-        status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records, ledger, spending,
+        status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records, heart_rate,
+        put_heart_rate, ledger, spending,
         put_presence, clear_presence, put_place, put_notice, admin, put_hidden
     ),
     tags(
@@ -139,6 +140,23 @@ fn health_records() {}
     )
 )]
 fn put_health_records() {}
+
+/// The heart rate of the latest day, by half hour
+#[utoipa::path(get, path = "/api/health/heart-rate", tag = "owner", security(("bearer" = [])), responses(
+    (status = 200, description = "Earliest first. Empty before the first upload.", body = HeartRate), Refusals
+))]
+fn heart_rate() {}
+
+/// Replace the heart rate with that of today
+#[utoipa::path(put, path = "/api/health/heart-rate", tag = "owner", security(("bearer" = [])),
+    request_body(content = HeartRate, description = "1 to 50 half hours, earliest first"),
+    responses(
+        (status = 204, description = "Stored. The day before is gone."),
+        (status = 422, description = "Half hours out of order, or an impossible heart rate.", body = Problem),
+        Refusals
+    )
+)]
+fn put_heart_rate() {}
 
 /// The ledger
 #[utoipa::path(get, path = "/api/ledger", tag = "owner", security(("bearer" = [])), params(PeriodQuery), responses(

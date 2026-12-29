@@ -8,6 +8,7 @@ import type {
 	HealthHistory,
 	HealthRecord,
 	HealthType,
+	HeartRate,
 	MonthSpending,
 	PlaceMap,
 	PresenceData,
@@ -48,7 +49,7 @@ afterAll(async () => {
 beforeEach(async () => {
 	feeds.decisions = [];
 	await worker.sql(
-		"DELETE FROM health_quantity; DELETE FROM health_category; DELETE FROM ledger; DELETE FROM hidden; DELETE FROM notice; DELETE FROM monzo; DELETE FROM monzo_sign_in;",
+		"DELETE FROM health_quantity; DELETE FROM health_category; DELETE FROM heart_rate; DELETE FROM ledger; DELETE FROM hidden; DELETE FROM notice; DELETE FROM monzo; DELETE FROM monzo_sign_in;",
 	);
 	await clear();
 	Object.assign(bank, {
@@ -399,6 +400,8 @@ test("refused bodies", async () => {
 		["/api/hidden", owner, ["everything"], 400],
 		["/api/notice", device, { text: " ", until: null }, 422],
 		["/api/health/records", device, { days: [] }, 422],
+		["/api/health/heart-rate", device, { spans: [] }, 422],
+		["/api/health/heart-rate", device, { spans: [{ start: 0, average: 60 }] }, 400],
 		["/api/health/records", device, { days: [{ date: day(0), heartRate: 60 }] }, 400],
 		["/api/health/records", device, { days: [record(day(0), { HeartRate: { sum: 60 } })] }, 422],
 	];
@@ -493,6 +496,22 @@ test("health records", async () => {
 		days: [record(day(40), { [STEPS]: { sum: 5012.4 } }), record(day(1), { [STEPS]: { sum: 12 } })],
 	});
 	expect((await get("/api/health/records?type=HeartRate", owner)).status).toBe(400);
+});
+
+test("heart rate", async () => {
+	const read = async (): Promise<HeartRate> => (await get("/api/health/heart-rate", owner)).json();
+	expect(await read()).toEqual({ spans: [] });
+	const span = { average: 61.5, minimum: 52, maximum: 80 };
+	const upload = (hours: number[]) => ({
+		spans: hours.map((hour) => ({ start: Date.parse(`${day(0)}T00:00:00Z`) + hour * 3_600_000, ...span })),
+	});
+	for (const hours of [
+		[1, 1.5, 4],
+		[0, 0.5],
+	]) {
+		expect((await send("PUT", "/api/health/heart-rate", device, upload(hours))).status).toBe(204);
+		expect(await read()).toEqual(upload(hours));
+	}
 });
 
 test("health upload", async () => {

@@ -452,6 +452,110 @@
         ]
       }
     },
+    "/api/health/heart-rate": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "The heart rate of the latest day, by half hour",
+        "operationId": "heart_rate",
+        "responses": {
+          "200": {
+            "description": "Earliest first. Empty before the first upload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeartRate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Replace the heart rate with that of today",
+        "operationId": "put_heart_rate",
+        "requestBody": {
+          "description": "1 to 50 half hours, earliest first",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartRate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Stored. The day before is gone."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Half hours out of order, or an impossible heart rate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/ledger": {
       "get": {
         "tags": [
@@ -1448,6 +1552,52 @@
             "minimum": 0
           }
         }
+      },
+      "HeartRate": {
+        "type": "object",
+        "description": "The heart rate of one day so far. It tells when the owner sleeps and trains, so only the owner reads it.",
+        "required": [
+          "spans"
+        ],
+        "properties": {
+          "spans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HeartRateSpan"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "HeartRateSpan": {
+        "type": "object",
+        "description": "Half an hour, in beats per minute. One without a reading is left out.",
+        "required": [
+          "start",
+          "average",
+          "minimum",
+          "maximum"
+        ],
+        "properties": {
+          "start": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix milliseconds."
+          },
+          "average": {
+            "type": "number",
+            "format": "double"
+          },
+          "minimum": {
+            "type": "number",
+            "format": "double"
+          },
+          "maximum": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
       },
       "Icon": {
         "type": "object",

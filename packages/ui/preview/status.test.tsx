@@ -30,7 +30,7 @@ const sourceOf = (days: [number, number][]): StatusSource => ({
 	quotas: null,
 });
 
-test("today can still reach its goal", () => {
+test("unfinished goals of today", () => {
 	const [steps] = statusGoals(sourceOf([[0, 300]]), 30);
 	expect(steps).toMatchObject({ met: "0/0", goal: "≥ 5,000", latest: { level: "pending", value: "300" } });
 });
@@ -57,7 +57,7 @@ test("signals", () => {
 	]);
 });
 
-test("purchases are only known for a month", () => {
+test("known month of purchases", () => {
 	const spending: Spending = {
 		date: day(1),
 		days: [{ date: day(1), categories: [{ category: "coffee", count: 6 }] }],

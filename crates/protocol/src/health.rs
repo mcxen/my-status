@@ -5,8 +5,10 @@ use serde::{Deserialize, Serialize};
 use crate::{CalendarDate, Refused};
 
 mod catalog;
+mod heart_rate;
 
 pub use catalog::*;
+pub use heart_rate::*;
 
 // None, never 0: HealthKit does not tell an app whether the owner refused or there is nothing.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

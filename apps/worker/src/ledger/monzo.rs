@@ -377,7 +377,7 @@ mod tests {
     }
 
     #[test]
-    fn only_authorised() {
+    fn unsettled() {
         let entry = entry(&DOCUMENTED.replace("2015-08-23T12:20:18Z", ""));
         assert!(matches!(entry.source, Source::Monzo { settled: None, .. }));
     }

@@ -120,7 +120,7 @@ test("notice", async () => {
 	expect(until).toBeGreaterThan(Date.now());
 });
 
-test("change that is not saved", async () => {
+test("unsaved change", async () => {
 	const { module } = server({ hidden: [], notice: null, monzo: "connected" });
 	const refused = {
 		...module,

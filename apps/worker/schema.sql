@@ -22,6 +22,13 @@ CREATE TABLE IF NOT EXISTS health_night (
 	spans TEXT NOT NULL CHECK (json_valid(spans))
 ) STRICT, WITHOUT ROWID;
 
+CREATE TABLE IF NOT EXISTS heart_rate (
+	start INTEGER PRIMARY KEY,
+	average REAL NOT NULL,
+	minimum REAL NOT NULL,
+	maximum REAL NOT NULL
+) STRICT;
+
 CREATE VIEW IF NOT EXISTS health_day AS
 SELECT date, sum(step_count) AS step_count, sum(asleep_minutes) AS asleep_minutes,
 	sum(apple_exercise_minutes) AS apple_exercise_minutes

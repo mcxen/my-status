@@ -1,9 +1,9 @@
-use protocol::{CATEGORY_TYPES, HealthRecords, QUANTITY_TYPES, WORKOUT_TYPE};
+use protocol::{CATEGORY_TYPES, HealthRecords, HeartRate, QUANTITY_TYPES, WORKOUT_TYPE};
 use serde::Deserialize;
 use worker::Request;
 
 use crate::{
-    answer::{Refusal, Reply, body, done, private, public, query, unprocessable},
+    answer::{BODY_LIMIT, Refusal, Reply, body, done, private, public, query, unprocessable},
     period,
     routes::Context,
     store::Store,
@@ -38,6 +38,17 @@ pub async fn put_records(mut req: Request, ctx: Context) -> Reply {
     let records: HealthRecords = body(&mut req, RECORDS_LIMIT).await?;
     records.check().map_err(unprocessable)?;
     Store::new(&ctx.env)?.replace_health(&records).await?;
+    done()
+}
+
+pub async fn heart_rate(_req: Request, ctx: Context) -> Reply {
+    private(&Store::new(&ctx.env)?.heart_rate().await?)
+}
+
+pub async fn put_heart_rate(mut req: Request, ctx: Context) -> Reply {
+    let day: HeartRate = body(&mut req, BODY_LIMIT).await?;
+    day.check().map_err(unprocessable)?;
+    Store::new(&ctx.env)?.replace_heart_rate(&day).await?;
     done()
 }
 
