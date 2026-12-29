@@ -2,8 +2,8 @@ import { cleanup, computed, effect, signal, View } from "nsh";
 import { Month } from "../calendar/Month";
 import { homeDate } from "../shared/format";
 import type { PlaceMap } from "../types";
-import { Clock } from "./Clock";
 import { PlaceView } from "./PlaceView";
+import { WorldClock } from "./WorldClock";
 
 export function Whereabouts(props: { map: PlaceMap | null; onCalendar: () => void }) {
 	const time = signal(Date.now());
@@ -18,7 +18,7 @@ export function Whereabouts(props: { map: PlaceMap | null; onCalendar: () => voi
 				<Month date={date()} onOpen={props.onCalendar} />
 			</View>
 			<View class="flex-[2] md:flex-1">
-				<Clock time={time()} />
+				<WorldClock time={time()} />
 			</View>
 			<If when={props.map}>
 				{(map) => (

@@ -53,8 +53,13 @@ export function timeLabel(time: number): string {
 	return new Date(time).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
 }
 
-export const clockLabel = (time: number) =>
-	new Date(time).toLocaleTimeString("en-GB", { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit" });
+export const zoneClock = (time: number, timeZone: string) =>
+	new Date(time).toLocaleTimeString("en-GB", { timeZone, hour: "2-digit", minute: "2-digit" });
+
+export const zoneWeekday = (time: number, timeZone: string) =>
+	new Date(time).toLocaleDateString(locale(), { timeZone, weekday: "short" });
+
+export const clockLabel = (time: number) => zoneClock(time, TIME_ZONE);
 
 export const homeDate = (time: number) => new Date(time).toLocaleDateString("en-CA", { timeZone: TIME_ZONE });
 

@@ -1,3 +1,4 @@
+import type { ClockCityName } from "./clock";
 import type { HealthMetric, HealthRangeName } from "./health";
 import type { AppCategory, Category, QuotaPeriod, SleepStage } from "./protocol";
 import type { ReceiptPeriod } from "./receipt";
@@ -19,6 +20,7 @@ export type TextKey =
 	| `status.sleep.${SleepStage | "title" | "average" | "start"}`
 	| `status.load.${"memory" | "disk"}`
 	| "status.place.near"
+	| `status.clock.${ClockCityName}`
 	| "status.notice"
 	| `status.quotas.${QuotaPeriod | "title" | "missing"}`
 	| "status.rates.title"

@@ -1,3 +1,4 @@
+export type * from "./clock";
 export type * from "./device";
 export type * from "./figure";
 export type * from "./health";

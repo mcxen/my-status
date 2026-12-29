@@ -11,5 +11,6 @@
 			"path": "../../packages/ui"
 		}
 	},
-	"locales": ["en", "ja", "zh"]
+	"locales": ["en", "ja", "zh"],
+	"timeZones": ["Asia/Shanghai", "Europe/London", "America/New_York"]
 }
