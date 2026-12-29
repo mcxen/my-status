@@ -2,10 +2,16 @@ import { Text, View } from "nsh";
 import { Progress } from "nsh/base";
 import { Note } from "./Card";
 
-export function Meter(props: { name: string; value: string; percent: number; low: boolean }) {
+export function Meter(props: {
+	name: string;
+	value: string;
+	percent: number;
+	low: boolean;
+	stacked: boolean;
+}) {
 	return (
 		<View class="gap-1">
-			<View class="flex-row items-baseline justify-between gap-1">
+			<View classList={{ "flex-row items-baseline justify-between gap-1": !props.stacked }}>
 				<Note text={props.name} />
 				<Text
 					class="text-sm font-semibold tabular-nums"

@@ -63,6 +63,7 @@ function QuotaMeter(props: { quota: Quota }) {
 				value={`${props.quota.percentLeft}%`}
 				percent={props.quota.percentLeft}
 				low={props.quota.percentLeft <= LOW}
+				stacked={false}
 			/>
 			<If when={props.quota.resetsAt}>{(at) => <Note text={resetLabel(at())} />}</If>
 		</View>

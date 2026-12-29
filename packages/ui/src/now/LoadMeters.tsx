@@ -7,15 +7,16 @@ const FULL = 90;
 
 export function LoadMeters(props: { load: Load }) {
 	return (
-		<View class="flex-row flex-wrap gap-x-6 gap-y-2 pt-1">
+		<View class="flex-row gap-4 lg:shrink-0 lg:gap-5">
 			<Each of={loadLabels(props.load)} key={({ name }) => name}>
 				{(label) => (
-					<View class="w-40">
+					<View class="flex-1 lg:w-28 lg:flex-none">
 						<Meter
 							name={label().name}
 							value={label().value}
 							percent={label().percent}
 							low={label().percent >= FULL}
+							stacked
 						/>
 					</View>
 				)}
