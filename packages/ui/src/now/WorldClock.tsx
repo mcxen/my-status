@@ -29,7 +29,7 @@ function CityClock(props: { city: ClockCity; time: number }) {
 		<View class="flex-row items-center gap-2.5 md:flex-col md:gap-3">
 			<Canvas
 				accessibilityElementsHidden
-				class="size-11 shrink-0 md:size-20"
+				class="size-11 shrink-0 md:size-20 lg:size-28"
 				draw={(cx, { width }) => {
 					const [hour, minute] = label().split(":").map(Number);
 					const second = new Date(props.time).getSeconds();
