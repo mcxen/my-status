@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "vp run --filter @my-status/worker dev",
 		"build": "vp run --filter '@my-status/*' build",
+		"install:mac": "cargo install --path apps/mac --locked && codesign --force --sign \"$SIGN_IDENTITY\" ~/.cargo/bin/my-status",
 		"deploy": "vp run --filter @my-status/worker deploy",
 		"test": "cargo test && vp run --filter '@my-status/*' test",
 		"coverage": "cargo llvm-cov --summary-only && vp run --filter '@my-status/*' coverage",

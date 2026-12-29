@@ -2,12 +2,12 @@ import { Image, Text, View } from "nsh";
 import { t } from "nsh/i18n";
 import { Note } from "../shared/Card";
 import { Device } from "../shared/Device";
-import type { Application, Media, Place, PresenceProjection } from "../types";
+import type { Application, Media, PlaceMap, PresenceProjection } from "../types";
 import { Clock } from "./Clock";
 import { Disc } from "./Disc";
 import { LoadMeters } from "./LoadMeters";
 import { activityLabel, songLabel } from "./labels";
-import { PlaceLink } from "./PlaceLink";
+import { PlaceView } from "./PlaceView";
 
 export function Now(props: { presence: PresenceProjection | null; note: string }) {
 	return (
@@ -33,11 +33,11 @@ export function Now(props: { presence: PresenceProjection | null; note: string }
 	);
 }
 
-export function NowFigures(props: { place: Place | null }) {
+export function NowFigures(props: { map: PlaceMap | null }) {
 	return (
-		<View class="flex-row flex-wrap gap-x-9 gap-y-4">
+		<View class="flex-row flex-wrap items-start gap-x-6 gap-y-4">
 			<Clock />
-			<If when={props.place}>{(place) => <PlaceLink place={place()} />}</If>
+			<If when={props.map}>{(map) => <PlaceView map={map()} />}</If>
 		</View>
 	);
 }

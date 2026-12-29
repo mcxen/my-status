@@ -100,6 +100,47 @@
         ]
       }
     },
+    "/api/map": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "summary": "A map of the place without coordinates or streets, from OpenStreetMap",
+        "operationId": "map",
+        "responses": {
+          "200": {
+            "description": "SVG path data. Null when there is no place to show.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PlaceMap"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "OpenFreeMap did not answer.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
     "/api/rates": {
       "get": {
         "tags": [
@@ -1068,6 +1109,29 @@
         },
         "additionalProperties": false
       },
+      "City": {
+        "type": "object",
+        "required": [
+          "name",
+          "x",
+          "y"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "ClearReason": {
         "type": "string",
         "enum": [
@@ -1426,6 +1490,73 @@
           }
         },
         "additionalProperties": false
+      },
+      "PlaceMap": {
+        "type": "object",
+        "description": "What is around the place, as SVG path data from the upper left. The city is its only name.",
+        "required": [
+          "width",
+          "height",
+          "cellWidth",
+          "cellHeight",
+          "built",
+          "green",
+          "water",
+          "rivers",
+          "roads",
+          "mainRoads"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "cellWidth": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The size of the cell, which lies in the middle.",
+            "minimum": 0
+          },
+          "cellHeight": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "built": {
+            "type": "string"
+          },
+          "green": {
+            "type": "string"
+          },
+          "water": {
+            "type": "string"
+          },
+          "rivers": {
+            "type": "string"
+          },
+          "roads": {
+            "type": "string"
+          },
+          "mainRoads": {
+            "type": "string"
+          },
+          "city": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/City"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
       },
       "Playback": {
         "type": "object",

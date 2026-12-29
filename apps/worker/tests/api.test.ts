@@ -9,6 +9,7 @@ import type {
 	HealthRecord,
 	HealthType,
 	MonthSpending,
+	PlaceMap,
 	PresenceData,
 	Spending,
 	Status,
@@ -79,21 +80,26 @@ async function startSignIn() {
 const finishSignIn = ({ state, browser }: { state: string; browser: Headers }) =>
 	get(`/auth/callback?code=code&state=${state}`, browser);
 
+const DEVICE = "http://127.0.0.1:50000/signed-in";
+
 async function startDeviceSignIn() {
 	const verifier = randomBytes(32).toString("base64url");
 	account.challenge = createHash("sha256").update(verifier).digest("base64url");
-	const response = await get(`/auth/device?state=state&code_challenge=${account.challenge}`, NOBODY);
+	const response = await get(
+		`/auth/device?redirect_uri=${DEVICE}&state=state&code_challenge=${account.challenge}`,
+		NOBODY,
+	);
 	const { searchParams } = new URL(String(response.headers.get("location")));
 	expect(Object.fromEntries(searchParams)).toEqual({
 		response_type: "code",
 		client_id: "my-status",
-		redirect_uri: "my-status://signed-in",
+		redirect_uri: DEVICE,
 		scope: "openid",
 		state: "state",
 		code_challenge: account.challenge,
 		code_challenge_method: "S256",
 	});
-	return { code: "code", verifier };
+	return { code: "code", verifier, redirect_uri: DEVICE };
 }
 
 const openDeviceSession = (answer: Json) => send("POST", "/auth/device", NOBODY, answer);
@@ -265,7 +271,7 @@ test("access", async () => {
 
 test("device sign-in and sign-out", async () => {
 	expect((await get("/auth/device", NOBODY)).status).toBe(400);
-	expect((await openDeviceSession({ code: "code" })).status).toBe(400);
+	expect((await openDeviceSession({ code: "code", verifier: "other" })).status).toBe(400);
 	const answer = await startDeviceSignIn();
 	expect((await openDeviceSession({ ...answer, verifier: "other" })).status).toBe(400);
 	account.user = "someone";
@@ -332,6 +338,17 @@ test("late presence", async () => {
 	await clear();
 	expect((await send("PUT", "/api/presence", device, late)).status).toBe(409);
 	expect(await presence()).toEqual({ projection: null });
+});
+
+test("map of the place", async () => {
+	const map = async (): Promise<PlaceMap | null> => (await get("/api/map", NOBODY)).json();
+	expect(await map()).toBeNull();
+	await send("PUT", "/api/place", device, { latitude: 51.5, longitude: -0.1 });
+	expect(await map()).toMatchObject({ width: 720, height: 480, city: { name: "London" } });
+	await send("PUT", "/api/hidden", owner, ["place"]);
+	expect(await map()).toBeNull();
+	await send("PUT", "/api/hidden", owner, []);
+	await send("PUT", "/api/place", device, null);
 });
 
 test("place", async () => {

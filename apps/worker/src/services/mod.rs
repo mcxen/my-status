@@ -1,9 +1,10 @@
-//! Numbers of other services, asked by the server so a visitor's browser contacts no third party.
+//! What other services know, asked by the server so a visitor's browser contacts no third party.
 
+mod map;
 mod quotas;
 mod rates;
 
-use protocol::{Balance, Quotas, Section};
+use protocol::{Balance, PlaceMap, Quotas, Section};
 use worker::Request;
 
 use crate::{
@@ -11,8 +12,21 @@ use crate::{
     answer::{Refusal, Reply, private, public},
     http,
     routes::Context,
-    store::Store,
+    store::{Settings, Store},
 };
+
+pub async fn map(req: Request, ctx: Context) -> Reply {
+    let Settings { hidden, place } = Store::new(&ctx.env)?.settings().await?;
+    let Some(place) = place.filter(|_| !hidden.contains(&Section::Place)) else {
+        return public(&None::<PlaceMap>);
+    };
+    let cell = format!("/api/map/{}/{}", place.latitude, place.longitude);
+    let address = req.url()?.join(&cell).map_err(worker::Error::from)?;
+    match http::cached(address.as_str(), 604_800, map::draw(&ctx.env, &place)).await {
+        Ok(map) => public(&map),
+        Err(error) => Err(Refusal::bad_gateway("map", &error)),
+    }
+}
 
 pub async fn rates(_req: Request, ctx: Context) -> Reply {
     let address = ctx.env.var("RATES")?.to_string();

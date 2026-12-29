@@ -1,6 +1,6 @@
 import type {
 	HealthHistory,
-	Place,
+	PlaceMap,
 	PresenceProjection,
 	Quotas,
 	Rates,
@@ -13,7 +13,7 @@ export type ReceiptPeriod = "day" | "week" | "month";
 /** Only what everyone can read, so a receipt says no more than the page. */
 export type ReceiptSource = {
 	presence: PresenceProjection | null;
-	place: Place | null;
+	map: PlaceMap | null;
 	history: HealthHistory | null;
 	spending: Spending | null;
 	quotas: Quotas | null;

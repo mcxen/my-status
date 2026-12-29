@@ -8,7 +8,12 @@ use nsh_platform_ios::{ApplicationEvent, on_application_event};
 use objc2::MainThreadMarker;
 use protocol::Place;
 
-use crate::{SERVER, SyncResult, blocking_result, sign_in_sheet};
+use crate::{SyncResult, blocking_result, sign_in_sheet};
+
+#[cfg(target_abi = "sim")]
+const SERVER: &str = "http://127.0.0.1:8790";
+#[cfg(not(target_abi = "sim"))]
+const SERVER: &str = "https://status.kawa.ee";
 
 const LOCKED: isize = 6;
 
@@ -16,8 +21,12 @@ pub async fn signed_in() -> Result<bool, String> {
     blocking_result(|| Ok(session::load()?.is_some())).await
 }
 
+pub async fn synced_at() -> Result<Option<f64>, String> {
+    blocking_result(|| Ok(health::synced_at())).await
+}
+
 pub async fn sign_in() -> Result<SyncResult, String> {
-    let sign_in = SignIn::new().map_err(|error| error.to_string())?;
+    let sign_in = SignIn::new("my-status://signed-in".into())?;
     let Some(callback) = sign_in_sheet::show(sign_in.address(SERVER)).await? else {
         return Ok(SyncResult::SignedOut);
     };
@@ -81,7 +90,7 @@ fn send_place(place: Option<Place>) -> Result<(), String> {
     let Some(session) = session::load()? else { return Ok(()) };
     Server::new(SERVER, &session)
         .and_then(|server| server.put_place(place))
-        .map_err(|error| format!("{error:?}"))
+        .map_err(|error| error.to_string())
 }
 
 fn watch() {

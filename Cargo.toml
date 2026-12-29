@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/*", "apps/worker", "apps/mac/ext/*", "apps/mobile/ext/*"]
+members = ["crates/*", "apps/worker", "apps/mac", "apps/mobile/ext/*"]
 
 [workspace.package]
 version = "0.1.0"

@@ -3,7 +3,7 @@ use objc2_app_kit::{NSRunningApplication, NSWorkspace};
 use objc2_foundation::{NSBundle, NSString, ns_string};
 use protocol::AppCategory;
 
-use crate::browser;
+use super::browser;
 
 const LOCK_SCREEN: &str = "com.apple.loginwindow";
 

@@ -1,3 +1,4 @@
+use std::fmt;
 use std::time::Duration;
 
 use protocol::{DeviceSignIn, HealthRecords, Place, PresenceClearRequest, PresenceRequest};
@@ -19,6 +20,20 @@ pub enum SendError {
     Refused(u16),
     Unreachable,
 }
+
+impl fmt::Display for SendError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::InsecureAddress => formatter.write_str("The address of the status page is not secure"),
+            Self::SignedOut => formatter.write_str("Not signed in"),
+            Self::NotOwner => formatter.write_str("This account does not own the status page"),
+            Self::Refused(status) => write!(formatter, "The status page answered {status}"),
+            Self::Unreachable => formatter.write_str("Cannot reach the status page"),
+        }
+    }
+}
+
+impl std::error::Error for SendError {}
 
 pub struct Server {
     agent: Agent,
@@ -153,7 +168,11 @@ mod tests {
 
     #[test]
     fn sessions() {
-        let sign_in = DeviceSignIn { code: "c".into(), verifier: "v".into() };
+        let sign_in = DeviceSignIn {
+            code: "c".into(),
+            verifier: "v".into(),
+            redirect_uri: "my-status://signed-in".into(),
+        };
         let answer = "200 OK\r\ncontent-type: application/json\r\ncontent-length: 9\r\n\r\n\"session\"";
         let (session, request) = serve(answer, |origin| open_session(origin, &sign_in));
         assert_eq!(session, Ok("session".into()));

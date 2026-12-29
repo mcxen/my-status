@@ -10,6 +10,10 @@ mod phone {
         Ok(false)
     }
 
+    pub async fn synced_at() -> Result<Option<f64>, String> {
+        Ok(None)
+    }
+
     pub async fn sign_in() -> Result<SyncResult, String> {
         Ok(SyncResult::Unavailable)
     }
@@ -20,11 +24,6 @@ mod phone {
 }
 
 use nsh_core::prelude::*;
-
-#[cfg(target_abi = "sim")]
-const SERVER: &str = "http://127.0.0.1:8790";
-#[cfg(not(target_abi = "sim"))]
-const SERVER: &str = "https://status.kawa.ee";
 
 #[native_module("phone-sync")]
 fn native(registry: &mut Registry) {
@@ -51,14 +50,14 @@ pub struct PhoneSync;
 
 #[module]
 impl PhoneSync {
-    /// The address readings are sent to.
-    pub async fn server() -> String {
-        SERVER.into()
-    }
-
     /// Whether this phone has a session.
     pub async fn signed_in() -> Result<bool, String> {
         phone::signed_in().await
+    }
+
+    /// When the last sync ended, in seconds since 1970.
+    pub async fn synced_at() -> Result<Option<f64>, String> {
+        phone::synced_at().await
     }
 
     /// Asks the owner to sign in, then uploads the whole history.

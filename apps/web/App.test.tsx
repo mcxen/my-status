@@ -2,6 +2,7 @@ import {
 	type Admin,
 	type HealthRecords,
 	type MonthSpending,
+	type PlaceMap,
 	type Spending,
 	type Entry,
 	type HealthHistory,
@@ -95,10 +96,25 @@ const quotas: Quotas = {
 	commandCode: null,
 };
 
+const map: PlaceMap = {
+	width: 720,
+	height: 480,
+	cellWidth: 228,
+	cellHeight: 366,
+	built: "",
+	green: "",
+	water: "M560 300L700 320L680 420Z",
+	rivers: "",
+	roads: "",
+	mainRoads: "M360 0L340 480",
+	city: { name: "London", x: 360, y: 240 },
+};
+
 const json = <Body,>(body: Body) => ({ body: JSON.stringify(body) });
 
 const visitor = {
 	"GET */api/status": json(status),
+	"GET */api/map": json(map),
 	"GET */api/health": json(history),
 	"GET */api/purchases": json(spending),
 	"GET */api/rates": json(rates),
@@ -110,8 +126,8 @@ const visitor = {
 test("visitor", async () => {
 	const app = await open("./App.tsx", { network: visitor });
 	await app.waitFor("Ghostty");
+	await app.waitFor("label:Place, London");
 	for (const text of [
-		"51.5° N 0.1° W",
 		"4,000",
 		"Groceries",
 		"8.5416",

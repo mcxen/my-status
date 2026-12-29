@@ -2,10 +2,10 @@ use std::path::Path;
 
 use protocol::{Load, Usage};
 
-use crate::Mac;
+use super::Mac;
 
 impl Mac {
-    pub(crate) fn load(&mut self) -> Option<Load> {
+    pub(super) fn load(&mut self) -> Option<Load> {
         self.system.refresh_cpu_usage();
         self.system.refresh_memory();
         self.disks.refresh(true);

@@ -59,7 +59,7 @@ function Paper(props: { source: ReceiptSource; onClose: () => void }) {
 				</If>
 				<IconButton icon="close" label={t("status.receipt.close")} onPress={props.onClose} />
 			</View>
-			<View class="min-h-32 shrink items-center bg-muted px-3 pt-4">
+			<View class="min-h-32 shrink items-center bg-muted pt-4">
 				<If when={image()} else={<Note text={image.error() ? t("status.receipt.failed") : ""} />}>
 					{(drawn) => <Printer image={drawn()} label={receiptText(receipt())} />}
 				</If>

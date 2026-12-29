@@ -1,6 +1,4 @@
-#![cfg(target_os = "macos")]
-
-mod activity;
+mod away;
 mod browser;
 mod front_app;
 mod load;
@@ -25,6 +23,6 @@ impl Mac {
     pub fn observe(&mut self) -> Option<Observation> {
         let load = self.load();
         let app = front_app::read()?;
-        (!activity::is_away()).then(|| Observation { app: Some(app), track: qq_music::track(), load })
+        (!away::is_away()).then(|| Observation { app: Some(app), track: qq_music::track(), load })
     }
 }

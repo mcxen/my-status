@@ -20,7 +20,7 @@ const DOCUMENT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/web/publ
     ),
     servers((url = "https://status.kawa.ee")),
     paths(
-        status, health, purchases, rates, quotas, balance, health_types, health_records, put_health_records, ledger, spending,
+        status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records, ledger, spending,
         put_presence, clear_presence, put_place, admin, put_hidden
     ),
     tags(
@@ -82,6 +82,13 @@ fn health() {}
         body = Option<Spending>)
 ))]
 fn purchases() {}
+
+/// A map of the place without coordinates or streets, from OpenStreetMap
+#[utoipa::path(get, path = "/api/map", tag = "public", security(()), responses(
+    (status = 200, description = "SVG path data. Null when there is no place to show.", body = Option<PlaceMap>),
+    (status = 502, description = "OpenFreeMap did not answer.", body = Problem)
+))]
+fn map() {}
 
 /// What one pound was worth on the past working days, from the European Central Bank
 #[utoipa::path(get, path = "/api/rates", tag = "public", security(()), responses(

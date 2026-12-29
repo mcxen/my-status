@@ -6,7 +6,7 @@ Raw data stays on the device or account it came from. What leaves is decided on 
 
 | Step   | Mac                                             | iPhone                                                 | Monzo                                            |
 | ------ | ----------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------ |
-| Read   | `crates/mac`                                    | `crates/health`                                        | Worker, when Monzo calls it and every 10 minutes |
+| Read   | `apps/mac/src/reading`                          | `crates/health`                                        | Worker, when Monzo calls it and every 10 minutes |
 | Reduce | `Rules::apply` in `crates/device`               | Daily summaries in `crates/health` and `crates/device` | `Spending::of` in `crates/protocol`              |
 | Send   | `PUT /api/presence`, `POST /api/presence/clear` | `PUT /api/health/records`                              | none                                             |
 | Keep   | memory of a Durable Object, up to 120 seconds   | D1, one row per type and day                           | D1, one row per transaction                      |
@@ -25,33 +25,33 @@ Raw data stays on the device or account it came from. What leaves is decided on 
 | Song in QQ Music                                                              | Title, artist, playing or paused. Dropped after 5 minutes of pause                                                      | Same                                                                                                                     |
 | CPU, memory and disk of the Mac                                               | Percent of the CPU, bytes used and in total. No process names                                                           | Same                                                                                                                     |
 | Locked screen, or 10 minutes without input while nothing keeps the display on | A clear request                                                                                                         | Away                                                                                                                     |
-| Position of the iPhone                                                        | The cell it is in, see [Place](#place)                                                                                  | Same                                                                                                                     |
+| Position of the iPhone                                                        | The cell it is in, see [Place](#place)                                                                                  | Same, and a map with the name of the city                                                                                |
 | Steps                                                                         | Daily total                                                                                                             | The last 371 days, and an average per month for the whole history                                                        |
 | Sleep                                                                         | Count and minutes per stage and day, and the order of the stages of the longest sleep. No bedtime and no time of waking | Minutes asleep, for the same time as steps, and the order of the stages of the last 14 nights                            |
 | Exercise                                                                      | Daily total                                                                                                             | Minutes, for the same time as steps                                                                                      |
 | Every other Health type                                                       | A summary per day, see [Health history](#health-history)                                                                | Nothing                                                                                                                  |
 | Transactions                                                                  |                                                                                                                         | Number of purchases per category and day, for the 31 days that end on the last complete day. No amount, merchant or time |
 
-The owner's list is `~/Library/Application Support/my-status/rules.json` on the Mac, opened from the menu of `apps/mac`. It is never sent. The app reads it again every 5 seconds, sends a change at once and otherwise repeats itself every 30 seconds. A list it cannot read clears what is shown.
+The owner's list is `~/Library/Application Support/my-status/rules.json` on the Mac, opened with `my-status edit`. It is never sent. The command reads it again every 5 seconds, sends a change at once and otherwise repeats itself every 30 seconds. A list it cannot read clears what is shown, and so does `my-status stop`.
 
 ## Who can see what
 
 | Who       | Can do                                                                                                                                 |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Anyone    | Read `GET /api/status`, `GET /api/health`, `GET /api/purchases` and the public feeds                                                   |
+| Anyone    | Read `GET /api/status`, `GET /api/map`, `GET /api/health`, `GET /api/purchases` and the public feeds                                   |
 | The owner | Also read every Health type, the ledger with amounts and the DeepSeek balance, hide sections, connect Monzo, write presence and health |
 
 Signing in never makes a device send more: the Worker has no other data than this. [API.md](API.md) describes the routes.
 
-The owner signs in through [my-auth](https://auth.yiming1234.cn) with OpenID Connect and PKCE, in the browser and in the apps. The Worker compares the user id with `OWNER_ID` and refuses every other account. D1 keeps only the SHA-256 hash of a session, and nothing of an access token.
+The owner signs in through [my-auth](https://auth.yiming1234.cn) with OpenID Connect and PKCE, in the browser, on the Mac and on the iPhone. The Worker compares the user id with `OWNER_ID` and refuses every other account. D1 keeps only the SHA-256 hash of a session, and nothing of an access token.
 
 | Credential   | Kept in                      | Sent as                | Lasts              |
 | ------------ | ---------------------------- | ---------------------- | ------------------ |
 | Browser      | An `HttpOnly` cookie         | Cookie                 | 30 days            |
-| App          | The Keychain, device only    | `Authorization` header | 1 year             |
+| Mac, iPhone  | The Keychain, device only    | `Authorization` header | 1 year             |
 | Access token | Whoever asked my-auth for it | `Authorization` header | As my-auth decides |
 
-An app opens `GET /auth/device` in the system sign-in sheet, gets the code back at `my-status://signed-in`, and trades it for its session with `POST /auth/device`. It never holds a token of my-auth.
+A device opens `GET /auth/device`, gets the code back at an address of its own, and trades it for its session with `POST /auth/device`. The iPhone uses the system sign-in sheet and `my-status://signed-in`, the Mac the browser and a free port of `127.0.0.1` ([RFC 8252](https://www.rfc-editor.org/rfc/rfc8252#section-7.3)). Neither ever holds a token of my-auth.
 
 ## Presence
 
@@ -61,7 +61,9 @@ A Durable Object keeps the last snapshot in memory and never writes it to storag
 
 The iPhone rounds its position to a tenth of a degree before it sends it, so what leaves the phone is a cell of 11 km from north to south and 7 km from west to east in England. The cells are fixed: random noise would average out over many readings. The Worker refuses anything more precise. D1 keeps one row, the last cell, without a time or a history.
 
-iOS reports a move of about 500 metres or more, also when the app is closed, if location access is set to Always. When the owner takes the access back, the app removes the place at its next start. The page links to OpenStreetMap and loads no map.
+iOS reports a move of about 500 metres or more, also when the app is closed, if location access is set to Always. When the owner takes the access back, the app removes the place at its next start.
+
+The page shows the cell on a map and names nothing but the city. The Worker reads the four [OpenFreeMap](https://openfreemap.org) tiles around the cell, keeps built-up areas, woods, water and larger roads as SVG paths, and answers them at `GET /api/map`. OpenFreeMap learns which cell was asked for, not by whom.
 
 ## Health history
 
@@ -75,7 +77,7 @@ The point of health data is change over years, so every type is kept for its who
 | Night               | The stages of the longest sleep in order, with their minutes, from the first minute asleep. A nap an hour or more apart is left out | `health_night`    |
 | Workout             | Count and minutes per [activity type](https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype)                    | `health_category` |
 
-`crates/protocol/src/health/catalog.rs` lists the types and their units, from `HKTypeIdentifiers.h` of the iOS SDK. When a new SDK adds a type, add it there. The app does not read workout routes, electrocardiograms, single heartbeats, audiograms, medication, state of mind, clinical records or the date of birth.
+`crates/protocol/src/health/catalog.rs` lists the types and their units, from `HKTypeIdentifiers.h` of the iOS SDK. When a new SDK adds a type, add it there. The Sleep Score of Health is missing, because HealthKit does not give it to other apps. The app does not read workout routes, electrocardiograms, single heartbeats, audiograms, medication, state of mind, clinical records or the date of birth.
 
 The `health_day` view picks the three public types. It rounds each sleep stage before it adds them up, as Health does.
 
@@ -101,12 +103,13 @@ The Worker asks these services, so a visitor's browser contacts no third party. 
 
 | Route              | Shows                                                | Source                                                                                          | Cached    |
 | ------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------- |
+| `GET /api/map`     | The map around the place                             | [OpenMapTiles](https://openmaptiles.org/schema/) of OpenStreetMap, served by OpenFreeMap        | 7 days    |
 | `GET /api/rates`   | What one pound buys, for 30 working days             | [ECB reference rates](https://data.ecb.europa.eu/help/api/data), published once per working day | 1 hour    |
 | `GET /api/quotas`  | OpenCode Go: percent left and reset time per window  | `usage` of the gateway provider `custom-opencode`                                               | 5 minutes |
 |                    | Command Code: percent left and reset time per window | `billing/credits` of `custom-commandcode-api`, undocumented, used by its CLI                    |           |
 | `GET /api/balance` | DeepSeek: total balance per currency                 | [Get User Balance](https://api-docs.deepseek.com/api/get-user-balance)                          | 5 minutes |
 
-Quotas and the balance are read through the AI Gateway `default`, which holds the keys of the services. The Worker only has the gateway token, `CF_AIG_TOKEN`. Plan names, credit amounts and usage in currency are dropped. In `Quotas` a service that fails is `null` and shows "No answer". The other two routes answer 502 when their source fails. The balance is hidden from everyone but the owner until the owner shows it.
+Quotas and the balance are read through the AI Gateway `default`, which holds the keys of the services. The Worker only has the gateway token, `CF_AIG_TOKEN`. Plan names, credit amounts and usage in currency are dropped. In `Quotas` a service that fails is `null` and shows "No answer". The other routes answer 502 when their source fails. The balance is hidden from everyone but the owner until the owner shows it.
 
 The ECB quotes against the euro, so a pound rate is one quote divided by the other.
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>me.youfind.status.mac</string>
+	<key>CFBundleName</key>
+	<string>my-status</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Reads which site is open in Chrome. Only sites on your own list are shown, by name.</string>
+</dict>
+</plist>

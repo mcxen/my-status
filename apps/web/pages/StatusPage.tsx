@@ -8,6 +8,7 @@ import {
 	healthSeries,
 	Now,
 	NowFigures,
+	type PlaceMap,
 	PoundRates,
 	Purchases,
 	type Quotas,
@@ -38,6 +39,13 @@ export function StatusPage(props: {
 		updated.set(Date.now());
 		return body;
 	});
+	const cell = computed(() => {
+		const current = status();
+		return current === undefined || current.place === null
+			? null
+			: `${current.place.latitude} ${current.place.longitude}`;
+	});
+	const map = resource(cell, (_, { signal: abort }) => read<PlaceMap | null>("/api/map", abort));
 	const health = resource(({ signal: abort }) => read<HealthHistory | null>("/api/health", abort));
 	const purchases = resource(({ signal: abort }) => read<Spending | null>("/api/purchases", abort));
 	const rates = resource(({ signal: abort }) => read<Rates>("/api/rates", abort));
@@ -64,10 +72,6 @@ export function StatusPage(props: {
 		const { projection } = current.presence;
 		return status.error() && Date.parse(projection.expiresAt) <= Date.now() ? null : projection;
 	};
-	const place = () => {
-		const current = status();
-		return current === undefined ? null : current.place;
-	};
 	const measured = computed(() => {
 		const history = health();
 		return history ? healthSeries(history) : [];
@@ -93,7 +97,7 @@ export function StatusPage(props: {
 				<View class="shrink">
 					<Now presence={presence()} note={note()} />
 				</View>
-				<NowFigures place={place()} />
+				<NowFigures map={known(map())} />
 			</View>
 			<StatusTable source={source()} />
 			<If when={measured().length > 0}>
@@ -124,7 +128,7 @@ export function StatusPage(props: {
 				open={props.panel === "receipt"}
 				source={{
 					presence: presence(),
-					place: place(),
+					map: known(map()),
 					history: known(health()),
 					spending: known(purchases()),
 					quotas: known(quotas()),

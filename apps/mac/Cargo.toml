@@ -1,11 +1,11 @@
 [package]
-name = "mac"
+name = "my-status"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
-[target.'cfg(target_os = "macos")'.dependencies]
+[dependencies]
 device.workspace = true
 objc2 = "0.6.5"
 objc2-app-kit = { version = "0.3.2", default-features = false, features = [
@@ -25,8 +25,10 @@ objc2-core-foundation = { version = "0.3.2", default-features = false, features 
 	"std",
 	"CFArray",
 	"CFCGTypes",
+	"CFDate",
 	"CFDictionary",
 	"CFNumber",
+	"CFRunLoop",
 	"CFString",
 ] }
 objc2-core-graphics = { version = "0.3.2", default-features = false, features = [

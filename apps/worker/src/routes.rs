@@ -22,6 +22,7 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
         .get_async("/api/status", |req, ctx| answer(status::status(req, ctx)))
         .get_async("/api/health", |req, ctx| answer(health::history(req, ctx)))
         .get_async("/api/purchases", |req, ctx| answer(ledger::purchases(req, ctx)))
+        .get_async("/api/map", |req, ctx| answer(services::map(req, ctx)))
         .get_async("/api/rates", |req, ctx| answer(services::rates(req, ctx)))
         .get_async("/api/quotas", |req, ctx| answer(services::quotas(req, ctx)))
         // These two answer everyone, and the owner more.

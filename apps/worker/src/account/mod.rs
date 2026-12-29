@@ -1,7 +1,7 @@
 mod token;
 
 use base64::{Engine, prelude::BASE64_URL_SAFE_NO_PAD};
-use protocol::{DEVICE_SCHEME, DeviceSignIn};
+use protocol::DeviceSignIn;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use worker::{Env, Error, Headers, Request, Response, Result, console_log};
@@ -46,19 +46,21 @@ pub async fn sign_in(req: Request, ctx: Context) -> Reply {
     redirect(&address, &[cookie(PENDING, &format!("{state}.{verifier}"), PENDING_SECONDS)])
 }
 
+// my-auth sends the browser only to the addresses it knows for this client.
 pub async fn device_sign_in(req: Request, ctx: Context) -> Reply {
     #[derive(Deserialize)]
     struct Query {
+        redirect_uri: String,
         state: String,
         code_challenge: String,
     }
-    let Query { state, code_challenge } = query(&req)?;
-    redirect(&authorize(&ctx.env, &device_redirect_uri(), &state, &code_challenge)?, &[])
+    let Query { redirect_uri, state, code_challenge } = query(&req)?;
+    redirect(&authorize(&ctx.env, &redirect_uri, &state, &code_challenge)?, &[])
 }
 
 pub async fn open_device_session(mut req: Request, ctx: Context) -> Reply {
-    let DeviceSignIn { code, verifier } = body(&mut req, SIGN_IN_LIMIT).await?;
-    private(&open_session(&ctx.env, &code, &verifier, &device_redirect_uri(), DEVICE_SECONDS).await?)
+    let DeviceSignIn { code, verifier, redirect_uri } = body(&mut req, SIGN_IN_LIMIT).await?;
+    private(&open_session(&ctx.env, &code, &verifier, &redirect_uri, DEVICE_SECONDS).await?)
 }
 
 pub async fn finish_sign_in(req: Request, ctx: Context) -> Reply {
@@ -183,10 +185,6 @@ async fn user(
 
 fn redirect_uri(req: &Request) -> Result<String> {
     Ok(req.url()?.join("/auth/callback")?.into())
-}
-
-fn device_redirect_uri() -> String {
-    format!("{DEVICE_SCHEME}://signed-in")
 }
 
 pub fn home(req: &Request) -> Result<String> {

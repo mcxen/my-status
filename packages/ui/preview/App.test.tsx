@@ -4,7 +4,6 @@ const texts: Record<string, string[]> = {
 	en: [
 		"Away from the computer",
 		"Google Chrome",
-		"51.5° N 0.1° W",
 		"GitHub · Productivity",
 		"Song – Singer",
 		"Playing",
@@ -20,27 +19,8 @@ const texts: Record<string, string[]> = {
 		"No answer",
 		"−0.7%",
 	],
-	zh: [
-		"不在电脑前",
-		"北纬 51.5° 西经 0.1°",
-		"在听",
-		"开发者工具",
-		"已暂停",
-		"合计",
-		"2 小时 10 分",
-		"9 天后刷新",
-		"没有返回",
-	],
-	ja: [
-		"合計",
-		"北緯51.5° 西経0.1°",
-		"再生中",
-		"開発ツール",
-		"一時停止",
-		"外食",
-		"パソコンから離れています",
-		"応答なし",
-	],
+	zh: ["不在电脑前", "在听", "开发者工具", "已暂停", "合计", "2 小时 10 分", "9 天后刷新", "没有返回"],
+	ja: ["合計", "再生中", "開発ツール", "一時停止", "外食", "パソコンから離れています", "応答なし"],
 };
 
 for (const [locale, expected] of Object.entries(texts)) {

@@ -9,6 +9,7 @@ import {
 	Now,
 	NowFigures,
 	healthSeries,
+	type PlaceMap,
 	type PresenceProjection,
 	type SleepNight,
 	type SleepSpan,
@@ -70,6 +71,19 @@ const histories: HealthHistory[] = [
 	},
 ];
 
+const map: PlaceMap = {
+	width: 720,
+	height: 480,
+	cellWidth: 228,
+	cellHeight: 366,
+	built: "M200 100L520 120L500 380L220 360Z",
+	green: "M40 40L160 60L120 180Z",
+	water: "M560 300L700 320L680 420Z",
+	rivers: "M0 260L300 240L720 300",
+	roads: "M0 100L360 240L720 180",
+	mainRoads: "M360 0L340 480",
+	city: { name: "London", x: 360, y: 240 },
+};
 const presences: (PresenceProjection | null)[] = [
 	{
 		availability: "active",
@@ -128,7 +142,7 @@ mount(() => (
 				<Text class="text-foreground">Share</Text>
 			</Button>
 			<Each of={presences}>{(presence) => <Now presence={presence()} note="12:00" />}</Each>
-			<NowFigures place={{ latitude: 51.5, longitude: -0.1 }} />
+			<NowFigures map={map} />
 			<StatusTable
 				source={{
 					presence: presences[0],
@@ -169,7 +183,7 @@ mount(() => (
 			open={sharing()}
 			source={{
 				presence: presences[0],
-				place: null,
+				map,
 				history: histories[0],
 				spending: purchases[0],
 				quotas: null,

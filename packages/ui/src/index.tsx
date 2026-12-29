@@ -2,9 +2,7 @@ import "./translations";
 
 export { DayCalendar } from "./calendar/DayCalendar";
 export { Health } from "./health/Health";
-export { HealthRanges } from "./health/HealthRanges";
-export { TrendPlot } from "./health/plots";
-export { averageLabel, healthRanges, healthReading, healthSeries, healthTrend } from "./health/series";
+export { healthSeries } from "./health/series";
 export { Now, NowFigures } from "./now/Now";
 export { ShareReceipt } from "./receipt/ShareReceipt";
 export { PoundRates } from "./services/PoundRates";

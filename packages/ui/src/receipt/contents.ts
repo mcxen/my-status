@@ -1,7 +1,7 @@
 import { t } from "nsh/i18n";
 import { healthSeries, latestReading } from "../health/series";
 import { stageShares } from "../health/stages";
-import { activityLabel, loadLabels, placeLabel, songLabel } from "../now/labels";
+import { activityLabel, loadLabels, songLabel } from "../now/labels";
 import {
 	clockLabel,
 	dayLabel,
@@ -18,7 +18,7 @@ import { spendingCategories } from "../spending/groups";
 import type {
 	HealthHistory,
 	HealthMetric,
-	Place,
+	PlaceMap,
 	PresenceProjection,
 	Quota,
 	Quotas,
@@ -45,8 +45,8 @@ export function receiptOf(period: ReceiptPeriod, source: ReceiptSource): Receipt
 	const now = Date.now();
 	const today = localDate(now);
 	const first = firstDay(period, today);
-	const { presence, place, history, spending, quotas, rates } = source;
-	const sections = [nowSection(presence, place)];
+	const { presence, map, history, spending, quotas, rates } = source;
+	const sections = [nowSection(presence, map)];
 	if (history !== null)
 		sections.push({
 			title: t("status.health.title"),
@@ -69,7 +69,7 @@ export function receiptOf(period: ReceiptPeriod, source: ReceiptSource): Receipt
 	};
 }
 
-function nowSection(presence: PresenceProjection | null, place: Place | null): ReceiptSection {
+function nowSection(presence: PresenceProjection | null, map: PlaceMap | null): ReceiptSection {
 	const rows: ReceiptRow[] = [];
 	if (presence === null) rows.push({ name: "Mac mini M4", value: t("status.presence.away") });
 	else {
@@ -79,7 +79,7 @@ function nowSection(presence: PresenceProjection | null, place: Place | null): R
 			rows.push({ name: t(`status.presence.${media.playback.state}`), value: songLabel(media) });
 		if (load !== null) rows.push(...loadLabels(load).map(({ name, value }) => ({ name, value })));
 	}
-	if (place !== null) rows.push({ name: t("status.place.near"), value: placeLabel(place) });
+	if (map !== null && map.city !== null) rows.push({ name: t("status.place.near"), value: map.city.name });
 	return { title: t("status.receipt.now"), rows, total: null };
 }
 

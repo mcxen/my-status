@@ -198,8 +198,6 @@ importers:
         specifier: 1.12.0
         version: 1.12.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(typescript@7.1.2)
 
-  apps/mac: {}
-
   apps/mobile: {}
 
   apps/web: {}

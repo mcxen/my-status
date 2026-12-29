@@ -10,9 +10,8 @@ use objc2::{AnyThread, DefinedClass, MainThreadMarker, MainThreadOnly, define_cl
 use objc2_authentication_services::{
     ASWebAuthenticationPresentationContextProviding, ASWebAuthenticationSession,
 };
-use objc2_foundation::{NSError, NSObject, NSObjectProtocol, NSString, NSURL};
+use objc2_foundation::{NSError, NSObject, NSObjectProtocol, NSString, NSURL, ns_string};
 use objc2_ui_kit::UIWindow;
-use protocol::DEVICE_SCHEME;
 
 define_class!(
     #[unsafe(super(NSObject))]
@@ -65,7 +64,7 @@ fn start(address: &str, answer: Sender<Option<String>>) -> Result<(), String> {
         ASWebAuthenticationSession::initWithURL_callbackURLScheme_completionHandler(
             ASWebAuthenticationSession::alloc(),
             &page,
-            Some(&NSString::from_str(DEVICE_SCHEME)),
+            Some(ns_string!("my-status")),
             RcBlock::as_ptr(&done),
         )
     };

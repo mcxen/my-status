@@ -23,7 +23,7 @@ export function Printer(props: { image: ReceiptImage; label: string }) {
 				accessibilityElementsHidden
 				class="z-10 h-2.5 w-[330px] max-w-full shrink-0 rounded-full bg-[#2b2a28] dark:bg-[#5a5751]"
 			/>
-			<Scroll class="-mt-1 shrink" contentClass="overflow-hidden pb-4">
+			<Scroll class="-mt-1 shrink self-stretch" contentClass="items-center overflow-hidden pb-4">
 				<Image
 					src={props.image.src}
 					accessibilityLabel={props.label}

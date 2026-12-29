@@ -18,8 +18,7 @@ pub fn sync(server: &Server) -> Result<(), SyncError> {
     let defaults = NSUserDefaults::standardUserDefaults();
     let dates = Dates::new();
     let now = NSDate::now().timeIntervalSince1970();
-    let synced = defaults.doubleForKey(ns_string!("synced"));
-    let from = (synced > 0.0).then(|| dates.reread_from(synced));
+    let from = synced_at().map(|synced| dates.reread_from(synced));
     let days = read(&dates, from)?;
     if days.is_empty() {
         return Err(SyncError::NoData);
@@ -33,6 +32,11 @@ pub fn sync(server: &Server) -> Result<(), SyncError> {
     }
     defaults.setDouble_forKey(now, ns_string!("synced"));
     Ok(())
+}
+
+pub fn synced_at() -> Option<f64> {
+    let synced = NSUserDefaults::standardUserDefaults().doubleForKey(ns_string!("synced"));
+    (synced > 0.0).then_some(synced)
 }
 
 pub fn start_over() {

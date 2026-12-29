@@ -23,6 +23,16 @@ The gateway keeps the keys of DeepSeek, `custom-opencode` and `custom-commandcod
 
 After connecting Monzo on the settings page, approve the access in the Monzo app within five minutes. Monzo asks again about every 90 days. The webhook needs no setup, see [DATA.md](DATA.md#monzo).
 
+## Mac
+
+```sh
+SIGN_IDENTITY="Apple Development: …" pnpm run install:mac
+my-status sign-in
+my-status start
+```
+
+`my-status start` registers a launchd agent that runs after every login and starts again when it fails. Run it again after an update. macOS asks once for Accessibility, which the song needs, and for Chrome. Always sign with the same identity, or macOS forgets both answers and the session.
+
 ## Sign-in
 
-my-auth knows this site as the public PKCE client `my-status`, with the redirects `https://status.kawa.ee/auth/callback` for the page and `my-status://signed-in` for the apps. The Mac app opens at login once it is signed in, and shows its window again only when the session ends. Its row in `oauthClient` follows the example in the deployment document of my-auth. For the [API](API.md), `src/server/resources.ts` of my-auth lists `https://status.kawa.ee` as a resource of the owner.
+my-auth knows this site as the public PKCE client `my-status`, with the redirects `https://status.kawa.ee/auth/callback` for the page, `my-status://signed-in` for the iPhone and `http://127.0.0.1/signed-in` for the Mac, where any port is accepted. Its row in `oauthClient` follows the example in the deployment document of my-auth. For the [API](API.md), `src/server/resources.ts` of my-auth lists `https://status.kawa.ee` as a resource of the owner.

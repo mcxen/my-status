@@ -15,6 +15,16 @@ sign_in.access:
   zh: "系统询问时，先选择全部项目，再选“所有已记录的数据”。位置请选“始终”。"
   ja: "確認画面では、すべての項目をオンにしてから、記録済みのすべてのデータを選んでください。位置情報は「常に」を選んでください。"
 
+sync.last:
+  en: "Last sync"
+  zh: "上次同步"
+  ja: "前回の同期"
+
+sync.never:
+  en: "Never"
+  zh: "还没有"
+  ja: "まだありません"
+
 sync.start:
   en: "Sync"
   zh: "同步"
@@ -64,13 +74,3 @@ sync.unavailable:
   en: "Health is not available on this device"
   zh: "此设备没有健康数据"
   ja: "このデバイスではヘルスケアを利用できません"
-
-trends.none:
-  en: "The status page has no health data to show"
-  zh: "状态页上没有可显示的健康数据"
-  ja: "ステータスページに表示できるデータがありません"
-
-trends.unreachable:
-  en: "The status page did not answer"
-  zh: "状态页没有响应"
-  ja: "ステータスページが応答しません"

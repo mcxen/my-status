@@ -45,7 +45,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 | `src/answer.rs` | Answers, refusals and their status codes                          |
 | `src/account`   | Sign-in, sessions and access tokens                               |
 | `src/ledger`    | Purchases, the Monzo import and the sorting with Jev              |
-| `src/services`  | Exchange rates, quotas and the balance                            |
+| `src/services`  | The map, exchange rates, quotas, balance                          |
 | `src/store`     | The queries, one file per part                                    |
 
 Connecting Monzo is left out of the document, because it needs a browser.

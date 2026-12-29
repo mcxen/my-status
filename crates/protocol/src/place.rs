@@ -29,6 +29,33 @@ impl Place {
     }
 }
 
+/// What is around the place, as SVG path data from the upper left. The city is its only name.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(test, derive(ts_rs::TS, utoipa::ToSchema), ts(export, export_to = "protocol.ts"))]
+#[serde(rename_all = "camelCase")]
+pub struct PlaceMap {
+    pub width: u32,
+    pub height: u32,
+    /// The size of the cell, which lies in the middle.
+    pub cell_width: u32,
+    pub cell_height: u32,
+    pub built: String,
+    pub green: String,
+    pub water: String,
+    pub rivers: String,
+    pub roads: String,
+    pub main_roads: String,
+    pub city: Option<City>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[cfg_attr(test, derive(ts_rs::TS, utoipa::ToSchema), ts(export, export_to = "protocol.ts"))]
+pub struct City {
+    pub name: String,
+    pub x: u32,
+    pub y: u32,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -7,6 +7,6 @@ Read `docs/DATA.md` before changing anything that is sent, stored or shown.
 - Missing values are `null`. No `??`, `||` or `?.` fallbacks, no `typeof`, `as` or `!`, no optional properties.
 - Folders follow features (`health`, `spending`, `ledger`). What several of them use is in `shared`.
 - Names are short phrases. Comments only say why.
-- Visible text lives in the locale files, in English, Chinese and Japanese.
+- Text of the page and the iPhone app lives in the locale files, in English, Chinese and Japanese.
 - The schema has no migrations. Change `schema.sql` and keep `IF NOT EXISTS`.
 - Run `pnpm run check` and `pnpm run test` before committing. Tests of the Worker need port 8790 free.

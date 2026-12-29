@@ -32,6 +32,8 @@ amount: number, count: number, };
  */
 export type CategoryTotal = { value: number, count: number, minutes: number, };
 
+export type City = { name: string, x: number, y: number, };
+
 export type ClearReason = "paused" | "sleep" | "shutdown" | "privacyChanged" | "connectionRemoved";
 
 export type Entry = { id: string, date: CalendarDate, amount: number, currency: string, description: string, category: Category, } & ({ "source": "monzo", created: string, settled: string | null, merchant: string | null, } | { "source": "vesper" });
@@ -81,6 +83,15 @@ export type Monzo = "disconnected" | "unapproved" | "connected";
  * and 7 km from west to east in England.
  */
 export type Place = { latitude: number, longitude: number, };
+
+/**
+ * What is around the place, as SVG path data from the upper left. The city is its only name.
+ */
+export type PlaceMap = { width: number, height: number, 
+/**
+ * The size of the cell, which lies in the middle.
+ */
+cellWidth: number, cellHeight: number, built: string, green: string, water: string, rivers: string, roads: string, mainRoads: string, city: City | null, };
 
 export type Playback = { state: PlaybackState, };
 

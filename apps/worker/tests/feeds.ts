@@ -9,6 +9,29 @@ const COLUMNS = "KEY,FREQ,CURRENCY,CURRENCY_DENOM,EXR_TYPE,EXR_SUFFIX,TIME_PERIO
 const rate = (currency: string, value: number) =>
 	`EXR.D.${currency}.EUR.SP00.A,D,${currency},EUR,SP00,A,2026-12-28,${value}`;
 
+const field = (number: number, ...parts: Uint8Array[]) => {
+	const content = Buffer.concat(parts);
+	return Buffer.concat([Buffer.from([(number << 3) | 2, content.length]), content]);
+};
+const value = (text: string) => field(4, field(1, Buffer.from(text)));
+
+const MIDDLE = [0x80, 0x20];
+const tile = field(
+	3,
+	Buffer.from([0x78, 2]),
+	field(1, Buffer.from("place")),
+	field(
+		2,
+		field(2, Buffer.from([0, 0, 1, 1])),
+		Buffer.from([0x18, 1]),
+		field(4, Buffer.from([9, ...MIDDLE, ...MIDDLE])),
+	),
+	field(3, Buffer.from("class")),
+	field(3, Buffer.from("name")),
+	value("city"),
+	value("London"),
+);
+
 export class Feeds {
 	working = true;
 	decisions: Decision[] = [];
@@ -17,6 +40,9 @@ export class Feeds {
 		if (!this.working) return res.writeHead(500).end();
 		if (String(req.url).startsWith("/rates"))
 			return res.end([COLUMNS, rate("CNY", 7.1355), rate("GBP", 0.83538), rate("USD", 1.0677)].join("\n"));
+		if (req.url === "/map")
+			return res.end(JSON.stringify({ tiles: [`http://127.0.0.1:${FEEDS_PORT}/map/{z}/{x}/{y}`] }));
+		if (String(req.url).startsWith("/map/10/")) return res.end(tile);
 		if (req.url === "/ai/typesafe/jev") {
 			const decision: Decision = Object(await json(req));
 			this.decisions.push(decision);
