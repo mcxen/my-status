@@ -10,7 +10,7 @@ export function LoadMeters(props: { load: Load }) {
 		<View class="flex-row gap-4 lg:shrink-0 lg:gap-5">
 			<Each of={loadLabels(props.load)} key={({ name }) => name}>
 				{(label) => (
-					<View class="flex-1 lg:w-28 lg:flex-none">
+					<View class="flex-1 lg:w-32 lg:flex-none">
 						<Meter
 							name={label().name}
 							value={label().value}

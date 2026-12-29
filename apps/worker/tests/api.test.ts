@@ -8,7 +8,6 @@ import type {
 	HealthHistory,
 	HealthRecord,
 	HealthType,
-	HeartRate,
 	MonthSpending,
 	PlaceMap,
 	PresenceData,
@@ -201,7 +200,7 @@ test("errors", async () => {
 test("missing files", async () => {
 	const missing = await get("/app.0000000000.js", NOBODY);
 	expect(missing.status).toBe(404);
-	expect(missing.headers.get("cache-control")).toBe("no-store");
+	expect(missing.headers.get("cache-control")).toBe("no-store, no-transform");
 	expect(await missing.text()).toContain("Page not found");
 });
 

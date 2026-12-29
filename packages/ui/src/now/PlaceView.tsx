@@ -5,14 +5,24 @@ import type { PlaceMap } from "../types";
 
 const LICENCE = "https://www.openstreetmap.org/copyright";
 
-export function PlaceView(props: { map: PlaceMap }) {
+/** Without a map yet, the frame keeps its room. */
+export function PlaceView(props: { map: PlaceMap | null }) {
+	return (
+		<View class="aspect-[3/2] w-full overflow-hidden rounded-[14px] border border-border bg-card">
+			<If when={props.map}>{(map) => <Drawing map={map()} />}</If>
+		</View>
+	);
+}
+
+function Drawing(props: { map: PlaceMap }) {
 	const label = () => {
 		const { city } = props.map;
 		return city === null ? t("status.place.near") : `${t("status.place.near")}, ${city.name}`;
 	};
 	return (
-		<View class="aspect-[3/2] w-full overflow-hidden rounded-[14px] border border-border">
+		<>
 			<Canvas
+				role="image"
 				accessibilityLabel={label()}
 				class="size-full"
 				draw={(cx, { width: shown }) => {
@@ -67,6 +77,6 @@ export function PlaceView(props: { map: PlaceMap }) {
 			>
 				<Text class="text-[9px] text-muted-foreground">© OpenMapTiles © OpenStreetMap</Text>
 			</Link>
-		</View>
+		</>
 	);
 }

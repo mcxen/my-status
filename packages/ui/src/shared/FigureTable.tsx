@@ -16,7 +16,7 @@ export function FigureTable(props: {
 		<Scroll horizontal contentClass="min-w-full">
 			<View role="table" accessibilityLabel={props.label} class="grow">
 				<View role="row" class="flex-row">
-					<View class={nameCell} />
+					<View role="cell" class={nameCell} />
 					<Each of={props.columns}>
 						{(column) => (
 							<Text role="columnheader" class={`${valueCell} text-muted-foreground`}>
@@ -50,7 +50,7 @@ function Rows(props: { rows: FigureRow[]; weight: string }) {
 		<Each of={props.rows} key={({ name }) => name}>
 			{(row) => (
 				<View role="row" class="flex-row border-t border-border">
-					<View class={nameCell}>
+					<View role="cell" class={nameCell}>
 						<If when={row().tone}>{(tone) => <Swatch tone={tone()} />}</If>
 						<Text class={`shrink truncate text-sm text-foreground ${props.weight}`}>{row().name}</Text>
 					</View>

@@ -20,12 +20,16 @@ export function Now(props: { presence: PresenceProjection | null; notice: string
 			<View class="flex-row items-center gap-3.5 lg:shrink lg:grow">
 				<If when={application()}>
 					{(front) => (
-						<If when={front().icon}>{(icon) => <Image src={icon().url} class="size-14 shrink-0" />}</If>
+						<If when={front().icon}>
+							{(icon) => <Image src={icon().url} accessibilityElementsHidden class="size-14 shrink-0" />}
+						</If>
 					)}
 				</If>
 				<View class="shrink gap-1">
 					<View class="flex-row flex-wrap items-center gap-x-3 gap-y-1">
 						<Text
+							role="header"
+							accessibilityLevel={1}
 							class="text-2xl font-semibold leading-tight tracking-tight text-foreground"
 							style={{ numberOfLines: 2 }}
 						>

@@ -20,18 +20,18 @@ export function Month(props: { date: string; onOpen: () => void }) {
 	return (
 		<Button
 			onPress={props.onOpen}
-			accessibilityLabel={`${t("status.calendar.title")}, ${monthLabel(props.date)}`}
+			accessibilityHint={t("status.calendar.title")}
 			class="size-full gap-1 rounded-[14px] border border-border bg-card p-4 hover:bg-hover focus-visible:outline-2 focus-visible:outline-ring"
 		>
 			<Text class="px-1 pb-1 text-sm font-semibold text-foreground">{monthLabel(props.date)}</Text>
-			<View class="flex-row">
+			<View accessibilityElementsHidden class="flex-row">
 				<Each of={weekdays}>
 					{(day) => (
 						<Text class="flex-1 text-center text-[11px] text-muted-foreground">{weekdayName(day())}</Text>
 					)}
 				</Each>
 			</View>
-			<View class="grow justify-between">
+			<View accessibilityElementsHidden class="grow justify-between">
 				<Each of={weeks()}>
 					{(week) => (
 						<View class="flex-row">
@@ -44,7 +44,7 @@ export function Month(props: { date: string; onOpen: () => void }) {
 										>
 											<Text
 												class="text-xs tabular-nums text-foreground"
-												classList={{ "font-semibold text-white": day() === today() }}
+												classList={{ "font-semibold text-card": day() === today() }}
 											>
 												{day() === null ? "" : String(day())}
 											</Text>

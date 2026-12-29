@@ -62,7 +62,7 @@ function Header() {
 	const label = "text-[13px] text-muted-foreground";
 	return (
 		<View role="row" class={`hidden md:flex ${rowClass}`}>
-			<View class={nameCell} />
+			<View role="cell" class={nameCell} />
 			<Text role="columnheader" class={`${latestCell} ${label}`}>
 				{t("status.health.latest")}
 			</Text>
@@ -87,11 +87,9 @@ function GoalRow(props: { goal: StatusGoal }) {
 	};
 	return (
 		<View role="row" class={`${rowClass} border-t border-border`}>
-			<View class={nameCell}>
+			<View role="cell" class={nameCell}>
 				<Icon name={props.goal.icon} color="muted-foreground" />
-				<Text role="cell" class="shrink truncate text-sm text-foreground">
-					{props.goal.name}
-				</Text>
+				<Text class="shrink truncate text-sm text-foreground">{props.goal.name}</Text>
 			</View>
 			<Text role="cell" class={`${latestCell} text-sm font-semibold tabular-nums text-foreground`}>
 				<Text class="text-[13px] font-normal text-muted-foreground">{`${dayLabel(shown().date)}  `}</Text>
@@ -103,7 +101,7 @@ function GoalRow(props: { goal: StatusGoal }) {
 			<Text role="cell" class={metCell}>
 				{props.goal.met}
 			</Text>
-			<View class={daysCell}>
+			<View role="cell" class={daysCell}>
 				<Plot
 					data={props.goal.days}
 					xScale={{ type: "band", paddingInner: 0.16, paddingOuter: 0 }}

@@ -146,7 +146,7 @@ mount(() => (
 			<Each of={presences}>{(presence) => <Now presence={presence()} notice={null} note="12:00" />}</Each>
 			<Now presence={presences[1]} notice="In the library" note="12:00" />
 			<Now presence={null} notice="Out for lunch" note="12:00" />
-			<Whereabouts map={map} onCalendar={() => {}} />
+			<Whereabouts placed map={map} onCalendar={() => {}} />
 			<StatusTable
 				source={{
 					presence: presences[0],

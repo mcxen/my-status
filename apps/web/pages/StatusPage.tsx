@@ -1,4 +1,4 @@
-import { computed, resource, signal, View } from "nsh";
+import { computed, type Resource, resource, signal, View } from "nsh";
 import { t } from "nsh/i18n";
 import {
 	type Balance,
@@ -9,6 +9,7 @@ import {
 	HeartRateCurve,
 	known,
 	HALF_HOUR,
+	Note,
 	Now,
 	type PlaceMap,
 	PoundRates,
@@ -31,6 +32,8 @@ import type { PanelName } from "../types";
 import { Section } from "./Section";
 
 const REFRESH = 30_000;
+
+const answered = <Answer,>(part: Resource<Answer>) => part() !== undefined || part.error() !== undefined;
 
 export function StatusPage(props: {
 	owner: boolean;
@@ -60,6 +63,9 @@ export function StatusPage(props: {
 	refreshEvery(HALF_HOUR, () => {
 		for (const part of [health, purchases, rates, quotas, balance]) part.refetch();
 	});
+	// Drawn at once: parts that come one by one push each other down.
+	const ready = () => answered(status) && answered(health) && answered(purchases);
+	const placed = () => cell() !== null && (Boolean(map()) || !answered(map));
 	const presence = () => {
 		const current = status();
 		if (current === undefined || current.presence === null || current.presence.projection === null)
@@ -95,63 +101,65 @@ export function StatusPage(props: {
 		return at === null ? t("page.loading") : t("page.updated", { time: timeLabel(at) });
 	};
 	return (
-		<View class="gap-3">
-			<View class="pb-1">
-				<Now presence={presence()} notice={notice()} note={note()} />
-			</View>
-			<Whereabouts map={known(map())} onCalendar={() => props.onOpen("calendar")} />
-			<StatusTable source={source()} />
-			<If when={props.owner || measured().length > 0}>
-				<Section title={t("status.health.title")} owner={props.owner}>
-					<If when={heartRate().length > 0}>
-						<HeartRateCurve spans={heartRate()} />
-					</If>
-					<If when={measured().length > 0}>
-						<Health measured={measured()} nights={nights()} />
-					</If>
-					<If when={props.owner}>
-						<HealthRecords />
-					</If>
-				</Section>
-			</If>
-			<If when={props.owner || purchases()}>
-				<Section title={t("status.spending.title")} owner={props.owner}>
-					<If when={purchases()}>{(spending) => <Purchases spending={spending()} />}</If>
-					<If when={props.owner}>
-						<Ledger />
-					</If>
-				</Section>
-			</If>
-			<Section title={t("page.services")} owner={false}>
-				<View class="gap-3 md:flex-row">
-					<If when={quotas() || balance()}>
-						<View class="md:flex-1">
-							<QuotasLeft quotas={known(quotas())} balances={known(balance())} />
-						</View>
-					</If>
-					<If when={rates()}>
-						{(current) => (
-							<View class="md:flex-1">
-								<PoundRates rates={current()} />
-							</View>
-						)}
-					</If>
+		<If when={ready()} else={<Note text={t("page.loading")} />}>
+			<View class="gap-3">
+				<View class="pb-1">
+					<Now presence={presence()} notice={notice()} note={note()} />
 				</View>
-			</Section>
-			<DayCalendar open={props.panel === "calendar"} source={source()} onOpenChange={props.onClose} />
-			<ShareReceipt
-				open={props.panel === "receipt"}
-				source={{
-					presence: presence(),
-					notice: notice(),
-					map: known(map()),
-					history: known(health()),
-					spending: known(purchases()),
-					quotas: known(quotas()),
-					rates: known(rates()),
-				}}
-				onOpenChange={props.onClose}
-			/>
-		</View>
+				<Whereabouts placed={placed()} map={known(map())} onCalendar={() => props.onOpen("calendar")} />
+				<StatusTable source={source()} />
+				<If when={props.owner || measured().length > 0}>
+					<Section title={t("status.health.title")} owner={props.owner}>
+						<If when={heartRate().length > 0}>
+							<HeartRateCurve spans={heartRate()} />
+						</If>
+						<If when={measured().length > 0}>
+							<Health measured={measured()} nights={nights()} />
+						</If>
+						<If when={props.owner}>
+							<HealthRecords />
+						</If>
+					</Section>
+				</If>
+				<If when={props.owner || purchases()}>
+					<Section title={t("status.spending.title")} owner={props.owner}>
+						<If when={purchases()}>{(spending) => <Purchases spending={spending()} />}</If>
+						<If when={props.owner}>
+							<Ledger />
+						</If>
+					</Section>
+				</If>
+				<Section title={t("page.services")} owner={false}>
+					<View class="gap-3 md:flex-row">
+						<If when={quotas() || balance()}>
+							<View class="md:flex-1">
+								<QuotasLeft quotas={known(quotas())} balances={known(balance())} />
+							</View>
+						</If>
+						<If when={rates()}>
+							{(current) => (
+								<View class="md:flex-1">
+									<PoundRates rates={current()} />
+								</View>
+							)}
+						</If>
+					</View>
+				</Section>
+				<DayCalendar open={props.panel === "calendar"} source={source()} onOpenChange={props.onClose} />
+				<ShareReceipt
+					open={props.panel === "receipt"}
+					source={{
+						presence: presence(),
+						notice: notice(),
+						map: known(map()),
+						history: known(health()),
+						spending: known(purchases()),
+						quotas: known(quotas()),
+						rates: known(rates()),
+					}}
+					onOpenChange={props.onClose}
+				/>
+			</View>
+		</If>
 	);
 }

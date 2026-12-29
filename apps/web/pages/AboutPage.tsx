@@ -10,7 +10,7 @@ export function AboutPage() {
 	return (
 		<View class="mx-auto w-full max-w-3xl gap-4">
 			<View class="items-start gap-2 pb-3">
-				<Text role="header" class="text-2xl font-semibold text-foreground">
+				<Text role="header" accessibilityLevel={1} class="text-2xl font-semibold text-foreground">
 					{t("about.title")}
 				</Text>
 				<Text class="text-base text-foreground">{t("about.subtitle")}</Text>

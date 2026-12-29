@@ -67,7 +67,7 @@ async fn missing(req: Request, ctx: Context) -> Result<Response> {
     }
     let page = ctx.env.assets("ASSETS")?.fetch(req.url()?.join("/404")?, None).await?;
     let headers = page.headers().clone();
-    headers.set("cache-control", "no-store")?;
+    headers.set("cache-control", "no-store, no-transform")?;
     Ok(page.with_status(404).with_headers(headers))
 }
 

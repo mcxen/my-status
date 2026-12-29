@@ -31,20 +31,22 @@ function App() {
 			<Head lang={locale()} title={title()} />
 			<View class="mx-auto w-full max-w-[1088px] gap-6 px-4 pb-16 pt-4 md:px-6">
 				<TopBar access={access()} onOpen={onStatus() ? (name) => panel.set(name) : null} />
-				<If when={path() === "/about"}>
-					<AboutPage />
-				</If>
-				<If when={path() === "/settings"}>
-					<SettingsPage admin={known(admin())} access={access()} onChange={() => admin.refetch()} />
-				</If>
-				<If when={onStatus()}>
-					<StatusPage
-						owner={access() === "owner"}
-						panel={panel()}
-						onOpen={(name) => panel.set(name)}
-						onClose={() => panel.set(null)}
-					/>
-				</If>
+				<View web={{ element: "main" }}>
+					<If when={path() === "/about"}>
+						<AboutPage />
+					</If>
+					<If when={path() === "/settings"}>
+						<SettingsPage admin={known(admin())} access={access()} onChange={() => admin.refetch()} />
+					</If>
+					<If when={onStatus()}>
+						<StatusPage
+							owner={access() === "owner"}
+							panel={panel()}
+							onOpen={(name) => panel.set(name)}
+							onClose={() => panel.set(null)}
+						/>
+					</If>
+				</View>
 			</View>
 		</Scroll>
 	);

@@ -1,6 +1,11 @@
 User-agent: *
 Allow: /
 Allow: /api/openapi.json
+Allow: /api/status
+Allow: /api/purchases
+Allow: /api/health$
+Allow: /api/rates
+Allow: /api/quotas
 Disallow: /api/
 Disallow: /auth/
 Disallow: /monzo/

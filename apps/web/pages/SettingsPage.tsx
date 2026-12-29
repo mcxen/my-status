@@ -10,7 +10,7 @@ import { buttonClass, TextButton } from "../shell/TextButton";
 export function SettingsPage(props: { admin: Admin | null; access: Access | null; onChange: () => void }) {
 	return (
 		<View class="mx-auto w-full max-w-xl gap-4">
-			<Text role="header" class="text-2xl font-semibold text-foreground">
+			<Text role="header" accessibilityLevel={1} class="text-2xl font-semibold text-foreground">
 				{t("owner.settings")}
 			</Text>
 			<If when={props.admin}>{(admin) => <Settings admin={admin()} onChange={props.onChange} />}</If>

@@ -1,6 +1,14 @@
 # Deployment
 
-The Worker `my-status` serves `status.kawa.ee`. `pnpm run build && pnpm run deploy` builds the page and the Worker and uploads both. The first deploy creates the D1 database.
+The Worker `my-status` serves `status.kawa.ee`. Workers Builds tests, builds and deploys every push to `main`. `pnpm run build && pnpm run deploy` does the same from a Mac. The first deploy creates the D1 database.
+
+`.github/workflows/gitea-sync.yml` copies every push to Gitea with the organization secret `GITEA_TOKEN`.
+
+## Workers Builds
+
+The build image has no Rust and no `nsh`, so the build command installs them, `worker-build` and the `wasm32-unknown-unknown` target first. It then runs the tests of `protocol` and the Worker. The apps for the Mac and the iPhone need macOS: run `pnpm run check` and `pnpm run test` there before a push.
+
+`cf builds workers get <script tag>` shows the commands, `cf builds workers edit` changes them, and `cf builds list` and `cf builds logs` show what ran.
 
 ## Database
 

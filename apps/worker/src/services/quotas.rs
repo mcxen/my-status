@@ -1,3 +1,4 @@
+use futures_util::future::join;
 use protocol::{Balance, Quota, QuotaPeriod, Quotas};
 use serde::Deserialize;
 use worker::{Env, Error, Result, console_error};
@@ -56,9 +57,10 @@ struct DeepseekBalance {
 }
 
 pub async fn read(env: &Env) -> Quotas {
+    let (opencode_go, command_code) = join(opencode_go(env), command_code(env)).await;
     Quotas {
-        opencode_go: known("OpenCode Go", opencode_go(env).await),
-        command_code: known("Command Code", command_code(env).await),
+        opencode_go: known("OpenCode Go", opencode_go),
+        command_code: known("Command Code", command_code),
     }
 }
 

@@ -5,7 +5,7 @@ import type { PlaceMap } from "../types";
 import { PlaceView } from "./PlaceView";
 import { WorldClock } from "./WorldClock";
 
-export function Whereabouts(props: { map: PlaceMap | null; onCalendar: () => void }) {
+export function Whereabouts(props: { placed: boolean; map: PlaceMap | null; onCalendar: () => void }) {
 	const time = signal(Date.now());
 	const date = computed(() => homeDate(time()));
 	effect(() => {
@@ -20,12 +20,10 @@ export function Whereabouts(props: { map: PlaceMap | null; onCalendar: () => voi
 			<View class="flex-[2] md:flex-[11]">
 				<WorldClock time={time()} />
 			</View>
-			<If when={props.map}>
-				{(map) => (
-					<View class="w-full md:w-auto md:flex-[9]">
-						<PlaceView map={map()} />
-					</View>
-				)}
+			<If when={props.placed}>
+				<View class="w-full md:w-auto md:flex-[9]">
+					<PlaceView map={props.map} />
+				</View>
 			</If>
 		</View>
 	);

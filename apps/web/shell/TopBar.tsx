@@ -13,7 +13,7 @@ export function TopBar(props: { access: Access | null; onOpen: ((panel: PanelNam
 	return (
 		<View role="navigation" class="flex-row items-center gap-0.5">
 			<PageLink href="/" label={null} class="flex-row items-center gap-2.5 rounded-md hover:opacity-75">
-				<Image src={avatar} class="size-7 rounded-full" />
+				<Image src={avatar} accessibilityElementsHidden class="size-7 rounded-full" />
 				<Text class="text-[15px] font-semibold text-foreground">{t("page.title")}</Text>
 			</PageLink>
 			<View class="grow" />

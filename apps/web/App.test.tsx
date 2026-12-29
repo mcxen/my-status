@@ -183,7 +183,7 @@ test("calendar", async () => {
 	await app.waitFor("Groceries 3");
 	await app.press("label:Close");
 	expect(app.texts()).not.toContain("Groceries 3");
-	await app.press(`label:Calendar, ${monthLabel(localDate(Date.now()))}`);
+	await app.press(monthLabel(localDate(Date.now())));
 	await app.waitFor("Groceries 3");
 });
 
