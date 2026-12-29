@@ -16,7 +16,7 @@ export function Health(props: { measured: HealthSeries[]; nights: SleepNight[] }
 	return (
 		<Card
 			icon="health"
-			title={t("status.health.title")}
+			title={t("status.health.trends")}
 			aside={
 				<>
 					<Device kind="watch" />

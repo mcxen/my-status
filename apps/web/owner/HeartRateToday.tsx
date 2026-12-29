@@ -48,7 +48,7 @@ function Curve(props: { spans: HeartRateSpan[] }) {
 	};
 	const highest = () => Math.max(RATES[2], ...props.spans.map(({ maximum }) => maximum));
 	return (
-		<Card icon="health" title={t("measure.heartRate")} aside={<Note text={caption()} />}>
+		<Card icon="lock" title={t("measure.heartRate")} aside={<Note text={caption()} />}>
 			<View class="flex-row items-baseline gap-2">
 				<Text class="text-[28px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
 					{String(Math.round(shown().average))}

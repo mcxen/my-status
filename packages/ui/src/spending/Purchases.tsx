@@ -62,7 +62,7 @@ export function Purchases(props: { spending: Spending }) {
 				],
 			}));
 	return (
-		<Card icon="purchases" title={t("status.spending.title")} aside={<GroupLegend />}>
+		<Card icon="purchases" title={t("status.spending.groups")} aside={<GroupLegend />}>
 			<If when={all() > 0} else={<Note text={t("status.spending.none")} />}>
 				<View class="gap-8 md:flex-row md:items-center">
 					<View class="md:flex-1">

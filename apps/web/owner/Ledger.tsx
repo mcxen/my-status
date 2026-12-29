@@ -9,7 +9,6 @@ import {
 	FigureTable,
 	groupParts,
 	GroupLegend,
-	type IconName,
 	missing,
 	moneyLabel,
 	monthLabel,
@@ -44,10 +43,10 @@ export function Ledger() {
 				{(known) => (
 					<View class="gap-4 md:flex-row md:items-start">
 						<View class="md:flex-1">
-							<Entries icon="largest" title={t("owner.largest")} entries={largest(known())} />
+							<Entries title={t("owner.largest")} entries={largest(known())} />
 						</View>
 						<View class="md:flex-1">
-							<Entries icon="history" title={t("owner.ledger")} entries={known()} />
+							<Entries title={t("owner.ledger")} entries={known()} />
 						</View>
 					</View>
 				)}
@@ -71,7 +70,7 @@ function Months(props: { months: MonthSpending[] }) {
 	const totals = () => amounts().map((month) => sum([...month.values()]));
 	const all = () => sum(totals());
 	return (
-		<Card icon="months" title={t("owner.months")} aside={<GroupLegend />}>
+		<Card icon="lock" title={t("owner.months")} aside={<GroupLegend />}>
 			<BarRows
 				rows={props.months.map(({ start }, month) => ({
 					name: monthLabel(start),
@@ -115,10 +114,10 @@ function Months(props: { months: MonthSpending[] }) {
 	);
 }
 
-function Entries(props: { icon: IconName; title: string; entries: Entry[] }) {
+function Entries(props: { title: string; entries: Entry[] }) {
 	const count = signal(PAGE);
 	return (
-		<Card icon={props.icon} title={props.title} aside={null}>
+		<Card icon="lock" title={props.title} aside={null}>
 			<If
 				when={props.entries.length > 0}
 				else={<Text class="text-sm text-muted-foreground">{t("owner.no_entries")}</Text>}

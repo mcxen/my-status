@@ -1,9 +1,6 @@
 import { Canvas, Path2D, token } from "nsh";
 import {
-	Activity,
-	ArrowDownWideNarrow,
 	BedDouble,
-	ChartColumn,
 	CalendarDays,
 	Check,
 	ChevronDown,
@@ -20,10 +17,10 @@ import {
 	Footprints,
 	Gauge,
 	HeartPulse,
-	History,
 	type IconNode,
 	Info,
 	Languages,
+	Lock,
 	LogIn,
 	Moon,
 	PoundSterling,
@@ -40,7 +37,6 @@ import type { IconColor, IconName } from "../types";
 const GRID = 24;
 
 const icons: Record<IconName, IconNode> = {
-	activity: Activity,
 	calendar: CalendarDays,
 	check: Check,
 	close: X,
@@ -49,12 +45,10 @@ const icons: Record<IconName, IconNode> = {
 	eye: Eye,
 	health: HeartPulse,
 	hidden: EyeOff,
-	history: History,
 	info: Info,
 	language: Languages,
-	largest: ArrowDownWideNarrow,
 	less: ChevronUp,
-	months: ChartColumn,
+	lock: Lock,
 	moon: Moon,
 	more: ChevronDown,
 	next: ChevronRight,

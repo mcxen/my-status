@@ -11,7 +11,7 @@ export type TextValue = string | number;
 export type TextKey =
 	| `status.app.${AppCategory}`
 	| `status.day.${"today" | "yesterday"}`
-	| `status.health.${HealthMetric | "title" | "latest" | "week" | "change" | "daily" | "range"}`
+	| `status.health.${HealthMetric | "title" | "trends" | "latest" | "week" | "change" | "daily" | "range"}`
 	| `status.health.range.${HealthRangeName}`
 	| `status.presence.${"away" | "using" | "playing" | "paused"}`
 	| `status.table.${StatusLevel | "title" | "goal" | "met" | "online" | "offline" | "computer" | "phone"}`
@@ -22,7 +22,7 @@ export type TextKey =
 	| "status.notice"
 	| `status.quotas.${QuotaPeriod | "title" | "missing"}`
 	| "status.rates.title"
-	| `status.spending.${"title" | "none" | "daily" | "share" | "total"}`
+	| `status.spending.${"title" | "groups" | "none" | "daily" | "share" | "total"}`
 	| `status.spending.category.${Category}`
 	| `status.spending.group.${SpendingGroupName}`
 	| `status.receipt.${ReceiptPeriod | "title" | "period" | "now" | "sleep" | "night" | "busiest" | "thanks" | "close" | "copy" | "failed"}`;

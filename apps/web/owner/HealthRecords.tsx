@@ -43,7 +43,7 @@ function RecordTable(props: { days: HealthRecord[] }) {
 			.filter(({ rows }) => rows.length > 0),
 	);
 	return (
-		<Card icon="activity" title={t("measure.title")} aside={<Note text={t("measure.note")} />}>
+		<Card icon="lock" title={t("measure.title")} aside={<Note text={t("measure.note")} />}>
 			<FigureTable
 				label={t("measure.title")}
 				columns={[

@@ -101,9 +101,9 @@ owner.months:
   ja: "月ごとの支出"
 
 owner.private:
-  en: "Only you can see what is below"
-  zh: "以下内容只有你能看到"
-  ja: "以下は自分だけに表示されます"
+  en: "Only you see the locked ones"
+  zh: "带锁的仅自己可见"
+  ja: "鍵付きは自分だけに表示"
 
 owner.public:
   en: "What everyone sees"
