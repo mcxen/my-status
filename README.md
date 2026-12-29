@@ -3,6 +3,7 @@
 What I am doing now, without the details: [status.kawa.ee](https://status.kawa.ee)
 
 - **Now**: the app, site and song on my Mac, only from a list I choose, and how busy it is
+- **Notice**: a line I write on my phone, for an hour, for today or for good
 - **Place**: where I am on a map, to about 10 km
 - **Health**: steps, sleep and exercise, and every other Apple Health type for me alone
 - **Purchases**: how many per category from Monzo, sorted by [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/), never amounts or shops
@@ -13,17 +14,17 @@ What leaves each device, and who can see it, is in [docs/DATA.md](docs/DATA.md).
 
 ## Layout
 
-| Path              | What                                                        |
-| ----------------- | ----------------------------------------------------------- |
-| `apps/worker`     | API and Monzo import, a Cloudflare Worker in Rust           |
-| `apps/web`        | The page, in [NSH](https://nsh.dev)                         |
-| `apps/mac`        | `my-status`, a command that sends what is in use on the Mac |
-| `apps/mobile`     | iPhone app that uploads health data and the place, in NSH   |
-| `packages/ui`     | Components, texts and types shared by the page and app      |
-| `crates/protocol` | Every structure that crosses the network, and its checks    |
-| `crates/device`   | What a device may send                                      |
-| `crates/place`    | Reads the position of the iPhone                            |
-| `crates/health`   | Reads Apple Health                                          |
+| Path              | What                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `apps/worker`     | API and Monzo import, a Cloudflare Worker in Rust                                         |
+| `apps/web`        | The page, in [NSH](https://nsh.dev)                                                       |
+| `apps/mac`        | `my-status`, a command that sends what is in use on the Mac                               |
+| `apps/mobile`     | iPhone app that chooses what the page shows and uploads health data and the place, in NSH |
+| `packages/ui`     | Components, texts and types shared by the page and app                                    |
+| `crates/protocol` | Every structure that crosses the network, and its checks                                  |
+| `crates/device`   | What a device may send                                                                    |
+| `crates/place`    | Reads the position of the iPhone                                                          |
+| `crates/health`   | Reads Apple Health                                                                        |
 
 ## Commands
 

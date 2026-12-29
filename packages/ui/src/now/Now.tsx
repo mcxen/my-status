@@ -9,7 +9,7 @@ import { LoadMeters } from "./LoadMeters";
 import { activityLabel, songLabel } from "./labels";
 import { PlaceView } from "./PlaceView";
 
-export function Now(props: { presence: PresenceProjection | null; note: string }) {
+export function Now(props: { presence: PresenceProjection | null; notice: string | null; note: string }) {
 	return (
 		<View class="gap-2.5">
 			<View class="flex-row flex-wrap items-center gap-x-3 gap-y-1">
@@ -18,9 +18,15 @@ export function Now(props: { presence: PresenceProjection | null; note: string }
 					<Note text={props.note} />
 				</View>
 			</View>
-			<If when={props.presence} else={<Name text={t("status.presence.away")} />}>
+			<If
+				when={props.presence}
+				else={<Name text={props.notice === null ? t("status.presence.away") : props.notice} />}
+			>
 				{(presence) => (
 					<View class="gap-3">
+						<If when={props.notice}>
+							{(notice) => <Text class="text-base font-medium text-foreground">{notice()}</Text>}
+						</If>
 						<If when={presence().application} else={<Name text={t("status.presence.using")} />}>
 							{(application) => <Front application={application()} />}
 						</If>

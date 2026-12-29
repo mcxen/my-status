@@ -1,19 +1,27 @@
-import { mount, signal, Text, View } from "nsh";
-import { Button } from "nsh/base";
+import { batch, effect, lifecycle, mount, openUrl, Scroll, signal, Text, View } from "nsh";
 import { t } from "nsh/i18n";
 import { Haptics } from "nsh/mobile";
 import { PhoneSync, type SyncResult } from "phone-sync";
-import { dayLabel, localDate, timeLabel } from "my-status-ui";
+import { dayLabel, IconButton, localDate, Note, timeLabel } from "my-status-ui";
+import { Board } from "./Board";
+import { SignIn } from "./SignIn";
 import type { SyncState } from "./types";
+
+const PAGE = "https://status.kawa.ee";
 
 function App() {
 	const signedIn = signal<boolean | null>(null);
 	const syncedAt = signal<number | null>(null);
 	const state = signal<SyncState | null>(null);
+	const round = signal(0);
 
 	const refresh = async () => {
-		signedIn.set(await PhoneSync.signedIn());
-		syncedAt.set(await PhoneSync.syncedAt());
+		const [session, last] = [await PhoneSync.signedIn(), await PhoneSync.syncedAt()];
+		batch(() => {
+			signedIn.set(session);
+			syncedAt.set(last);
+			round.set(round() + 1);
+		});
 	};
 	const run = async (action: () => Promise<SyncResult>) => {
 		state.set("syncing");
@@ -30,63 +38,66 @@ function App() {
 		await refresh();
 		if (signedIn()) await run(() => PhoneSync.sync());
 	};
-	void open();
+	let away = true;
+	effect(() => {
+		const now = lifecycle();
+		if (now === "background") away = true;
+		if (now !== "active" || !away) return;
+		away = false;
+		void open();
+	});
 
 	const syncing = () => state() === "syncing";
 	const failed = () => state() !== null && state() !== "synced" && !syncing();
 	const note = () => {
 		const current = state();
-		return current === null ? "" : t(`sync.${current}`);
+		return current === null || current === "synced" ? "" : t(`sync.${current}`);
 	};
-	const time = () => {
+	const last = () => {
 		const seconds = syncedAt();
-		if (seconds === null) return t("sync.never");
-		return `${dayLabel(localDate(seconds * 1000))} ${timeLabel(seconds * 1000)}`;
+		if (seconds === null) return `${t("sync.last")} ${t("sync.never")}`;
+		return `${t("sync.last")} ${dayLabel(localDate(seconds * 1000))} ${timeLabel(seconds * 1000)}`;
 	};
 	return (
-		<View
-			class="flex-1 justify-between bg-background px-5"
-			style={{
-				paddingTop: "calc(env(safe-area-inset-top) + 24px)",
-				paddingBottom: "calc(env(safe-area-inset-bottom) + 20px)",
+		<Scroll
+			class="flex-1 bg-background"
+			contentClass="grow gap-5 px-4"
+			contentStyle={{
+				paddingTop: "calc(env(safe-area-inset-top) + 16px)",
+				paddingBottom: "calc(env(safe-area-inset-bottom) + 16px)",
 			}}
+			keyboardDismissMode="on-drag"
+			keyboardShouldPersistTaps="handled"
 		>
-			<View class="gap-6">
-				<Text role="header" class="text-[28px] font-semibold text-foreground">
-					Status
-				</Text>
-				<Text class="text-base leading-relaxed text-muted-foreground">{t("sign_in.about")}</Text>
-				<If when={signedIn()}>
-					<View class="gap-1">
-						<Text class="text-[13px] text-muted-foreground">{t("sync.last")}</Text>
-						<Text class="text-[28px] font-semibold tabular-nums text-foreground">{time()}</Text>
-					</View>
-				</If>
-				<Text
-					accessibilityLiveRegion="polite"
-					class="text-[15px] text-muted-foreground"
-					classList={{ "text-warning": failed() }}
-				>
-					{note()}
-				</Text>
-			</View>
-			<If when={signedIn() !== null}>
-				<View class="gap-4">
-					<If when={signedIn() === false}>
-						<Text class="text-[13px] leading-relaxed text-muted-foreground">{t("sign_in.access")}</Text>
+			<View class="flex-row items-start pl-1">
+				<View class="flex-1 gap-0.5" accessibilityLiveRegion="polite">
+					<Text role="header" class="text-[28px] font-semibold text-foreground">
+						Status
+					</Text>
+					<If when={signedIn()}>
+						<If when={failed()} else={<Note text={syncing() ? t("sync.syncing") : last()} />}>
+							<Text class="text-[13px] text-warning">{note()}</Text>
+						</If>
 					</If>
-					<Button
-						disabled={syncing()}
-						onPress={() => void runByHand(() => (signedIn() ? PhoneSync.sync() : PhoneSync.signIn()))}
-						class="h-12 items-center justify-center rounded-md bg-primary active:opacity-80 disabled:opacity-40"
-					>
-						<Text class="text-base font-medium text-primary-foreground">
-							{signedIn() ? t("sync.start") : t("sign_in.start")}
-						</Text>
-					</Button>
 				</View>
+				<If when={signedIn()}>
+					<IconButton
+						icon="sync"
+						label={t("sync.start")}
+						onPress={() => {
+							if (!syncing()) void runByHand(() => PhoneSync.sync());
+						}}
+					/>
+				</If>
+				<IconButton icon="open" label={t("page.open")} onPress={() => void openUrl(PAGE)} />
+			</View>
+			<If when={signedIn()}>
+				<Board round={round()} />
 			</If>
-		</View>
+			<If when={signedIn() === false}>
+				<SignIn note={note()} busy={syncing()} onSignIn={() => void runByHand(() => PhoneSync.signIn())} />
+			</If>
+		</Scroll>
 	);
 }
 

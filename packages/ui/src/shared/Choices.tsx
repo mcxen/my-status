@@ -19,7 +19,7 @@ export function Choices<Name extends string>(props: {
 					<Tab
 						selected={props.chosen === choice().name}
 						onPress={() => props.onChange(choice().name)}
-						class="h-7 grow items-center justify-center px-3.5"
+						class="h-9 grow items-center justify-center px-3.5 md:h-7"
 					>
 						<Text class="text-[13px] font-medium text-foreground">{choice().label}</Text>
 					</Tab>

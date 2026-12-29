@@ -13,6 +13,7 @@
 	"status.sleep.asleepDeep": "Deep",
 	"status.sleep.asleepREM": "REM",
 	"status.sleep.asleepUnspecified": "Asleep",
+	"status.notice": "Doing",
 	"status.place.near": "Place",
 	"status.health.title": "Health",
 	"status.health.asleepMinutes": "Sleep",

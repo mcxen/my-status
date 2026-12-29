@@ -31,8 +31,16 @@ my-status sign-in
 my-status start
 ```
 
-`my-status start` registers a launchd agent that runs after every login and starts again when it fails. Run it again after an update. macOS asks once for Accessibility, which the song needs, and for Chrome. Always sign with the same identity, or macOS forgets both answers and the session.
+`my-status start` runs it after every login and restarts it when it fails. Run it again after an update. Always sign with the same identity, or macOS forgets its permissions and the session.
+
+macOS asks for Chrome. The song needs more: add `my-status` under Privacy & Security, System & App Protection Override. That lets it control the whole Mac, and everything else works without it.
 
 ## Sign-in
 
-my-auth knows this site as the public PKCE client `my-status`, with the redirects `https://status.kawa.ee/auth/callback` for the page, `my-status://signed-in` for the iPhone and `http://127.0.0.1/signed-in` for the Mac, where any port is accepted. Its row in `oauthClient` follows the example in the deployment document of my-auth. For the [API](API.md), `src/server/resources.ts` of my-auth lists `https://status.kawa.ee` as a resource of the owner.
+my-auth has this site as the public PKCE client `my-status` in `oauthClient`, with three redirects:
+
+- `https://status.kawa.ee/auth/callback` for the page
+- `my-status://signed-in` for the iPhone
+- `http://127.0.0.1/signed-in` for the Mac, on any port
+
+For the [API](API.md), `src/server/resources.ts` of my-auth lists `https://status.kawa.ee` as a resource of the owner.

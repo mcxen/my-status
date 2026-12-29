@@ -1,9 +1,9 @@
 _version: 2
 
 sign_in.about:
-  en: "Keeps the history of all your Health data on your own server. The status page shows only sleep, steps and exercise, and where you are to about 10 km."
-  zh: "把全部健康数据的历史存到你自己的服务器。状态页只显示睡眠、步数和锻炼，以及约 10 公里范围的位置。"
-  ja: "すべてのヘルスケアデータの履歴を自分のサーバーに保存します。ステータスページには、睡眠、歩数、エクササイズと、約10km単位の現在地だけを表示します。"
+  en: "Choose what your status page shows and say what you are doing. It also keeps the history of all your Health data on your own server; the page shows only sleep, steps and exercise, and where you are to about 10 km."
+  zh: "决定状态页显示什么，写一句你在做什么。全部健康数据的历史也会存到你自己的服务器，页面只显示睡眠、步数和锻炼，以及约 10 公里范围的位置。"
+  ja: "ステータスページに表示するものを選び、いましていることを書けます。すべてのヘルスケアデータの履歴も自分のサーバーに保存し、ページには睡眠、歩数、エクササイズと、約10km単位の現在地だけを表示します。"
 
 sign_in.start:
   en: "Sign in with my-auth"
@@ -34,11 +34,6 @@ sync.syncing:
   en: "Syncing"
   zh: "正在同步"
   ja: "同期中"
-
-sync.synced:
-  en: "Synced"
-  zh: "已同步"
-  ja: "同期しました"
 
 sync.signedOut:
   en: "Not signed in"
@@ -74,3 +69,123 @@ sync.unavailable:
   en: "Health is not available on this device"
   zh: "此设备没有健康数据"
   ja: "このデバイスではヘルスケアを利用できません"
+
+page.open:
+  en: "Open the page"
+  zh: "打开网页"
+  ja: "ページを開く"
+
+notice.title:
+  en: "Right now"
+  zh: "现在"
+  ja: "いま"
+
+notice.placeholder:
+  en: "What are you doing?"
+  zh: "在做什么？"
+  ja: "何をしていますか？"
+
+notice.publish:
+  en: "Publish"
+  zh: "发布"
+  ja: "公開"
+
+notice.remove:
+  en: "Take down"
+  zh: "撤下"
+  ja: "取り下げる"
+
+notice.until:
+  en: "Until %{time}"
+  zh: "到 %{time}"
+  ja: "%{time}まで"
+
+notice.until_removed:
+  en: "Until you take it down"
+  zh: "一直显示"
+  ja: "取り下げるまで"
+
+notice.preset.eating:
+  en: "Eating"
+  zh: "吃饭"
+  ja: "食事"
+
+notice.preset.out:
+  en: "Out"
+  zh: "外出"
+  ja: "外出"
+
+notice.preset.studying:
+  en: "Studying"
+  zh: "学习"
+  ja: "勉強"
+
+notice.preset.resting:
+  en: "Resting"
+  zh: "休息"
+  ja: "休憩"
+
+notice.span:
+  en: "How long"
+  zh: "显示多久"
+  ja: "表示する長さ"
+
+notice.span.hour:
+  en: "1 hour"
+  zh: "1 小时"
+  ja: "1時間"
+
+notice.span.today:
+  en: "Today"
+  zh: "今天"
+  ja: "今日"
+
+notice.span.always:
+  en: "Always"
+  zh: "一直"
+  ja: "ずっと"
+
+parts.title:
+  en: "On the page"
+  zh: "公开"
+  ja: "公開"
+
+parts.hidden:
+  en: "Hidden"
+  zh: "已隐藏"
+  ja: "非公開"
+
+parts.presence:
+  en: "Computer"
+  zh: "电脑"
+  ja: "パソコン"
+
+parts.place:
+  en: "Place"
+  zh: "位置"
+  ja: "場所"
+
+parts.health:
+  en: "Health"
+  zh: "健康"
+  ja: "ヘルスケア"
+
+parts.spending:
+  en: "Purchases"
+  zh: "消费"
+  ja: "支出"
+
+parts.quotas:
+  en: "Quotas"
+  zh: "额度"
+  ja: "利用枠"
+
+parts.balance:
+  en: "Balance"
+  zh: "余额"
+  ja: "残高"
+
+board.not_saved:
+  en: "Not saved. Try again"
+  zh: "没有保存，请重试"
+  ja: "保存できませんでした。もう一度お試しください"

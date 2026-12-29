@@ -21,6 +21,14 @@ mod phone {
     pub async fn sync() -> Result<SyncResult, String> {
         Ok(SyncResult::Unavailable)
     }
+
+    pub async fn read(_path: String) -> Result<String, String> {
+        Err("Not on a phone".into())
+    }
+
+    pub async fn write(_path: String, _body: String) -> Result<(), String> {
+        Err("Not on a phone".into())
+    }
 }
 
 use nsh_core::prelude::*;
@@ -44,7 +52,7 @@ pub enum SyncResult {
     Unavailable,
 }
 
-/// Uploads Health readings and the rough place of this phone.
+/// Uploads Health readings and the rough place of this phone, and speaks to the status page as its owner.
 #[module]
 pub struct PhoneSync;
 
@@ -68,6 +76,16 @@ impl PhoneSync {
     /// Uploads what changed since the last sync, and where the phone is.
     pub async fn sync() -> Result<SyncResult, String> {
         phone::sync().await
+    }
+
+    /// What an API route of the status page answers the owner, as JSON.
+    pub async fn read(path: String) -> Result<String, String> {
+        phone::read(path).await
+    }
+
+    /// Replaces what an API route of the status page holds with `body`, which is JSON.
+    pub async fn write(path: String, body: String) -> Result<(), String> {
+        phone::write(path, body).await
     }
 }
 

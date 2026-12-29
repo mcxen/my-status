@@ -18,6 +18,7 @@ export type IconName =
 	| "more"
 	| "next"
 	| "pound"
+	| "open"
 	| "previous"
 	| "purchases"
 	| "quotas"
@@ -29,6 +30,7 @@ export type IconName =
 	| "status"
 	| "steps"
 	| "sun"
+	| "sync"
 	| "user";
 
 export type IconColor = "foreground" | "muted-foreground" | "primary-foreground";

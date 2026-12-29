@@ -49,6 +49,19 @@ pub async fn sync() -> Result<SyncResult, String> {
     refresh_place(blocking_result(sync_now).await?).await
 }
 
+pub async fn read(path: String) -> Result<String, String> {
+    blocking_result(move || server()?.read(&path).map_err(|error| error.to_string())).await
+}
+
+pub async fn write(path: String, body: String) -> Result<(), String> {
+    blocking_result(move || server()?.write(&path, &body).map_err(|error| error.to_string())).await
+}
+
+fn server() -> Result<Server, String> {
+    let session = session::load()?.ok_or_else(|| SendError::SignedOut.to_string())?;
+    Server::new(SERVER, &session).map_err(|error| error.to_string())
+}
+
 async fn refresh_place(result: SyncResult) -> Result<SyncResult, String> {
     if result == SyncResult::Synced {
         run_on_main_thread(|| {

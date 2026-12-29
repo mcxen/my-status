@@ -2,6 +2,7 @@ mod date;
 mod feeds;
 mod health;
 mod ledger;
+mod notice;
 #[cfg(test)]
 mod openapi;
 mod place;
@@ -12,6 +13,7 @@ pub use date::*;
 pub use feeds::*;
 pub use health::*;
 pub use ledger::*;
+pub use notice::*;
 pub use place::*;
 pub use presence::*;
 pub use sign_in::*;
@@ -40,6 +42,7 @@ pub struct Problem {
 pub struct Status {
     pub presence: Option<PresenceState>,
     pub place: Option<Place>,
+    pub notice: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -58,6 +61,7 @@ pub enum Section {
 #[cfg_attr(test, derive(ts_rs::TS, utoipa::ToSchema), ts(export, export_to = "protocol.ts"))]
 pub struct Admin {
     pub hidden: BTreeSet<Section>,
+    pub notice: Option<Notice>,
     pub monzo: Monzo,
 }
 

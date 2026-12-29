@@ -17,6 +17,8 @@ const texts: Record<string, string[]> = {
 		"resets in 30 min",
 		"resets in 9 days",
 		"No answer",
+		"In the library",
+		"Out for lunch",
 		"−0.7%",
 	],
 	zh: ["不在电脑前", "在听", "开发者工具", "已暂停", "合计", "2 小时 10 分", "9 天后刷新", "没有返回"],

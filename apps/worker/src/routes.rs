@@ -31,6 +31,7 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
         .put_async("/api/presence", |req, ctx| owner(req, ctx, presence::put))
         .post_async("/api/presence/clear", |req, ctx| owner(req, ctx, presence::clear))
         .put_async("/api/place", |req, ctx| owner(req, ctx, status::put_place))
+        .put_async("/api/notice", |req, ctx| owner(req, ctx, status::put_notice))
         .put_async("/api/hidden", |req, ctx| owner(req, ctx, status::put_hidden))
         .get_async("/api/health/types", |req, ctx| owner(req, ctx, health::types))
         .get_async("/api/health/records", |req, ctx| owner(req, ctx, health::records))

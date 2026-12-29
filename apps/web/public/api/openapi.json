@@ -784,6 +784,72 @@
         ]
       }
     },
+    "/api/notice": {
+      "put": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Say what the owner is doing",
+        "operationId": "put_notice",
+        "requestBody": {
+          "description": "Null takes it down",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Notice"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Shown until its time, or until another one replaces it."
+          },
+          "400": {
+            "description": "The query or the body has another shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The token is missing, expired or not the owner's.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Empty, or longer than 60 characters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
     "/api/admin": {
       "get": {
         "tags": [
@@ -919,6 +985,16 @@
               "$ref": "#/components/schemas/Section"
             },
             "uniqueItems": true
+          },
+          "notice": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Notice"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "monzo": {
             "$ref": "#/components/schemas/Monzo"
@@ -1471,6 +1547,27 @@
           "unapproved",
           "connected"
         ]
+      },
+      "Notice": {
+        "type": "object",
+        "description": "What the owner says they are doing, in their own words.",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "until": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Unix milliseconds. `None` shows it until it is taken down."
+          }
+        },
+        "additionalProperties": false
       },
       "Place": {
         "type": "object",
@@ -2057,6 +2154,12 @@
               {
                 "type": "null"
               }
+            ]
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
             ]
           }
         }

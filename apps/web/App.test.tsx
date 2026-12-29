@@ -29,6 +29,7 @@ const status: Status = {
 		},
 	},
 	place: { latitude: 51.5, longitude: -0.1 },
+	notice: "In the library",
 };
 
 const history: HealthHistory = {
@@ -52,7 +53,7 @@ const history: HealthHistory = {
 	],
 };
 
-const admin: Admin = { hidden: ["spending"], monzo: "disconnected" };
+const admin: Admin = { hidden: ["spending"], notice: null, monzo: "disconnected" };
 
 const entries: Entry[] = [
 	{
@@ -126,6 +127,7 @@ const visitor = {
 test("visitor", async () => {
 	const app = await open("./App.tsx", { network: visitor });
 	await app.waitFor("Ghostty");
+	await app.waitFor("In the library");
 	await app.waitFor("label:Place, London");
 	for (const text of [
 		"4,000",

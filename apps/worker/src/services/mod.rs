@@ -10,13 +10,13 @@ use worker::Request;
 use crate::{
     account,
     answer::{Refusal, Reply, private, public},
-    http,
+    clock, http,
     routes::Context,
     store::{Settings, Store},
 };
 
 pub async fn map(req: Request, ctx: Context) -> Reply {
-    let Settings { hidden, place } = Store::new(&ctx.env)?.settings().await?;
+    let Settings { hidden, place, .. } = Store::new(&ctx.env)?.settings(clock::now()).await?;
     let Some(place) = place.filter(|_| !hidden.contains(&Section::Place)) else {
         return public(&None::<PlaceMap>);
     };

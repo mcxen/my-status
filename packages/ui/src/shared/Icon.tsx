@@ -14,6 +14,7 @@ import {
 	Copy,
 	Database,
 	Dumbbell,
+	ExternalLink,
 	Eye,
 	EyeOff,
 	Footprints,
@@ -27,6 +28,7 @@ import {
 	Moon,
 	PoundSterling,
 	ReceiptText,
+	RefreshCw,
 	Settings,
 	ShoppingBag,
 	Sun,
@@ -56,6 +58,7 @@ const icons: Record<IconName, IconNode> = {
 	moon: Moon,
 	more: ChevronDown,
 	next: ChevronRight,
+	open: ExternalLink,
 	pound: PoundSterling,
 	previous: ChevronLeft,
 	purchases: ShoppingBag,
@@ -68,6 +71,7 @@ const icons: Record<IconName, IconNode> = {
 	status: CircleCheck,
 	steps: Footprints,
 	sun: Sun,
+	sync: RefreshCw,
 	user: UserRound,
 };
 

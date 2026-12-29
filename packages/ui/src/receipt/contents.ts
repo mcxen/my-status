@@ -18,8 +18,6 @@ import { spendingCategories } from "../spending/groups";
 import type {
 	HealthHistory,
 	HealthMetric,
-	PlaceMap,
-	PresenceProjection,
 	Quota,
 	Quotas,
 	Rates,
@@ -45,8 +43,8 @@ export function receiptOf(period: ReceiptPeriod, source: ReceiptSource): Receipt
 	const now = Date.now();
 	const today = localDate(now);
 	const first = firstDay(period, today);
-	const { presence, map, history, spending, quotas, rates } = source;
-	const sections = [nowSection(presence, map)];
+	const { history, spending, quotas, rates } = source;
+	const sections = [nowSection(source)];
 	if (history !== null)
 		sections.push({
 			title: t("status.health.title"),
@@ -69,8 +67,9 @@ export function receiptOf(period: ReceiptPeriod, source: ReceiptSource): Receipt
 	};
 }
 
-function nowSection(presence: PresenceProjection | null, map: PlaceMap | null): ReceiptSection {
+function nowSection({ presence, notice, map }: ReceiptSource): ReceiptSection {
 	const rows: ReceiptRow[] = [];
+	if (notice !== null) rows.push({ name: t("status.notice"), value: notice });
 	if (presence === null) rows.push({ name: "Mac mini M4", value: t("status.presence.away") });
 	else {
 		const { application, media, load } = presence;

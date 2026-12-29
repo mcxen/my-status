@@ -2,7 +2,7 @@
 
 export type Activity = { key: AppCategory | null, customLabel: string | null, };
 
-export type Admin = { hidden: Array<Section>, monzo: Monzo, };
+export type Admin = { hidden: Array<Section>, notice: Notice | null, monzo: Monzo, };
 
 export type AppCategory = "public.app-category.action-games" | "public.app-category.adventure-games" | "public.app-category.arcade-games" | "public.app-category.board-games" | "public.app-category.business" | "public.app-category.card-games" | "public.app-category.casino-games" | "public.app-category.developer-tools" | "public.app-category.dice-games" | "public.app-category.education" | "public.app-category.educational-games" | "public.app-category.entertainment" | "public.app-category.family-games" | "public.app-category.finance" | "public.app-category.games" | "public.app-category.graphics-design" | "public.app-category.healthcare-fitness" | "public.app-category.kids-games" | "public.app-category.lifestyle" | "public.app-category.medical" | "public.app-category.music" | "public.app-category.music-games" | "public.app-category.news" | "public.app-category.photography" | "public.app-category.productivity" | "public.app-category.puzzle-games" | "public.app-category.racing-games" | "public.app-category.reference" | "public.app-category.role-playing-games" | "public.app-category.simulation-games" | "public.app-category.social-networking" | "public.app-category.sports" | "public.app-category.sports-games" | "public.app-category.strategy-games" | "public.app-category.travel" | "public.app-category.trivia-games" | "public.app-category.utilities" | "public.app-category.video" | "public.app-category.weather" | "public.app-category.word-games";
 
@@ -79,6 +79,15 @@ export type MonthSpending = { start: CalendarDate, categories: Array<CategorySpe
 export type Monzo = "disconnected" | "unapproved" | "connected";
 
 /**
+ * What the owner says they are doing, in their own words.
+ */
+export type Notice = { text: string, 
+/**
+ * Unix milliseconds. `None` shows it until it is taken down.
+ */
+until: number | null, };
+
+/**
  * The middle of the cell the owner is in: 0.1 degrees each way, which is 11 km from north to south
  * and 7 km from west to east in England.
  */
@@ -153,7 +162,7 @@ export type SpendingDay = { date: CalendarDate, categories: Array<CategoryCount>
  */
 export type Statistics = { sum: number, } | { average: number, minimum: number, maximum: number, };
 
-export type Status = { presence: PresenceState | null, place: Place | null, };
+export type Status = { presence: PresenceState | null, place: Place | null, notice: string | null, };
 
 /**
  * In bytes.

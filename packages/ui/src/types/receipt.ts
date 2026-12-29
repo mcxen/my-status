@@ -13,6 +13,7 @@ export type ReceiptPeriod = "day" | "week" | "month";
 /** Only what everyone can read, so a receipt says no more than the page. */
 export type ReceiptSource = {
 	presence: PresenceProjection | null;
+	notice: string | null;
 	map: PlaceMap | null;
 	history: HealthHistory | null;
 	spending: Spending | null;

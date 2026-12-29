@@ -1,13 +1,11 @@
 import { type JSX, openUrl, signal, Text, View } from "nsh";
 import { Switch } from "nsh/base";
 import { t } from "nsh/i18n";
-import { type Admin, Card, type Section } from "my-status-ui";
+import { type Admin, Card, type Section, sections } from "my-status-ui";
 import { request } from "../api";
 import { SignInLink } from "../shell/navigation";
 import type { Access } from "../types";
 import { buttonClass, TextButton } from "../shell/TextButton";
-
-const sections: Section[] = ["presence", "place", "health", "spending", "quotas", "balance"];
 
 export function SettingsPage(props: { admin: Admin | null; access: Access | null; onChange: () => void }) {
 	return (

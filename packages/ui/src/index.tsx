@@ -2,7 +2,8 @@ import "./translations";
 
 export { DayCalendar } from "./calendar/DayCalendar";
 export { Health } from "./health/Health";
-export { healthSeries } from "./health/series";
+export { healthSeries, latestReading } from "./health/series";
+export { songLabel } from "./now/labels";
 export { Now, NowFigures } from "./now/Now";
 export { ShareReceipt } from "./receipt/ShareReceipt";
 export { PoundRates } from "./services/PoundRates";
@@ -25,10 +26,12 @@ export {
 	timeLabel,
 } from "./shared/format";
 export { Icon } from "./shared/Icon";
+export { Choices } from "./shared/Choices";
 export { Hint, IconButton, iconButtonClass } from "./shared/IconButton";
 export { Swatch } from "./shared/Swatch";
 export { GroupLegend } from "./spending/GroupLegend";
 export { groupParts, spendingCategories, toneOf } from "./spending/groups";
 export { Purchases } from "./spending/Purchases";
+export { sections } from "./status/sections";
 export { StatusTable } from "./status/StatusTable";
 export type * from "./types";

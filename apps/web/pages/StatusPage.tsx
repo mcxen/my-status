@@ -72,6 +72,10 @@ export function StatusPage(props: {
 		const { projection } = current.presence;
 		return status.error() && Date.parse(projection.expiresAt) <= Date.now() ? null : projection;
 	};
+	const notice = () => {
+		const current = status();
+		return current === undefined ? null : current.notice;
+	};
 	const measured = computed(() => {
 		const history = health();
 		return history ? healthSeries(history) : [];
@@ -95,7 +99,7 @@ export function StatusPage(props: {
 		<View class="gap-4">
 			<View class="flex-row flex-wrap items-start justify-between gap-4">
 				<View class="shrink">
-					<Now presence={presence()} note={note()} />
+					<Now presence={presence()} notice={notice()} note={note()} />
 				</View>
 				<NowFigures map={known(map())} />
 			</View>
@@ -128,6 +132,7 @@ export function StatusPage(props: {
 				open={props.panel === "receipt"}
 				source={{
 					presence: presence(),
+					notice: notice(),
 					map: known(map()),
 					history: known(health()),
 					spending: known(purchases()),

@@ -141,7 +141,9 @@ mount(() => (
 			<Button onPress={() => sharing.set(true)}>
 				<Text class="text-foreground">Share</Text>
 			</Button>
-			<Each of={presences}>{(presence) => <Now presence={presence()} note="12:00" />}</Each>
+			<Each of={presences}>{(presence) => <Now presence={presence()} notice={null} note="12:00" />}</Each>
+			<Now presence={presences[1]} notice="In the library" note="12:00" />
+			<Now presence={null} notice="Out for lunch" note="12:00" />
 			<NowFigures map={map} />
 			<StatusTable
 				source={{
@@ -183,6 +185,7 @@ mount(() => (
 			open={sharing()}
 			source={{
 				presence: presences[0],
+				notice: "In the library",
 				map,
 				history: histories[0],
 				spending: purchases[0],

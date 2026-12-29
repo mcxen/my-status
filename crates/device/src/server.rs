@@ -58,6 +58,19 @@ impl Server {
         self.send("PUT", "/api/place", &place)
     }
 
+    /// The answer of an API route, as JSON.
+    pub fn read(&self, path: &str) -> Result<String, SendError> {
+        let request = self.agent.get(format!("{}{path}", self.origin));
+        let answer = accepted(request.header("authorization", &self.authorization).call());
+        answer?.body_mut().read_to_string().map_err(|_| SendError::Unreachable)
+    }
+
+    /// Replaces what an API route holds with `body`, which is JSON.
+    pub fn write(&self, path: &str, body: &str) -> Result<(), SendError> {
+        let request = self.agent.put(format!("{}{path}", self.origin)).content_type("application/json");
+        accepted(request.header("authorization", &self.authorization).send(body)).map(drop)
+    }
+
     fn send(&self, method: &str, path: &str, body: &impl Serialize) -> Result<(), SendError> {
         let url = format!("{}{path}", self.origin);
         let request = if method == "PUT" { self.agent.put(url) } else { self.agent.post(url) };
@@ -164,6 +177,17 @@ mod tests {
         ] {
             assert_eq!(answer(status).0, Err(error));
         }
+    }
+
+    #[test]
+    fn json() {
+        let (sent, request) = serve("204 No Content\r\n\r\n", |origin| {
+            Server::new(origin, "secret").unwrap().write("/api/notice", r#"{"text":"Out"}"#)
+        });
+        assert_eq!(sent, Ok(()));
+        assert!(request.starts_with("PUT /api/notice HTTP/1.1"));
+        assert!(request.contains("authorization: Bearer secret"));
+        assert!(request.ends_with(r#"{"text":"Out"}"#));
     }
 
     #[test]

@@ -19,6 +19,7 @@ export type TextKey =
 	| `status.sleep.${SleepStage | "title" | "average" | "start"}`
 	| `status.load.${"memory" | "disk"}`
 	| "status.place.near"
+	| "status.notice"
 	| `status.quotas.${QuotaPeriod | "title" | "missing"}`
 	| "status.rates.title"
 	| `status.spending.${"title" | "none" | "daily" | "share" | "total"}`

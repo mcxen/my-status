@@ -298,7 +298,7 @@ impl Icon {
     }
 }
 
-fn text(value: &str, limit: usize) -> Result<(), Refused> {
+pub(crate) fn text(value: &str, limit: usize) -> Result<(), Refused> {
     if value.is_empty()
         || value.trim() != value
         || value.chars().count() > limit

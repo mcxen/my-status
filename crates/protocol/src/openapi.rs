@@ -21,7 +21,7 @@ const DOCUMENT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/web/publ
     servers((url = "https://status.kawa.ee")),
     paths(
         status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records, ledger, spending,
-        put_presence, clear_presence, put_place, admin, put_hidden
+        put_presence, clear_presence, put_place, put_notice, admin, put_hidden
     ),
     tags(
         (name = "public", description = "Open to anyone, from any site"),
@@ -189,6 +189,17 @@ fn clear_presence() {}
     )
 )]
 fn put_place() {}
+
+/// Say what the owner is doing
+#[utoipa::path(put, path = "/api/notice", tag = "owner", security(("bearer" = [])),
+    request_body(content = Option<Notice>, description = "Null takes it down"),
+    responses(
+        (status = 204, description = "Shown until its time, or until another one replaces it."),
+        (status = 422, description = "Empty, or longer than 60 characters.", body = Problem),
+        Refusals
+    )
+)]
+fn put_notice() {}
 
 /// The owner's settings
 #[utoipa::path(get, path = "/api/admin", tag = "owner", security((), ("bearer" = [])), responses(

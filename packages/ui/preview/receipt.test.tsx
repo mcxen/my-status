@@ -26,8 +26,20 @@ test("receipt before the first reading of the day", () => {
 			},
 		],
 	};
-	const source = { presence: null, map: null, history, spending: null, quotas: null, rates: null };
-	const [, health] = receiptOf("day", source).sections;
+	const source = {
+		presence: null,
+		notice: "In the library",
+		map: null,
+		history,
+		spending: null,
+		quotas: null,
+		rates: null,
+	};
+	const [now, health] = receiptOf("day", source).sections;
+	expect(now.rows).toEqual([
+		{ name: "Doing", value: "In the library" },
+		{ name: "Mac mini M4", value: "Away from the computer" },
+	]);
 	expect(health.rows).toEqual([
 		{ name: "Sleep Yesterday", value: "7 h" },
 		{ name: "Steps Yesterday", value: "2,200" },

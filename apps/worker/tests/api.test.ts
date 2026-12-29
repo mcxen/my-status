@@ -48,7 +48,7 @@ afterAll(async () => {
 beforeEach(async () => {
 	feeds.decisions = [];
 	await worker.sql(
-		"DELETE FROM health_quantity; DELETE FROM health_category; DELETE FROM ledger; DELETE FROM hidden; DELETE FROM monzo; DELETE FROM monzo_sign_in;",
+		"DELETE FROM health_quantity; DELETE FROM health_category; DELETE FROM ledger; DELETE FROM hidden; DELETE FROM notice; DELETE FROM monzo; DELETE FROM monzo_sign_in;",
 	);
 	await clear();
 	Object.assign(bank, {
@@ -250,7 +250,7 @@ test("late settlement", async () => {
 });
 
 test("empty page", async () => {
-	expect(await status()).toEqual({ presence: { projection: null }, place: null });
+	expect(await status()).toEqual({ presence: { projection: null }, place: null, notice: null });
 	expect(await purchases()).toBeNull();
 });
 
@@ -289,7 +289,11 @@ test("sign-in and sign-out", async () => {
 	const [cookie] = response.headers.getSetCookie();
 	for (const flag of ["HttpOnly", "Secure", "SameSite=Lax"]) expect(cookie).toContain(flag);
 	const browser = cookies(response);
-	expect(await (await get("/api/admin", browser)).json()).toEqual({ hidden: [], monzo: "disconnected" });
+	expect(await (await get("/api/admin", browser)).json()).toEqual({
+		hidden: [],
+		notice: null,
+		monzo: "disconnected",
+	});
 	await send("POST", "/auth/sign-out", browser, null);
 	expect(await (await get("/api/admin", browser)).json()).toBeNull();
 	expect(await (await get("/api/admin", owner)).json()).not.toBeNull();
@@ -368,6 +372,23 @@ test("place", async () => {
 	expect(await place()).toBeNull();
 });
 
+test("notice", async () => {
+	const notice = async () => (await status()).notice;
+	const later = Date.now() + 60_000;
+	expect((await send("PUT", "/api/notice", NOBODY, { text: "Out", until: null })).status).toBe(401);
+	expect((await send("PUT", "/api/notice", device, { text: "Out", until: null })).status).toBe(204);
+	expect(await notice()).toBe("Out");
+	await send("PUT", "/api/notice", device, { text: "在图书馆", until: later });
+	expect(await notice()).toBe("在图书馆");
+	expect((await admin()).notice).toEqual({ text: "在图书馆", until: later });
+	await send("PUT", "/api/notice", device, { text: "Out", until: Date.now() - 1 });
+	expect(await notice()).toBeNull();
+	expect((await admin()).notice).toBeNull();
+	await send("PUT", "/api/notice", device, { text: "Out", until: null });
+	await send("PUT", "/api/notice", device, null);
+	expect(await notice()).toBeNull();
+});
+
 test("refused bodies", async () => {
 	const meta = { sequence: sequence + 1 };
 	const refused: [string, Headers, Json, number][] = [
@@ -376,6 +397,7 @@ test("refused bodies", async () => {
 		["/api/presence", device, { meta, data: { ...snapshot, media: "a".repeat(20_000) } }, 413],
 		["/api/presence", device, { meta, data: { ...snapshot, availability: "idle" } }, 422],
 		["/api/hidden", owner, ["everything"], 400],
+		["/api/notice", device, { text: " ", until: null }, 422],
 		["/api/health/records", device, { days: [] }, 422],
 		["/api/health/records", device, { days: [{ date: day(0), heartRate: 60 }] }, 400],
 		["/api/health/records", device, { days: [record(day(0), { HeartRate: { sum: 60 } })] }, 422],
@@ -383,7 +405,7 @@ test("refused bodies", async () => {
 	for (const [path, key, body, code] of refused) {
 		expect((await send("PUT", path, key, body)).status, path).toBe(code);
 	}
-	expect(await status()).toEqual({ presence: { projection: null }, place: null });
+	expect(await status()).toEqual({ presence: { projection: null }, place: null, notice: null });
 	expect(await purchases()).toBeNull();
 });
 
