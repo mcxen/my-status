@@ -67,7 +67,7 @@ function measureRow({ name, read, label }: Measure, days: HealthRecord[], months
 	const latest = known.pop();
 	if (latest === undefined) return [];
 	const readings = [...known, latest];
-	const meanWhere = (included: (date: string) => boolean) => {
+	const periodMean = (included: (date: string) => boolean) => {
 		const mean = meanOf(readings.filter(({ date }) => included(date)).map(({ value }) => value));
 		return mean === null ? missing : label(mean);
 	};
@@ -79,9 +79,9 @@ function measureRow({ name, read, label }: Measure, days: HealthRecord[], months
 			tone: null,
 			values: [
 				label(latest.value),
-				meanWhere((date) => date >= week),
-				meanWhere((date) => date >= month),
-				...months.map((start) => meanWhere((date) => date.startsWith(start))),
+				periodMean((date) => date >= week),
+				periodMean((date) => date >= month),
+				...months.map((start) => periodMean((date) => date.startsWith(start))),
 			],
 		},
 	];

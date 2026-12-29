@@ -30,7 +30,7 @@ function App() {
 		await refresh();
 		return result;
 	};
-	const runByHand = async (action: () => Promise<SyncResult>) => {
+	const manualRun = async (action: () => Promise<SyncResult>) => {
 		const result = await run(action);
 		Haptics.notification(result === "synced" ? "success" : "error");
 	};
@@ -85,7 +85,7 @@ function App() {
 						icon="sync"
 						label={t("sync.start")}
 						onPress={() => {
-							if (!syncing()) void runByHand(() => PhoneSync.sync());
+							if (!syncing()) void manualRun(() => PhoneSync.sync());
 						}}
 					/>
 				</If>
@@ -95,7 +95,7 @@ function App() {
 				<Board round={round()} />
 			</If>
 			<If when={signedIn() === false}>
-				<SignIn note={note()} busy={syncing()} onSignIn={() => void runByHand(() => PhoneSync.signIn())} />
+				<SignIn note={note()} busy={syncing()} onSignIn={() => void manualRun(() => PhoneSync.signIn())} />
 			</If>
 		</Scroll>
 	);

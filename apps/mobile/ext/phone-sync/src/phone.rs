@@ -74,7 +74,7 @@ async fn refresh_place(result: SyncResult) -> Result<SyncResult, String> {
     Ok(result)
 }
 
-pub fn sync_in_background() {
+pub fn background_sync() {
     on_application_event(|event| {
         if let ApplicationEvent::Launched { .. } = event
             && session::load().is_ok_and(|session| session.is_some())

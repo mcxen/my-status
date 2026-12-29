@@ -37,7 +37,7 @@ use nsh_core::prelude::*;
 fn native(registry: &mut Registry) {
     registry.module::<PhoneSync>();
     #[cfg(target_os = "ios")]
-    phone::sync_in_background();
+    phone::background_sync();
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PropEnum)]

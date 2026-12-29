@@ -57,7 +57,7 @@ impl Store {
             .results()
     }
 
-    pub async fn last_date_before_monzo(&self) -> Result<Option<CalendarDate>> {
+    pub async fn last_covered_date(&self) -> Result<Option<CalendarDate>> {
         self.0
             .prepare("SELECT max(date) AS date FROM ledger WHERE source <> 'monzo'")
             .first(Some("date"))

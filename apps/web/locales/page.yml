@@ -46,9 +46,9 @@ page.sign_in:
   ja: "ログイン"
 
 page.share:
-  en: "Share a receipt"
+  en: "Receipt"
   zh: "小票"
-  ja: "レシートを共有"
+  ja: "レシート"
 
 page.settings_title:
   en: "Settings – Pleasure1234's status"

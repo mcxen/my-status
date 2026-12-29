@@ -40,14 +40,14 @@ fn callback(listener: &TcpListener) -> io::Result<(String, TcpStream)> {
         let mut line = String::new();
         let read = BufReader::new((&stream).take(REQUEST_LIMIT)).read_line(&mut line);
         if read.is_ok()
-            && let Some(path) = signed_in_path(&line)
+            && let Some(path) = callback_path(&line)
         {
             return Ok((path.into(), stream));
         }
     }
 }
 
-fn signed_in_path(line: &str) -> Option<&str> {
+fn callback_path(line: &str) -> Option<&str> {
     let path = line.strip_prefix("GET ")?.split(' ').next()?;
     path.starts_with("/signed-in?").then_some(path)
 }

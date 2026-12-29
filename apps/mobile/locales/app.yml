@@ -101,9 +101,9 @@ notice.until:
   ja: "%{time}まで"
 
 notice.until_removed:
-  en: "Until you take it down"
-  zh: "一直显示"
-  ja: "取り下げるまで"
+  en: "No end time"
+  zh: "不限时间"
+  ja: "終了時刻なし"
 
 notice.preset.eating:
   en: "Eating"
@@ -126,9 +126,9 @@ notice.preset.resting:
   ja: "休憩"
 
 notice.span:
-  en: "How long"
-  zh: "显示多久"
-  ja: "表示する長さ"
+  en: "Duration"
+  zh: "显示时长"
+  ja: "表示時間"
 
 notice.span.hour:
   en: "1 hour"

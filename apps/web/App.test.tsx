@@ -183,9 +183,9 @@ test("owner", async () => {
 test("settings", async () => {
 	const app = await open("./App.tsx", { network: signedIn });
 	await app.press("label:Settings");
-	await app.press("label:Show health");
+	await app.press("label:Health");
 	await app.waitFor("That did not work. Try again");
-	await app.waitFor("Monzo is not connected");
+	await app.waitFor("Monzo not connected");
 });
 
 test("calendar", async () => {
@@ -202,7 +202,7 @@ test("calendar", async () => {
 test("sharing", async () => {
 	const app = await open("./App.tsx", { network: visitor });
 	await app.waitFor("4,000");
-	await app.press("label:Share a receipt");
+	await app.press("label:Receipt");
 	await app.waitFor("This month");
 	await app.press("label:Close");
 	expect(app.texts()).not.toContain("This month");
@@ -216,7 +216,7 @@ test("unreachable server", async () => {
 test("about page", async () => {
 	const app = await open("./App.tsx", { network: visitor });
 	await app.press("label:About");
-	await app.waitFor("What it never shows");
+	await app.waitFor("Never shown");
 	await app.press("Pleasure1234");
 	await app.waitFor("Ghostty");
 });

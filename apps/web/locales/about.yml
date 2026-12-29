@@ -36,12 +36,12 @@ about.bank.text:
   ja: "直近4週間の買い物の件数を分類ごとに表示します。"
 
 about.kept.title:
-  en: "What it never shows"
-  zh: "不会显示的内容"
-  ja: "表示しないもの"
+  en: "Never shown"
+  zh: "不公开的内容"
+  ja: "非公開の内容"
 
 about.kept.place:
-  en: "My exact position, or where I have been"
+  en: "Exact position and past places"
   zh: "准确位置和去过的地方"
   ja: "正確な位置と行った場所"
 
@@ -51,14 +51,14 @@ about.kept.titles:
   ja: "ウィンドウのタイトル、メッセージ、ファイル名"
 
 about.kept.sites:
-  en: "Addresses of the pages I read"
-  zh: "我浏览的网址"
-  ja: "閲覧しているページのアドレス"
+  en: "Page addresses"
+  zh: "浏览的网址"
+  ja: "閲覧したページのURL"
 
 about.kept.bedtime:
-  en: "When I went to bed or woke up"
-  zh: "入睡和起床的时间"
-  ja: "寝た時刻と起きた時刻"
+  en: "Bedtime and wake-up time"
+  zh: "入睡和起床时间"
+  ja: "就寝と起床の時刻"
 
 about.kept.amounts:
   en: "Amounts and shops"
@@ -71,6 +71,6 @@ about.built:
   ja: "Rust、Cloudflare Workers、NSHで作りました"
 
 about.sources:
-  en: "Where it comes from"
-  zh: "数据从哪里来"
+  en: "Data sources"
+  zh: "数据来源"
   ja: "データの出どころ"

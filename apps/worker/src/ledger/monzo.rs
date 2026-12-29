@@ -214,7 +214,7 @@ async fn register_webhook(env: &Env, store: &Store, access: &str, account: &Acco
 async fn import(env: &Env, store: &Store, access: &str, synced_at: Option<i64>) -> Result<Vec<Account>> {
     let started = clock::now();
     let since = synced_at.map_or(started - FIRST_IMPORT, |at| at - OVERLAP);
-    let covered = store.last_date_before_monzo().await?;
+    let covered = store.last_covered_date().await?;
     let accounts = match get::<Accounts>(env, access, "/accounts?account_type=uk_retail").await? {
         Answer::Ok(list) => list.accounts,
         Answer::Unapproved => {

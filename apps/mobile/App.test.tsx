@@ -107,7 +107,7 @@ test("notice", async () => {
 	await app.waitFor("Eating");
 	await app.press("Always");
 	await app.press("Eating");
-	await app.waitFor("Until you take it down");
+	await app.waitFor("No end time");
 	await app.press("label:Take down");
 	await app.waitFor("Studying");
 	await app.type("label:Right now", " In the library ");

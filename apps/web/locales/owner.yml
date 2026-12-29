@@ -26,39 +26,39 @@ owner.settings:
   ja: "設定"
 
 owner.show.presence:
-  en: "Show presence"
+  en: "Presence"
   zh: "状态"
-  ja: "在席状況を公開"
+  ja: "在席状況"
 
 owner.show.place:
-  en: "Show place"
+  en: "Place"
   zh: "位置"
-  ja: "場所を表示"
+  ja: "場所"
 
 owner.show.health:
-  en: "Show health"
+  en: "Health"
   zh: "健康"
-  ja: "ヘルスケアを公開"
+  ja: "健康"
 
 owner.show.spending:
-  en: "Show spending"
+  en: "Purchases"
   zh: "消费"
-  ja: "支出の件数を公開"
+  ja: "支出"
 
 owner.show.quotas:
-  en: "Show quotas"
+  en: "Quotas"
   zh: "额度"
-  ja: "利用枠を公開"
+  ja: "利用枠"
 
 owner.show.balance:
-  en: "Show DeepSeek balance"
+  en: "DeepSeek balance"
   zh: "DeepSeek 余额"
-  ja: "DeepSeekの残高を公開"
+  ja: "DeepSeekの残高"
 
 owner.monzo.disconnected:
-  en: "Monzo is not connected"
+  en: "Monzo not connected"
   zh: "Monzo 未连接"
-  ja: "Monzoは未接続です"
+  ja: "Monzo未接続"
 
 owner.monzo.unapproved:
   en: "Approve access in the Monzo app"
@@ -66,9 +66,9 @@ owner.monzo.unapproved:
   ja: "Monzoアプリでアクセスを承認してください"
 
 owner.monzo.connected:
-  en: "Monzo is connected"
+  en: "Monzo connected"
   zh: "Monzo 已连接"
-  ja: "Monzoに接続済み"
+  ja: "Monzo接続済み"
 
 owner.connect:
   en: "Connect"
@@ -101,14 +101,14 @@ owner.months:
   ja: "月ごとの支出"
 
 owner.private:
-  en: "Only you see the locked ones"
-  zh: "带锁的仅自己可见"
-  ja: "鍵付きは自分だけに表示"
+  en: "Private cards"
+  zh: "私有卡片"
+  ja: "非公開カード"
 
 owner.public:
-  en: "What everyone sees"
+  en: "Public"
   zh: "公开"
-  ja: "公開する内容"
+  ja: "公開"
 
 owner.accounts:
   en: "Accounts"
