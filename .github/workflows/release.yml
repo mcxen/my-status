@@ -28,7 +28,7 @@ jobs:
           name: mac
           path: my-status-mac-universal.tar.gz
   ios:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 45
     continue-on-error: true
     steps:
