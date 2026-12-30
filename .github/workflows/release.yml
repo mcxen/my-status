@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -27,7 +27,7 @@ jobs:
           name: mac
           path: my-status-mac-universal.tar.gz
   ios:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
