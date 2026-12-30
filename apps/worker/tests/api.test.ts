@@ -635,7 +635,7 @@ test("Monzo webhook", async () => {
 	await importTransactions();
 	expect(bank.webhooks).toHaveLength(1);
 	const { origin, pathname } = new URL(String(bank.webhooks[0]));
-	expect(origin).toBe("https://status.kawa.ee");
+	expect(origin).toBe("https://my-status.imsalt.workers.dev");
 	bank.transactions = [transaction];
 	expect((await send("POST", "/monzo/webhook/guess", NOBODY, null)).status).toBe(404);
 	expect(await ledger()).toEqual([]);

@@ -8,7 +8,7 @@ use std::env;
 use std::error::Error;
 use std::process::ExitCode;
 
-const SERVER: &str = "https://status.kawa.ee";
+const SERVER: &str = "https://my-status.imsalt.workers.dev";
 
 const USAGE: &str = "\
 Tells the status page which listed app, site and song are in use on this Mac.

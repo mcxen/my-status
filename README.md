@@ -1,6 +1,6 @@
 # my-status
 
-What I am doing now, without the details: [status.kawa.ee](https://status.kawa.ee)
+What I am doing now, without the details: [my-status.imsalt.workers.dev](https://my-status.imsalt.workers.dev)
 
 - **Now**: the app, site and song on my Mac, only from a list I choose, and how busy it is
 - **Notice**: a line I write on my phone, for an hour, for today or for good

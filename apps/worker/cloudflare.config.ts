@@ -31,8 +31,7 @@ export default defineConfig((ctx) => {
 			name: "my-status",
 			compatibilityDate: "2026-12-01",
 			entrypoint: ctx.mode === "test" ? "./tests/entry.js" : "./build/index.js",
-			domains: ["status.kawa.ee"],
-			workersDev: false,
+			workersDev: true,
 			previewUrls: false,
 			assets: {
 				runWorkerFirst: ["/api/*", "!/api/openapi.json", "/monzo/*", "/auth/*"],
@@ -43,7 +42,7 @@ export default defineConfig((ctx) => {
 				ASSETS: bindings.assets(),
 				DB: bindings.d1({ name: "my-status" }),
 				LIVE: bindings.durableObject({ exportName: "Live", worker: "my-status" }),
-				TIMEZONE: bindings.text("Europe/London"),
+				TIMEZONE: bindings.text("Asia/Shanghai"),
 				AUTH: bindings.text(services.auth),
 				OWNER_ID: bindings.text("H28WOLHjZncQc43RDsdqapZN1CuP5war"),
 				MONZO_API: bindings.text(services.monzoApi),

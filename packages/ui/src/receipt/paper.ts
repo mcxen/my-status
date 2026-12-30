@@ -38,7 +38,7 @@ function linesOf({ number, printed, dates, sections, steps, night }: Receipt): L
 	return [
 		space(26),
 		tall("PLEASURE1234", "center", 24),
-		words("status.kawa.ee"),
+		words("my-status.imsalt.workers.dev"),
 		space(10),
 		row({ name: `NO.${number}`, value: "" }),
 		row({ name: printed, value: dates }),

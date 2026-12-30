@@ -47,6 +47,7 @@ pub async fn run(req: Request, env: Env, runtime: worker::Context) -> Result<Res
         .get_async("/auth/callback", |req, ctx| answer(account::finish_sign_in(req, ctx)))
         .get_async("/auth/device", |req, ctx| answer(account::device_sign_in(req, ctx)))
         .post_async("/auth/device", |req, ctx| answer(account::open_device_session(req, ctx)))
+        .post_async("/auth/passphrase", |req, ctx| answer(account::passphrase_sign_in(req, ctx)))
         .post_async("/auth/sign-out", |req, ctx| answer(account::sign_out(req, ctx)))
         .or_else_any_method_async("/*path", missing)
         .run(req, env)

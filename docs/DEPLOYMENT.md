@@ -1,6 +1,6 @@
 # Deployment
 
-The Worker `my-status` serves `status.kawa.ee`. Workers Builds tests, builds and deploys every push to `main`. `pnpm run build && pnpm run deploy` does the same from a Mac. The first deploy creates the D1 database.
+The Worker `my-status` serves `my-status.imsalt.workers.dev`. Workers Builds tests, builds and deploys every push to `main`. `pnpm run build && pnpm run deploy` does the same from a Mac. The first deploy creates the D1 database.
 
 `.github/workflows/gitea-sync.yml` copies every push to Gitea with the organization secret `GITEA_TOKEN`.
 
@@ -25,7 +25,7 @@ Set them with `cf workers secrets update --worker my-status --type secret_text <
 | Secret                                   | From                                                                                                                            |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `CF_AIG_TOKEN`                           | A token of the AI Gateway `default` with the right to run requests. For quotas and the balance                                  |
-| `MONZO_CLIENT_ID`, `MONZO_CLIENT_SECRET` | A confidential client at [developers.monzo.com](https://developers.monzo.com), redirect `https://status.kawa.ee/monzo/callback` |
+| `MONZO_CLIENT_ID`, `MONZO_CLIENT_SECRET` | A confidential client at [developers.monzo.com](https://developers.monzo.com), redirect `https://my-status.imsalt.workers.dev/monzo/callback` |
 
 The gateway keeps the keys of DeepSeek, `custom-opencode` and `custom-commandcode-api` in Provider Keys. Jev needs no key: the `AI` binding pays it from the account.
 
@@ -47,8 +47,8 @@ macOS asks for Chrome. The song needs no permission, but its interface is privat
 
 my-auth has this site as the public PKCE client `my-status` in `oauthClient`, with three redirects:
 
-- `https://status.kawa.ee/auth/callback` for the page
+- `https://my-status.imsalt.workers.dev/auth/callback` for the page
 - `my-status://signed-in` for the iPhone
 - `http://127.0.0.1/signed-in` for the Mac, on any port
 
-For the [API](API.md), `src/server/resources.ts` of my-auth lists `https://status.kawa.ee` as a resource of the owner.
+For the [API](API.md), `src/server/resources.ts` of my-auth lists `https://my-status.imsalt.workers.dev` as a resource of the owner.

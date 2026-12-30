@@ -10,26 +10,23 @@ const REQUEST_LIMIT: u64 = 8 * 1024;
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(2);
 
 pub fn sign_in() -> Result<()> {
-    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
-    let origin = format!("http://{}", listener.local_addr()?);
-    let sign_in = SignIn::new(format!("{origin}/signed-in"))?;
-    println!("Sign in with the browser. Press Control-C to stop waiting");
-    agent::run("/usr/bin/open", &[sign_in.address(SERVER).as_ref()])?;
-
-    let (path, browser) = callback(&listener)?;
-    let opened = sign_in
-        .answer(&format!("{origin}{path}"))
-        .ok_or_else(|| "The sign-in was refused".into())
-        .and_then(|answer| Ok(session::store(&device::open_session(SERVER, &answer)?)?));
-    let message = match &opened {
-        Ok(()) => "Signed in. You can close this page.".into(),
-        Err(error) => format!("{error}. Try again with: my-status sign-in"),
+    // Shared owner passphrase: paste the OWNER_TOKEN set on the Worker.
+    let token = match std::env::args().nth(2) {
+        Some(token) => token,
+        None => {
+            print!("Owner passphrase: ");
+            io::stdout().flush()?;
+            let mut line = String::new();
+            io::stdin().read_line(&mut line)?;
+            line.trim().to_string()
+        }
     };
-    reply(browser, &message)?;
-    if opened.is_ok() {
-        println!("Signed in");
+    if token.is_empty() {
+        return Err("Empty passphrase".into());
     }
-    opened
+    session::store(&token)?;
+    println!("Signed in");
+    Ok(())
 }
 
 // A browser also opens connections that it never uses, and asks for an icon.

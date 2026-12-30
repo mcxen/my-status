@@ -14,7 +14,7 @@ mod phone {
         Ok(None)
     }
 
-    pub async fn sign_in() -> Result<SyncResult, String> {
+    pub async fn sign_in(_token: String) -> Result<SyncResult, String> {
         Ok(SyncResult::Unavailable)
     }
 
@@ -69,8 +69,8 @@ impl PhoneSync {
     }
 
     /// Asks the owner to sign in, then uploads the whole history.
-    pub async fn sign_in() -> Result<SyncResult, String> {
-        phone::sign_in().await
+    pub async fn sign_in(token: String) -> Result<SyncResult, String> {
+        phone::sign_in(token).await
     }
 
     /// Uploads what changed since the last sync, and where the phone is.

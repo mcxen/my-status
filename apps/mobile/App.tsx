@@ -7,7 +7,7 @@ import { Board } from "./board/Board";
 import { SignIn } from "./SignIn";
 import type { SyncState } from "./types";
 
-const PAGE = "https://status.kawa.ee";
+const PAGE = "https://my-status.imsalt.workers.dev";
 
 function App() {
 	const signedIn = signal<boolean | null>(null);
@@ -95,7 +95,7 @@ function App() {
 				<Board round={round()} />
 			</If>
 			<If when={signedIn() === false}>
-				<SignIn note={note()} busy={syncing()} onSignIn={() => void manualRun(() => PhoneSync.signIn())} />
+				<SignIn note={note()} busy={syncing()} onSignIn={(token) => void manualRun(() => PhoneSync.signIn(token))} />
 			</If>
 		</Scroll>
 	);

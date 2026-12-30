@@ -1,0 +1,77 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - name: Build Mac reporter (universal)
+        run: |
+          cargo build --release --locked -p my-status-mac --target aarch64-apple-darwin || cargo build --release --locked --manifest-path apps/mac/Cargo.toml --target aarch64-apple-darwin
+          cargo build --release --locked --manifest-path apps/mac/Cargo.toml --target x86_64-apple-darwin
+          BIN=$(basename $(ls target/aarch64-apple-darwin/release/ | grep -v '\.' | head -1))
+          echo "bin=$BIN"
+          mkdir -p dist
+          lipo -create -output dist/my-status target/aarch64-apple-darwin/release/$BIN target/x86_64-apple-darwin/release/$BIN
+          chmod +x dist/my-status
+          tar -czf my-status-mac-universal.tar.gz -C dist my-status
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: my-status-mac-universal.tar.gz
+  ios:
+    runs-on: macos-14
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - name: Install nsh
+        run: |
+          curl -fsSL https://nsh.dev/install.sh | sh || curl -fsSL https://raw.githubusercontent.com/longbridge/nsh/main/install.sh | sh
+          echo "$HOME/.nsh/bin" >> $GITHUB_PATH
+          nsh --version || true
+      - name: Package iOS app (unsigned)
+        run: |
+          cd apps/mobile
+          nsh package --target ios 2>&1 | tee ../../nsh-package.log || true
+          cd ../..
+          find apps/mobile -name '*.ipa' -o -name '*.app' | head
+          IPA=$(find apps/mobile -name '*.ipa' | head -1)
+          if [ -n "$IPA" ]; then cp "$IPA" my-status-ios-unsigned.ipa; fi
+          ls -la *.ipa 2>/dev/null || echo "no ipa produced"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: |
+            my-status-ios-unsigned.ipa
+            nsh-package.log
+          if-no-files-found: ignore
+  release:
+    needs: [mac, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Source zip
+        uses: actions/checkout@v4
+        with:
+          path: src
+      - run: |
+          cd src && git archive --format=zip -o ../my-status-source.zip HEAD && cd ..
+          ls -R
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            mac/my-status-mac-universal.tar.gz
+            ios/my-status-ios-unsigned.ipa
+            ios/nsh-package.log
+            my-status-source.zip
+          fail_on_unmatched_files: false

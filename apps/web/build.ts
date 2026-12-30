@@ -2,7 +2,7 @@ import { cp, glob, readFile, rm, writeFile } from "node:fs/promises";
 import type { Page } from "./types.ts";
 
 const OUTPUT = "dist/Pleasure1234";
-const ORIGIN = "https://status.kawa.ee";
+const ORIGIN = "https://my-status.imsalt.workers.dev";
 
 const pages: Page[] = [
 	{

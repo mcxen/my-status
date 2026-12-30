@@ -14,7 +14,7 @@ const encoded = (part: object) => Buffer.from(JSON.stringify(part)).toString("ba
 
 export const claims = (): Claims => ({
 	iss: ISSUER,
-	aud: "https://status.kawa.ee",
+	aud: "https://my-status.imsalt.workers.dev",
 	sub: OWNER,
 	exp: Math.floor(Date.now() / 1000) + 600,
 });

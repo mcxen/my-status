@@ -10,7 +10,7 @@
   },
   "servers": [
     {
-      "url": "https://status.kawa.ee"
+      "url": "https://my-status.imsalt.workers.dev"
     }
   ],
   "paths": {
@@ -2304,7 +2304,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "Access token for https://status.kawa.ee issued by https://auth.yiming1234.cn. See /auth.md."
+        "description": "Access token for https://my-status.imsalt.workers.dev issued by https://auth.yiming1234.cn. See /auth.md."
       }
     }
   },

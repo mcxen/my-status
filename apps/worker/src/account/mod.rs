@@ -82,6 +82,19 @@ pub async fn finish_sign_in(req: Request, ctx: Context) -> Reply {
     redirect(&home(&req)?, &[cookie(SESSION, &session, BROWSER_SECONDS), cookie(PENDING, "", 0)])
 }
 
+pub async fn passphrase_sign_in(mut req: Request, ctx: Context) -> Reply {
+    #[derive(Deserialize)]
+    struct Body { token: String }
+    let Body { token } = body(&mut req, SIGN_IN_LIMIT).await?;
+    let expected = ctx.env.secret("OWNER_TOKEN").map(|s| s.to_string()).unwrap_or_default();
+    if expected.is_empty() || token != expected {
+        return Err(Refusal::unauthorized());
+    }
+    let mut response = Response::empty()?;
+    response.headers_mut().append("set-cookie", &cookie(SESSION, &token, BROWSER_SECONDS))?;
+    Ok(response)
+}
+
 pub async fn sign_out(req: Request, ctx: Context) -> Reply {
     if let Some(Credential::Token(session) | Credential::Cookie(session)) = credential(&req)? {
         Store::new(&ctx.env)?.end_session(&hash(&session)).await?;
@@ -93,6 +106,18 @@ pub async fn sign_out(req: Request, ctx: Context) -> Reply {
 
 // A wrong token is refused even where nobody needs one: its sender expects the answer for the owner.
 pub async fn is_owner(req: &Request, env: &Env) -> std::result::Result<bool, Refusal> {
+    // Shared owner passphrase (secret OWNER_TOKEN), for self-hosting without my-auth.
+    if let Ok(secret) = env.secret("OWNER_TOKEN") {
+        let expected = secret.to_string();
+        if !expected.is_empty() {
+            return match credential(req)? {
+                Some(Credential::Token(token)) if token == expected => Ok(true),
+                Some(Credential::Cookie(session)) if session == expected => Ok(true),
+                Some(Credential::Token(_)) => Err(Refusal::unauthorized()),
+                _ => Ok(false),
+            };
+        }
+    }
     let (known, sent_token) = match credential(req)? {
         None => return Ok(false),
         Some(Credential::Cookie(session)) => (is_session(env, &session).await?, false),

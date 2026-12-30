@@ -11,4 +11,4 @@ Disallow: /auth/
 Disallow: /monzo/
 Content-Signal: search=yes, ai-input=yes
 
-Sitemap: https://status.kawa.ee/sitemap.xml
+Sitemap: https://my-status.imsalt.workers.dev/sitemap.xml

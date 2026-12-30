@@ -16,7 +16,7 @@ use worker::{
     Context, Env, Request, Response, Result, ScheduleContext, ScheduledEvent, console_error, event,
 };
 
-const ORIGIN: &str = "https://status.kawa.ee";
+const ORIGIN: &str = "https://my-status.imsalt.workers.dev";
 
 #[event(fetch)]
 async fn fetch(req: Request, env: Env, runtime: Context) -> Result<Response> {

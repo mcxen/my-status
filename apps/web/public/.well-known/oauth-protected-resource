@@ -1,8 +1,8 @@
 {
-	"resource": "https://status.kawa.ee",
+	"resource": "https://my-status.imsalt.workers.dev",
 	"authorization_servers": ["https://auth.yiming1234.cn/api/auth"],
 	"scopes_supported": ["openid", "profile"],
 	"bearer_methods_supported": ["header"],
 	"resource_name": "my status",
-	"resource_documentation": "https://status.kawa.ee/auth.md"
+	"resource_documentation": "https://my-status.imsalt.workers.dev/auth.md"
 }

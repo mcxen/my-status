@@ -18,7 +18,7 @@ const DOCUMENT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/web/publ
                        open to anyone; the full data needs an access token of the owner.",
         license(name = "MIT")
     ),
-    servers((url = "https://status.kawa.ee")),
+    servers((url = "https://my-status.imsalt.workers.dev")),
     paths(
         status, health, purchases, map, rates, quotas, balance, health_types, health_records, put_health_records,
         put_heart_rate, ledger, spending,
@@ -38,7 +38,7 @@ impl Modify for Bearer {
     fn modify(&self, document: &mut utoipa::openapi::OpenApi) {
         let scheme =
             HttpBuilder::new().scheme(HttpAuthScheme::Bearer).bearer_format("JWT").description(Some(
-                "Access token for https://status.kawa.ee issued by https://auth.yiming1234.cn. See /auth.md.",
+                "Access token for https://my-status.imsalt.workers.dev issued by https://auth.yiming1234.cn. See /auth.md.",
             ));
         let components = document.components.get_or_insert_default();
         components.add_security_scheme("bearer", SecurityScheme::Http(scheme.build()));

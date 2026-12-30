@@ -13,7 +13,7 @@ use crate::{SyncResult, blocking_result, sign_in_sheet};
 #[cfg(target_abi = "sim")]
 const SERVER: &str = "http://127.0.0.1:8790";
 #[cfg(not(target_abi = "sim"))]
-const SERVER: &str = "https://status.kawa.ee";
+const SERVER: &str = "https://my-status.imsalt.workers.dev";
 
 const LOCKED: isize = 6;
 
@@ -25,21 +25,13 @@ pub async fn synced_at() -> Result<Option<f64>, String> {
     blocking_result(|| Ok(health::synced_at())).await
 }
 
-pub async fn sign_in() -> Result<SyncResult, String> {
-    let sign_in = SignIn::new("my-status://signed-in".into())?;
-    let Some(callback) = sign_in_sheet::show(sign_in.address(SERVER)).await? else {
-        return Ok(SyncResult::SignedOut);
-    };
+pub async fn sign_in(token: String) -> Result<SyncResult, String> {
     let result = blocking_result(move || {
-        let Some(answer) = sign_in.answer(&callback) else { return Ok(SyncResult::Failed) };
-        match device::open_session(SERVER, &answer) {
-            Ok(session) => {
-                session::store(&session)?;
-                health::start_over();
-                sync_now()
-            }
-            Err(error) => Ok(failed(SyncError::Send(error))),
-        }
+        let token = token.trim().to_string();
+        if token.is_empty() { return Ok(SyncResult::SignedOut); }
+        session::store(&token)?;
+        health::start_over();
+        sync_now()
     })
     .await?;
     refresh_place(result).await

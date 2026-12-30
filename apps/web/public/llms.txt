@@ -6,17 +6,17 @@ The page draws itself with JavaScript. The same data is open as JSON, from any s
 
 ## Data
 
-- [Now](https://status.kawa.ee/api/status): the app in front, the song that is playing, and the place to about 10 km
-- [Purchases](https://status.kawa.ee/api/purchases): how many by day and category
-- [Health](https://status.kawa.ee/api/health): sleep, steps and exercise by day and by month, and the heart rate of today by half hour
-- [Exchange rates](https://status.kawa.ee/api/rates): one pound in yuan, dollars and euros
-- [Quotas](https://status.kawa.ee/api/quotas): what is left on the coding plans, in percent
+- [Now](https://my-status.imsalt.workers.dev/api/status): the app in front, the song that is playing, and the place to about 10 km
+- [Purchases](https://my-status.imsalt.workers.dev/api/purchases): how many by day and category
+- [Health](https://my-status.imsalt.workers.dev/api/health): sleep, steps and exercise by day and by month, and the heart rate of today by half hour
+- [Exchange rates](https://my-status.imsalt.workers.dev/api/rates): one pound in yuan, dollars and euros
+- [Quotas](https://my-status.imsalt.workers.dev/api/quotas): what is left on the coding plans, in percent
 
 ## API
 
-- [OpenAPI](https://status.kawa.ee/api/openapi.json): every route, including those only the owner can use
-- [Access](https://status.kawa.ee/auth.md): how an agent of the owner gets a token
+- [OpenAPI](https://my-status.imsalt.workers.dev/api/openapi.json): every route, including those only the owner can use
+- [Access](https://my-status.imsalt.workers.dev/auth.md): how an agent of the owner gets a token
 
 ## Pages
 
-- [About](https://status.kawa.ee/about): where the data comes from, and what is never shown
+- [About](https://my-status.imsalt.workers.dev/about): where the data comes from, and what is never shown
