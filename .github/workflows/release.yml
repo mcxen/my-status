@@ -14,9 +14,9 @@ jobs:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - name: Build Mac reporter (universal)
         run: |
-          cargo build --release --locked -p my-status-mac --target aarch64-apple-darwin || cargo build --release --locked --manifest-path apps/mac/Cargo.toml --target aarch64-apple-darwin
+          cargo build --release --locked --manifest-path apps/mac/Cargo.toml --target aarch64-apple-darwin
           cargo build --release --locked --manifest-path apps/mac/Cargo.toml --target x86_64-apple-darwin
-          BIN=$(basename $(ls target/aarch64-apple-darwin/release/ | grep -v '\.' | head -1))
+          BIN=my-status
           echo "bin=$BIN"
           mkdir -p dist
           lipo -create -output dist/my-status target/aarch64-apple-darwin/release/$BIN target/x86_64-apple-darwin/release/$BIN
