@@ -28,7 +28,7 @@ jobs:
           name: mac
           path: my-status-mac-universal.tar.gz
   ios:
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 45
     continue-on-error: true
     steps:
@@ -50,7 +50,7 @@ jobs:
           pnpm install --frozen-lockfile
           ls node_modules/.pnpm | grep -i lucide || ls packages/ui/node_modules 2>/dev/null || true
           cd apps/mobile
-          NSH_VERBOSE=1 nsh package --target ios --verbose 2>&1 | tee ../../nsh-package.log
+          CARGO_BUILD_JOBS=4 RUSTFLAGS="-C codegen-units=16 -C lto=off" NSH_VERBOSE=1 nsh package --target ios --verbose 2>&1 | tee ../../nsh-package.log
           cd ../..
           find apps/mobile/.nsh -maxdepth 4 \( -name '*.ipa' -o -name '*.app' \) -print
           IPA=$(find apps/mobile -name '*.ipa' | head -1)
