@@ -41,6 +41,7 @@ jobs:
           nsh --version || true
       - name: Package iOS app (unsigned)
         run: |
+          corepack enable && corepack prepare pnpm@12.31.0 --activate && pnpm install --frozen-lockfile || pnpm install
           cd apps/mobile
           nsh package --target ios 2>&1 | tee ../../nsh-package.log || true
           cd ../..
