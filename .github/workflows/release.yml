@@ -2,6 +2,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -28,6 +29,7 @@ jobs:
           path: my-status-mac-universal.tar.gz
   ios:
     runs-on: macos-26-intel
+    timeout-minutes: 45
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -39,16 +41,23 @@ jobs:
           curl -fsSL https://nsh.dev/install.sh | sh || curl -fsSL https://raw.githubusercontent.com/longbridge/nsh/main/install.sh | sh
           echo "$HOME/.nsh/bin" >> $GITHUB_PATH
           nsh --version || true
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ios-phone-sync
       - name: Package iOS app (unsigned)
         run: |
-          corepack enable && corepack prepare pnpm@12.31.0 --activate && pnpm install --frozen-lockfile || pnpm install
+          corepack enable && corepack prepare pnpm@12.31.0 --activate
+          pnpm install --frozen-lockfile
+          ls node_modules/.pnpm | grep -i lucide || ls packages/ui/node_modules 2>/dev/null || true
           cd apps/mobile
-          nsh package --target ios 2>&1 | tee ../../nsh-package.log || true
+          NSH_VERBOSE=1 nsh package --target ios --verbose 2>&1 | tee ../../nsh-package.log
           cd ../..
-          find apps/mobile -name '*.ipa' -o -name '*.app' | head
+          find apps/mobile/.nsh -maxdepth 4 \( -name '*.ipa' -o -name '*.app' \) -print
           IPA=$(find apps/mobile -name '*.ipa' | head -1)
-          if [ -n "$IPA" ]; then cp "$IPA" my-status-ios-unsigned.ipa; fi
-          ls -la *.ipa 2>/dev/null || echo "no ipa produced"
+          APP=$(find apps/mobile -name '*.app' -maxdepth 5 | head -1)
+          if [ -n "$IPA" ]; then cp "$IPA" my-status-ios-unsigned.ipa;
+          elif [ -n "$APP" ]; then mkdir -p Payload && cp -R "$APP" Payload/ && zip -qry my-status-ios-unsigned.ipa Payload && rm -rf Payload; fi
+          ls -lh my-status-ios-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: ios
